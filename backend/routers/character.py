@@ -1,8 +1,12 @@
+import json
 import uuid
+from pathlib import Path
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Any
+
+_XP_DATA = Path(__file__).parent.parent / "data" / "xp_tables.json"
 
 from db import get_db
 from db.crud import character as crud
@@ -178,3 +182,55 @@ async def delete_character(character_id: uuid.UUID, db: AsyncSession = Depends(g
     ok = await crud.delete(db, character_id)
     if not ok:
         raise HTTPException(status_code=404, detail="Character not found")
+
+
+class AwardXPRequest(BaseModel):
+    amount: int
+    system: str = "ose"
+    reason: str = ""
+
+
+@router.post("/{character_id}/award-xp")
+async def award_xp(character_id: uuid.UUID, body: AwardXPRequest, db: AsyncSession = Depends(get_db)):
+    """Award XP and detect level-up using system XP tables."""
+    char = await crud.get(db, character_id)
+    if char is None:
+        raise HTTPException(status_code=404, detail="Character not found")
+
+    old_level = char.level
+    new_xp = char.xp + body.amount
+
+    # Look up thresholds
+    try:
+        xp_data = json.loads(_XP_DATA.read_text())
+    except FileNotFoundError:
+        xp_data = {}
+    sys_tables = xp_data.get(body.system, xp_data.get("ose", {}))
+    cls_key = char.character_class.lower().replace(" ", "-") if char.character_class else "default"
+    thresholds = sys_tables.get(cls_key, sys_tables.get("default", []))
+
+    new_level = old_level
+    xp_next = char.xp_next
+    for i, threshold in enumerate(thresholds):
+        if new_xp >= threshold:
+            new_level = i + 2  # levels start at 1, thresholds are for level 2+
+        else:
+            xp_next = threshold
+            break
+    else:
+        xp_next = thresholds[-1] if thresholds else 0  # at max level
+
+    updates = {"xp": new_xp, "level": new_level, "xp_next": xp_next}
+    updated = await crud.update(db, character_id, updates)
+
+    return {
+        "id": str(character_id),
+        "name": char.name,
+        "xp_gained": body.amount,
+        "xp_total": updated.xp,
+        "xp_next": updated.xp_next,
+        "level": updated.level,
+        "leveled_up": new_level > old_level,
+        "old_level": old_level,
+        "reason": body.reason,
+    }

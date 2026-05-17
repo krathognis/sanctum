@@ -1,0 +1,41 @@
+<div class="sanctum-npc-graph-inner">
+  {{#if error}}<p class="sanctum-error">⚠ {{error}}</p>{{/if}}
+
+  {{#if campaigns}}
+    <div class="sanctum-select-row">
+      <label>Campaign</label>
+      <select id="npc-graph-campaign-select">
+        <option value="">— select —</option>
+        {{#each campaigns}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+  {{/if}}
+
+  {{#if campaignId}}
+    <div class="npc-graph-toolbar">
+      <button class="rel-add-btn sanctum-btn-secondary">+ Add Relationship</button>
+    </div>
+
+    <canvas id="npc-graph-canvas"
+      data-rels='{{json relationships}}'
+      data-nodes='{{json nodes}}'
+      style="width:100%;border:1px solid var(--color-border-light,#ccc);border-radius:4px;background:#f9f5ef">
+    </canvas>
+
+    <div class="rel-list">
+      {{#each relationships}}
+        <div class="rel-row">
+          <span class="rel-from">{{shortPath this.from_path}}</span>
+          <span class="rel-type rel-type--{{this.relationship_type}}">{{this.relationship_type}}</span>
+          <span class="rel-to">{{shortPath this.to_path}}</span>
+          <span class="rel-strength">({{strengthLabel this.strength}})</span>
+          <button class="rel-delete-btn sanctum-btn-secondary" data-id="{{this.id}}">✗</button>
+        </div>
+      {{else}}
+        <p class="sanctum-empty">No relationships recorded. Add one above.</p>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

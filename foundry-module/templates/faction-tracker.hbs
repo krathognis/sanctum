@@ -1,0 +1,51 @@
+<div class="sanctum-faction-inner">
+  {{#if error}}<p class="sanctum-error">⚠ {{error}}</p>{{/if}}
+
+  {{#if campaigns}}
+    <div class="sanctum-select-row">
+      <label>Campaign</label>
+      <select id="faction-campaign-select">
+        <option value="">— select —</option>
+        {{#each campaigns}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+  {{/if}}
+
+  {{#if campaignId}}
+    <div class="faction-toolbar">
+      <button class="faction-add-btn sanctum-btn-secondary">+ New Faction</button>
+    </div>
+
+    <div class="faction-list">
+      {{#each factions}}
+        <div class="faction-card">
+          <div class="faction-header">
+            <span class="faction-name">{{this.name}}</span>
+            <span class="faction-category-badge">{{this.category}}</span>
+            <span class="faction-tier-badge">Tier {{this.tier}}</span>
+            <div class="faction-actions">
+              <button class="faction-hp-down sanctum-btn-secondary" data-id="{{this.id}}">−</button>
+              <span class="faction-hp">{{this.hp_current}}/{{this.hp_max}} HP</span>
+              <button class="faction-hp-up sanctum-btn-secondary" data-id="{{this.id}}">+</button>
+              <button class="faction-expand sanctum-btn-secondary" data-id="{{this.id}}">▾</button>
+              <button class="faction-log-turn sanctum-btn-secondary" data-id="{{this.id}}" data-name="{{this.name}}">Turn</button>
+              <button class="faction-delete sanctum-btn-secondary" data-id="{{this.id}}">✗</button>
+            </div>
+          </div>
+          <div class="faction-hp-bar">
+            <div class="faction-hp-fill" style="width:{{percent this.hp_current this.hp_max}}%"></div>
+          </div>
+          <div class="faction-detail hidden" id="faction-detail-{{this.id}}">
+            {{#if this.goal}}<p class="faction-goal"><em>Goal:</em> {{this.goal}}</p>{{/if}}
+            {{#if this.notes}}<p class="faction-notes">{{this.notes}}</p>{{/if}}
+            <p class="faction-meta">Income: {{this.income}} FacCr/turn · XP: {{this.experience}}</p>
+          </div>
+        </div>
+      {{else}}
+        <p class="sanctum-empty">No factions yet. Add one above.</p>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

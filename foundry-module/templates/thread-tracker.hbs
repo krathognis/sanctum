@@ -1,0 +1,60 @@
+<div class="sanctum-thread-inner">
+  {{#if error}}<p class="sanctum-error">⚠ {{error}}</p>{{/if}}
+
+  {{#if campaigns}}
+    <div class="sanctum-select-row">
+      <label>Campaign</label>
+      <select id="thread-campaign-select">
+        <option value="">— select —</option>
+        {{#each campaigns}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+  {{/if}}
+
+  {{#if campaignId}}
+    <div class="thread-toolbar">
+      <div class="thread-filters">
+        <button class="thread-filter-btn sanctum-btn-secondary{{#if (eq filter 'open')}} active{{/if}}" data-filter="open">Open</button>
+        <button class="thread-filter-btn sanctum-btn-secondary{{#if (eq filter 'closed')}} active{{/if}}" data-filter="closed">Closed</button>
+        <button class="thread-filter-btn sanctum-btn-secondary{{#if (eq filter 'all')}} active{{/if}}" data-filter="all">All</button>
+      </div>
+      <button class="thread-add-btn sanctum-btn-secondary">+ New Thread</button>
+    </div>
+
+    <div class="thread-list">
+      {{#each threads}}
+        <div class="thread-card thread-card--{{this.status}}">
+          <div class="thread-header">
+            <span class="thread-title">{{this.title}}</span>
+            <span class="thread-status-badge">{{this.status}}</span>
+            <div class="thread-actions">
+              <button class="thread-expand-btn sanctum-btn-secondary" data-id="{{this.id}}">↯</button>
+              <button class="thread-event-btn sanctum-btn-secondary" data-id="{{this.id}}" data-title="{{this.title}}">+ Update</button>
+              {{#if (eq this.status "open")}}
+                <button class="thread-close-btn sanctum-btn-secondary" data-id="{{this.id}}">✓ Close</button>
+              {{else}}
+                <button class="thread-reopen-btn sanctum-btn-secondary" data-id="{{this.id}}">↺ Reopen</button>
+              {{/if}}
+            </div>
+          </div>
+          {{#if this.notes}}<p class="thread-notes">{{this.notes}}</p>{{/if}}
+
+          <div class="thread-events hidden" id="thread-events-{{this.id}}">
+            {{#each this.events}}
+              <div class="thread-event">
+                <span class="thread-event-date">{{this.created_at}}</span>
+                <span class="thread-event-text">{{this.text}}</span>
+              </div>
+            {{else}}
+              <p class="sanctum-empty">No updates yet.</p>
+            {{/each}}
+          </div>
+        </div>
+      {{else}}
+        <p class="sanctum-empty">No {{filter}} threads.</p>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

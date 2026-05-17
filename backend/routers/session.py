@@ -2,10 +2,12 @@ import uuid
 from datetime import datetime
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from db import get_db
 from db.crud import session as crud_session, thread as crud_thread
+from db.models import ThreadEvent
 
 router = APIRouter()
 
@@ -167,3 +169,43 @@ async def reopen_thread(thread_id: uuid.UUID, db: AsyncSession = Depends(get_db)
     if thread is None:
         raise HTTPException(status_code=404, detail="Thread not found")
     return thread
+
+
+# --- Thread Events ---
+
+class ThreadEventIn(BaseModel):
+    text: str
+    session_id: uuid.UUID | None = None
+
+
+class ThreadEventOut(BaseModel):
+    id: uuid.UUID
+    thread_id: uuid.UUID
+    session_id: uuid.UUID | None
+    text: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+@router.post("/threads/{thread_id}/events", response_model=ThreadEventOut, status_code=201)
+async def add_thread_event(thread_id: uuid.UUID, body: ThreadEventIn, db: AsyncSession = Depends(get_db)):
+    event = ThreadEvent(
+        id=uuid.uuid4(),
+        thread_id=thread_id,
+        session_id=body.session_id,
+        text=body.text,
+        created_at=datetime.utcnow(),
+    )
+    db.add(event)
+    await db.commit()
+    await db.refresh(event)
+    return event
+
+
+@router.get("/threads/{thread_id}/events", response_model=list[ThreadEventOut])
+async def get_thread_events(thread_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(
+        select(ThreadEvent).where(ThreadEvent.thread_id == thread_id).order_by(ThreadEvent.created_at)
+    )
+    return result.scalars().all()

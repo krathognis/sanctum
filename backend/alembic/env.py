@@ -1,5 +1,6 @@
 import asyncio
 from logging.config import fileConfig
+from pathlib import Path
 
 from sqlalchemy.ext.asyncio import create_async_engine
 from alembic import context
@@ -8,9 +9,17 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Import models so Alembic sees them for autogenerate
+# Load .env so DATABASE_URL is available when running alembic directly
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+
+_env_path = Path(__file__).parent.parent / ".env"
+if _env_path.exists():
+    for line in _env_path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, _, v = line.partition("=")
+            os.environ.setdefault(k.strip(), v.strip())
 
 from db import Base
 import db.models  # noqa: F401

@@ -1,0 +1,41 @@
+<div class="sanctum-xp-inner">
+  {{#if error}}<p class="sanctum-error">⚠ {{error}}</p>{{/if}}
+
+  {{#if campaigns}}
+    <div class="sanctum-select-row">
+      <label>Campaign</label>
+      <select id="xp-campaign-select">
+        <option value="">— select —</option>
+        {{#each campaigns}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+  {{/if}}
+
+  {{#if campaignId}}
+    <div class="xp-toolbar">
+      <button class="xp-award-all-btn sanctum-btn-primary">★ Award XP to Party</button>
+    </div>
+
+    <div class="xp-list">
+      {{#each characters}}
+        <div class="xp-card">
+          <div class="xp-card-header">
+            <strong>{{this.name}}</strong>
+            <span class="xp-class-badge">{{this.character_class}} Lv.{{this.level}}</span>
+          </div>
+          <div class="xp-bar-row">
+            <span class="xp-label">{{this.xp}} / {{this.xp_next}} XP</span>
+            <div class="xp-bar">
+              <div class="xp-bar-fill" style="width:{{xpPercent this.xp this.xp_next}}%"></div>
+            </div>
+          </div>
+          <button class="xp-award-btn sanctum-btn-secondary" data-id="{{this.id}}" data-name="{{this.name}}">+ Award XP</button>
+        </div>
+      {{else}}
+        <p class="sanctum-empty">No active characters in this campaign.</p>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

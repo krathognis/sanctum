@@ -1,0 +1,58 @@
+<div class="sanctum-cal-inner">
+  {{#if error}}<p class="sanctum-error">⚠ {{error}}</p>{{/if}}
+
+  {{#if campaigns}}
+    <div class="sanctum-select-row">
+      <label>Campaign</label>
+      <select id="cal-campaign-select">
+        <option value="">— select —</option>
+        {{#each campaigns}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+  {{/if}}
+
+  {{#if needsInit}}
+    <div class="cal-init-block">
+      <p>No calendar initialised for this campaign.</p>
+      <button id="cal-init-btn" class="sanctum-btn-primary">Initialise Calendar</button>
+    </div>
+  {{/if}}
+
+  {{#if calendar}}
+    <div class="cal-display">
+      <p class="cal-date">{{calendar.display}}</p>
+      <p class="cal-sub">{{calendar.calendar_name}}</p>
+    </div>
+
+    <div class="cal-advance-grid">
+      <button class="cal-advance-btn sanctum-btn-secondary" data-hours="1">+1 Hour</button>
+      <button class="cal-advance-btn sanctum-btn-secondary" data-hours="4">+4 Hours</button>
+      <button class="cal-advance-btn sanctum-btn-secondary" data-hours="8">+8 Hours</button>
+      <button class="cal-advance-btn sanctum-btn-secondary" data-days="1">+1 Day</button>
+      <button class="cal-advance-btn sanctum-btn-secondary" data-days="7">+1 Week</button>
+      <button class="cal-advance-btn sanctum-btn-secondary" data-days="30">+1 Month</button>
+    </div>
+
+    <div class="cal-custom-row">
+      <input id="cal-advance-hours" type="number" min="0" placeholder="Hours" style="width:70px" />
+      <input id="cal-advance-days" type="number" min="0" placeholder="Days" style="width:70px" />
+      <button id="cal-custom-advance" class="sanctum-btn-secondary">Advance</button>
+    </div>
+
+    <div class="cal-light-row">
+      <span class="cal-light-label">🕯 Light remaining: {{calendar.light_hours}}h</span>
+      <input id="cal-light-input" type="number" min="0" step="0.5" placeholder="Set hours" style="width:70px" />
+      <button id="cal-light-set" class="sanctum-btn-secondary">Set</button>
+    </div>
+
+    <div class="cal-roll-section">
+      <div class="cal-roll-btns">
+        <button class="cal-reaction-btn sanctum-btn-secondary">⚂ Reaction (2d6)</button>
+        <button class="cal-morale-btn sanctum-btn-secondary">⚂ Morale (2d6)</button>
+      </div>
+      <div id="cal-roll-result" class="cal-roll-result"></div>
+    </div>
+  {{/if}}
+</div>

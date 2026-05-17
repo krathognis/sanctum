@@ -205,6 +205,140 @@
   margin-right: 4px;
 }
 
+/* ===== Phase 5 Panels ===== */
+
+/* Shared */
+.sanctum-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+.sanctum-select-row label { font-size: 0.82rem; white-space: nowrap; }
+.sanctum-select-row select { flex: 1; }
+.sanctum-empty { font-size: 0.82rem; color: var(--color-text-dark-secondary, #888); font-style: italic; }
+
+/* Faction Tracker */
+.sanctum-faction-inner {
+  display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 6px;
+}
+.faction-toolbar { display: flex; justify-content: flex-end; flex-shrink: 0; }
+.faction-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.faction-card {
+  border: 1px solid var(--color-border-light, #ccc);
+  border-radius: 4px; padding: 8px;
+  background: var(--color-bg-option, #f9f5ef);
+}
+.faction-header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.faction-name { font-weight: bold; font-size: 0.9rem; flex: 1; }
+.faction-category-badge, .faction-tier-badge {
+  font-size: 0.72rem; background: var(--color-bg-tag, #4a3a28);
+  color: var(--color-text-light-primary, #f0e8d8);
+  padding: 1px 6px; border-radius: 8px; font-family: monospace;
+}
+.faction-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.faction-hp { font-size: 0.82rem; font-family: monospace; min-width: 50px; text-align: center; }
+.faction-hp-bar { height: 5px; background: #ddd; border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
+.faction-hp-fill { height: 100%; background: var(--color-level-success, #2a7a2a); transition: width 0.3s; }
+.faction-detail { font-size: 0.82rem; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--color-border-light, #ccc); }
+.faction-goal, .faction-notes { margin: 2px 0; }
+.faction-meta { color: var(--color-text-dark-secondary, #888); font-size: 0.78rem; }
+
+/* Thread Tracker */
+.sanctum-thread-inner {
+  display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 6px;
+}
+.thread-toolbar { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.thread-filters { display: flex; gap: 4px; }
+.thread-filter-btn.active { background: var(--color-bg-btn, #4a3a28); color: var(--color-text-light-primary, #f0e8d8); }
+.thread-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.thread-card {
+  border: 1px solid var(--color-border-light, #ccc);
+  border-left: 3px solid var(--color-level-warning, #7a5500);
+  border-radius: 4px; padding: 8px;
+  background: var(--color-bg-option, #f9f5ef);
+}
+.thread-card--closed { border-left-color: var(--color-text-dark-secondary, #888); opacity: 0.7; }
+.thread-header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.thread-title { font-weight: bold; font-size: 0.88rem; flex: 1; }
+.thread-status-badge {
+  font-size: 0.7rem; padding: 1px 6px; border-radius: 8px; font-family: monospace;
+  background: var(--color-bg-tag, #4a3a28); color: var(--color-text-light-primary, #f0e8d8);
+}
+.thread-actions { display: flex; gap: 4px; }
+.thread-notes { font-size: 0.8rem; margin: 4px 0 0 0; color: var(--color-text-dark-secondary, #666); }
+.thread-events { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--color-border-light, #ccc); display: flex; flex-direction: column; gap: 4px; }
+.thread-event { font-size: 0.8rem; display: flex; gap: 6px; }
+.thread-event-date { color: var(--color-text-dark-secondary, #888); white-space: nowrap; font-size: 0.72rem; }
+
+/* NPC Graph */
+.sanctum-npc-graph-inner {
+  display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 6px;
+}
+.npc-graph-toolbar { display: flex; justify-content: flex-end; flex-shrink: 0; }
+#npc-graph-canvas { flex-shrink: 0; height: 280px; }
+.rel-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.rel-row { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; padding: 3px 0; border-bottom: 1px solid var(--color-border-light-tertiary, #eee); }
+.rel-from, .rel-to { font-weight: bold; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rel-type { font-size: 0.72rem; padding: 1px 6px; border-radius: 8px; font-family: monospace; color: #fff; }
+.rel-type--ally     { background: #2a7a2a; }
+.rel-type--enemy    { background: #c00; }
+.rel-type--family   { background: #7a5500; }
+.rel-type--employer { background: #225588; }
+.rel-type--rival    { background: #884422; }
+.rel-type--contact  { background: #558822; }
+.rel-type--neutral, .rel-type--unknown { background: #888; }
+.rel-strength { font-size: 0.72rem; color: var(--color-text-dark-secondary, #888); }
+
+/* XP Panel */
+.sanctum-xp-inner {
+  display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 8px;
+}
+.xp-toolbar { flex-shrink: 0; }
+.xp-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.xp-card {
+  border: 1px solid var(--color-border-light, #ccc);
+  border-radius: 4px; padding: 8px;
+  background: var(--color-bg-option, #f9f5ef);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.xp-card-header { display: flex; align-items: center; gap: 6px; }
+.xp-card-header strong { flex: 1; font-size: 0.9rem; }
+.xp-class-badge {
+  font-size: 0.72rem; background: var(--color-bg-tag, #4a3a28);
+  color: var(--color-text-light-primary, #f0e8d8);
+  padding: 1px 6px; border-radius: 8px; font-family: monospace;
+}
+.xp-bar-row { display: flex; align-items: center; gap: 8px; }
+.xp-label { font-size: 0.78rem; font-family: monospace; white-space: nowrap; }
+.xp-bar { flex: 1; height: 6px; background: #ddd; border-radius: 3px; overflow: hidden; }
+.xp-bar-fill { height: 100%; background: var(--color-level-warning, #7a5500); transition: width 0.3s; }
+
+/* Calendar Panel */
+.sanctum-cal-inner {
+  display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 8px;
+}
+.cal-display { text-align: center; padding: 10px; background: var(--color-bg-tag, #4a3a28); border-radius: 6px; }
+.cal-date { font-size: 1.1rem; font-weight: bold; color: var(--color-text-light-primary, #f0e8d8); margin: 0; }
+.cal-sub { font-size: 0.78rem; color: var(--color-text-light-secondary, #c8b89a); margin: 2px 0 0 0; }
+.cal-advance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.cal-custom-row { display: flex; gap: 6px; align-items: center; }
+.cal-custom-row input { flex: 1; }
+.cal-light-row { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+.cal-light-label { flex: 1; }
+.cal-light-row input { width: 70px; }
+.cal-roll-section { border-top: 1px solid var(--color-border-light, #ccc); padding-top: 8px; }
+.cal-roll-btns { display: flex; gap: 6px; margin-bottom: 6px; }
+.cal-roll-result { font-size: 0.85rem; min-height: 2rem; padding: 4px; background: var(--color-bg-option, #f9f5ef); border-radius: 4px; }
+.cal-init-block { text-align: center; padding: 20px; }
+
+/* Sidebar button variants */
+.sanctum-faction-btn, .sanctum-thread-btn, .sanctum-graph-btn,
+.sanctum-xp-btn, .sanctum-cal-btn {
+  font-size: 0.8rem; padding: 2px 8px; cursor: pointer; margin-right: 4px;
+}
+
 /* NPC Dialog Panel */
 .sanctum-dialog .dialog-header {
   display: flex;

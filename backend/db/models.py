@@ -124,6 +124,100 @@ class Thread(Base):
     closed_in_session: Mapped[Optional["GameSession"]] = relationship(back_populates="threads_closed", foreign_keys=[closed_in_session_id])
 
 
+class Faction(Base):
+    __tablename__ = "factions"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(200))
+    category: Mapped[str] = mapped_column(String(50), default="neutral")  # military/criminal/religious/political/neutral
+    hp_current: Mapped[int] = mapped_column(Integer, default=4)
+    hp_max: Mapped[int] = mapped_column(Integer, default=4)
+    income: Mapped[int] = mapped_column(Integer, default=1)       # FacCreds per turn
+    experience: Mapped[int] = mapped_column(Integer, default=0)
+    tier: Mapped[int] = mapped_column(Integer, default=1)
+    goal: Mapped[str] = mapped_column(Text, default="")
+    vault_path: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    assets: Mapped[list["FactionAsset"]] = relationship(back_populates="faction", cascade="all, delete-orphan")
+    turns: Mapped[list["FactionTurn"]] = relationship(back_populates="faction", cascade="all, delete-orphan")
+
+
+class FactionAsset(Base):
+    __tablename__ = "faction_assets"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    faction_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("factions.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(200))
+    asset_type: Mapped[str] = mapped_column(String(20), default="wealth")  # military/cunning/wealth
+    cost: Mapped[int] = mapped_column(Integer, default=1)
+    hp_current: Mapped[int] = mapped_column(Integer, default=1)
+    hp_max: Mapped[int] = mapped_column(Integer, default=1)
+    attack_bonus: Mapped[int] = mapped_column(Integer, default=0)
+    counter_bonus: Mapped[int] = mapped_column(Integer, default=0)
+    location: Mapped[str] = mapped_column(String(200), default="")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+    faction: Mapped["Faction"] = relationship(back_populates="assets")
+
+
+class FactionTurn(Base):
+    __tablename__ = "faction_turns"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    faction_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("factions.id", ondelete="CASCADE"))
+    session_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
+    action_type: Mapped[str] = mapped_column(String(50), default="")
+    description: Mapped[str] = mapped_column(Text, default="")
+    outcome: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    faction: Mapped["Faction"] = relationship(back_populates="turns")
+
+
+class NPCRelationship(Base):
+    __tablename__ = "npc_relationships"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    from_path: Mapped[str] = mapped_column(String(500))   # vault note path of source NPC
+    to_path: Mapped[str] = mapped_column(String(500))     # vault note path of target NPC
+    relationship_type: Mapped[str] = mapped_column(String(50), default="neutral")  # ally/enemy/neutral/family/employer/rival
+    strength: Mapped[int] = mapped_column(Integer, default=0)  # -3 (deep enmity) to +3 (deep bond)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class CalendarState(Base):
+    __tablename__ = "calendar_states"
+    __table_args__ = (UniqueConstraint("campaign_id", name="uq_calendar_campaign"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"), unique=True)
+    year: Mapped[int] = mapped_column(Integer, default=1)
+    month: Mapped[int] = mapped_column(Integer, default=1)
+    day: Mapped[int] = mapped_column(Integer, default=1)
+    hour: Mapped[int] = mapped_column(Integer, default=8)
+    calendar_name: Mapped[str] = mapped_column(String(100), default="Campaign Calendar")
+    months: Mapped[list] = mapped_column(JSONB, default=lambda: [
+        {"name": f"Month {i}", "days": 30} for i in range(1, 13)
+    ])
+    rations: Mapped[dict] = mapped_column(JSONB, default=dict)  # {character_id: days_remaining}
+    light_hours: Mapped[float] = mapped_column(Float, default=6.0)
+
+
+class ThreadEvent(Base):
+    __tablename__ = "thread_events"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    thread_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("threads.id", ondelete="CASCADE"))
+    session_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
+    text: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
 class HexMap(Base):
     __tablename__ = "hex_maps"
 

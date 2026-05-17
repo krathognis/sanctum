@@ -73,12 +73,13 @@
 
 ## Phase 5 — Campaign Tools
 
-- [ ] Faction tracker: assets, HP, actions per faction turn (SWN model)
-- [ ] Thread / quest tracker: open/close/branch threads with timeline view
-- [ ] NPC relationship graph: connections between NPCs visible in lore browser
-- [ ] XP and leveling assistant: calculate and award XP by system rules
-- [ ] Reaction and morale roll assistant: 2d6 table with AI flavor for results
-- [ ] Calendar / time tracker: in-world date, rations, light sources
+- [x] Faction tracker: Faction/Asset/Turn DB models, CRUD API, Foundry panel with HP bars and turn log
+- [x] Thread / quest tracker: ThreadEvent model, event log API, Foundry timeline panel with open/close/branch
+- [x] NPC relationship graph: NPCRelationship DB model, canvas graph in Foundry, add/edit/delete UI
+- [x] XP and leveling assistant: `/characters/{id}/award-xp`, per-system XP tables, level-up detection, Foundry panel
+- [x] Reaction and morale roll assistant: `/rules/reaction`, `/rules/morale` — 2d6 with optional AI flavor
+- [x] Calendar / time tracker: CalendarState DB model, advance time/days, rations, light tracking, Foundry panel
+- [x] `/rules/xp-table` endpoint — per-system/class XP thresholds for all supported systems
 - [ ] Obsidian Templater integration: auto-fill templates on note creation
 
 ---

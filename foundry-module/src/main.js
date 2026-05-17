@@ -7,9 +7,14 @@ import { MapSync } from "./map-sync.js";
 import { SceneTemplates } from "./scene-templates.js";
 import { DialogPanel } from "./dialog-panel.js";
 import { ReviewQueue } from "./review-queue.js";
+import { FactionTracker } from "./faction-tracker.js";
+import { ThreadTracker } from "./thread-tracker.js";
+import { NPCGraph } from "./npc-graph.js";
+import { XPPanel } from "./xp-panel.js";
+import { CalendarPanel } from "./calendar-panel.js";
 
 const MODULE_ID = "sanctum";
-const DEFAULT_API = "http://tower.local:8000";
+const DEFAULT_API = "http://localhost:8000";
 
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, "apiUrl", {
@@ -60,6 +65,11 @@ Hooks.once("ready", () => {
   SceneTemplates.register();
   DialogPanel.register();
   ReviewQueue.register();
+  FactionTracker.register();
+  ThreadTracker.register();
+  NPCGraph.register();
+  XPPanel.register();
+  CalendarPanel.register();
   console.log(`${MODULE_ID} | Ready`);
 });
 
