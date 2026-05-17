@@ -1,9 +1,13 @@
-from fastapi import APIRouter, HTTPException
+import uuid
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from typing import Any
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from db import get_db
 from services.ollama import ollama
 from services.systems import get_system
+from services.context import build_session_context, format_context_for_prompt
 
 router = APIRouter()
 
@@ -11,6 +15,7 @@ router = APIRouter()
 class ExpandRequest(BaseModel):
     system: str = "ose"
     context: dict[str, Any] = {}
+    campaign_id: uuid.UUID | None = None   # if set, live session context is injected
 
 
 class SceneExpandRequest(ExpandRequest):
@@ -31,57 +36,7 @@ class QueryRequest(BaseModel):
     prompt: str
     system: str = "ose"
     context: dict[str, Any] = {}
-
-
-@router.post("/expand/scene")
-async def expand_scene(req: SceneExpandRequest):
-    sys = get_system(req.system)
-    prompt = sys.scene_prompt.format(
-        description=req.description,
-        context=req.context,
-    )
-    text = await ollama.generate(prompt, system=sys.system_prompt())
-    return {"result": text, "system": req.system}
-
-
-@router.post("/expand/npc")
-async def expand_npc(req: NPCExpandRequest):
-    sys = get_system(req.system)
-    prompt = sys.npc_prompt.format(
-        npc_name=req.npc_name,
-        role=req.role,
-        context=req.context,
-    )
-    text = await ollama.generate(prompt, system=sys.system_prompt())
-    return {"result": text, "system": req.system}
-
-
-@router.post("/expand/location")
-async def expand_location(req: LocationExpandRequest):
-    sys = get_system(req.system)
-    prompt = sys.location_prompt.format(
-        location_name=req.location_name,
-        terrain=req.terrain,
-        context=req.context,
-    )
-    text = await ollama.generate(prompt, system=sys.system_prompt())
-    return {"result": text, "system": req.system}
-
-
-@router.post("/query")
-async def query(req: QueryRequest):
-    try:
-        sys = get_system(req.system)
-        system_prompt = sys.system_prompt()
-    except ValueError:
-        system_prompt = None
-
-    full_prompt = req.prompt
-    if req.context:
-        full_prompt = f"Context: {req.context}\n\n{req.prompt}"
-
-    text = await ollama.generate(full_prompt, system=system_prompt)
-    return {"result": text, "system": req.system}
+    campaign_id: uuid.UUID | None = None
 
 
 class HandoutRequest(BaseModel):
@@ -120,6 +75,62 @@ _HANDOUT_PROMPTS: dict[str, str] = {
         "reputation, apparent goals, and one known leader or symbol. Context: {context}"
     ),
 }
+
+
+async def _enrich_system_prompt(base: str, campaign_id: uuid.UUID | None, db: AsyncSession) -> str:
+    """Append live session context to the system prompt when a campaign_id is provided."""
+    if campaign_id is None:
+        return base
+    ctx = await build_session_context(db, campaign_id)
+    extra = format_context_for_prompt(ctx)
+    if extra:
+        return f"{base}\n\nCurrent campaign context:\n{extra}"
+    return base
+
+
+@router.post("/expand/scene")
+async def expand_scene(req: SceneExpandRequest, db: AsyncSession = Depends(get_db)):
+    sys = get_system(req.system)
+    system_prompt = await _enrich_system_prompt(sys.system_prompt(), req.campaign_id, db)
+    prompt = sys.scene_prompt.format(description=req.description, context=req.context)
+    text = await ollama.generate(prompt, system=system_prompt)
+    return {"result": text, "system": req.system}
+
+
+@router.post("/expand/npc")
+async def expand_npc(req: NPCExpandRequest, db: AsyncSession = Depends(get_db)):
+    sys = get_system(req.system)
+    system_prompt = await _enrich_system_prompt(sys.system_prompt(), req.campaign_id, db)
+    prompt = sys.npc_prompt.format(npc_name=req.npc_name, role=req.role, context=req.context)
+    text = await ollama.generate(prompt, system=system_prompt)
+    return {"result": text, "system": req.system}
+
+
+@router.post("/expand/location")
+async def expand_location(req: LocationExpandRequest, db: AsyncSession = Depends(get_db)):
+    sys = get_system(req.system)
+    system_prompt = await _enrich_system_prompt(sys.system_prompt(), req.campaign_id, db)
+    prompt = sys.location_prompt.format(
+        location_name=req.location_name, terrain=req.terrain, context=req.context
+    )
+    text = await ollama.generate(prompt, system=system_prompt)
+    return {"result": text, "system": req.system}
+
+
+@router.post("/query")
+async def query(req: QueryRequest, db: AsyncSession = Depends(get_db)):
+    try:
+        sys = get_system(req.system)
+        system_prompt = await _enrich_system_prompt(sys.system_prompt(), req.campaign_id, db)
+    except ValueError:
+        system_prompt = None
+
+    full_prompt = req.prompt
+    if req.context:
+        full_prompt = f"Context: {req.context}\n\n{req.prompt}"
+
+    text = await ollama.generate(full_prompt, system=system_prompt)
+    return {"result": text, "system": req.system}
 
 
 @router.post("/handout")

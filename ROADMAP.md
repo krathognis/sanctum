@@ -50,18 +50,18 @@
 - [x] Handout → Foundry JournalEntry + optional Obsidian vault write
 - [x] Map sync: push Foundry Note pins → vault stubs; pull vault locations → map pins
 - [x] `/ai/handout` backend endpoint with per-type prompt templates
+- [x] Dungeon / settlement / battle / wilderness scene templates (SceneTemplates dialog)
+- [x] Hex exploration state tracking — HexMap + HexCell models, CRUD, /maps router, migration 0002
 - [ ] Import hex_crawl tile assets into Foundry scenes
-- [ ] Dungeon / settlement / battle map scene templates
-- [ ] Fog of war / hex exploration state tracking (backend + module)
 
 ---
 
 ## Phase 4 — AI Expansion
 
-- [ ] Context injection: auto-include active session + party in every AI request
+- [x] Context injection: active session + party pulled from DB into AI system prompt (opt-in via campaign_id)
+- [x] Random tables: OSE (dungeon dressing, encounters, treasure), DCC (weird dressing, corruption, encounters), SWN (location details, rumors) with optional AI flavor
 - [ ] Vault context: inject relevant NPC/location notes into AI prompts automatically
 - [ ] Dialog generator: multi-turn NPC conversation within system tone
-- [ ] Random table roller with AI flavor: OSE dungeon dressing, DCC weird mutations, etc.
 - [ ] Encounter builder: AI suggests encounters appropriate to dungeon level and system
 - [ ] Treasure generator: system-appropriate with AI description
 - [ ] Wandering monster tables: per-system, per-terrain

@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Optional
 
-from sqlalchemy import ForeignKey, Integer, Float, Boolean, Text, DateTime, String
+from sqlalchemy import ForeignKey, Integer, Float, Boolean, Text, DateTime, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -122,3 +122,36 @@ class Thread(Base):
     campaign: Mapped["Campaign"] = relationship(back_populates="threads")
     opened_in_session: Mapped[Optional["GameSession"]] = relationship(back_populates="threads_opened", foreign_keys=[opened_in_session_id])
     closed_in_session: Mapped[Optional["GameSession"]] = relationship(back_populates="threads_closed", foreign_keys=[closed_in_session_id])
+
+
+class HexMap(Base):
+    __tablename__ = "hex_maps"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    scene_name: Mapped[str] = mapped_column(String(200))
+    hex_type: Mapped[int] = mapped_column(Integer, default=2)   # 2=pointy-top 3=flat-top
+    hex_size: Mapped[int] = mapped_column(Integer, default=100)
+    cols: Mapped[int] = mapped_column(Integer, default=20)
+    rows: Mapped[int] = mapped_column(Integer, default=15)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    cells: Mapped[list["HexCell"]] = relationship(back_populates="hex_map", cascade="all, delete-orphan")
+
+
+class HexCell(Base):
+    __tablename__ = "hex_cells"
+    __table_args__ = (UniqueConstraint("hex_map_id", "col", "row", name="uq_hex_cell_pos"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    hex_map_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("hex_maps.id", ondelete="CASCADE"))
+    col: Mapped[int] = mapped_column(Integer)
+    row: Mapped[int] = mapped_column(Integer)
+    terrain: Mapped[str] = mapped_column(String(50), default="unknown")
+    explored: Mapped[bool] = mapped_column(Boolean, default=False)
+    has_feature: Mapped[bool] = mapped_column(Boolean, default=False)
+    feature_type: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)  # dungeon | settlement | lair | etc.
+    vault_path: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)   # linked Obsidian note
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+    hex_map: Mapped["HexMap"] = relationship(back_populates="cells")

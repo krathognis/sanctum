@@ -1,0 +1,73 @@
+{
+  "system": "dcc",
+  "tables": {
+    "dungeon_dressing": {
+      "description": "Weird atmospheric details for DCC dungeons",
+      "d20": [
+        "A wall that sweats a black, odorless liquid",
+        "Footprints that begin mid-corridor and simply stop",
+        "A door with no hinges and no handle, perfectly flush",
+        "The distant sound of something counting in an unknown language",
+        "A perfectly preserved finger, severed at the second joint, pointing down a passage",
+        "Graffiti in three different scripts, all saying the same thing (no one can read it)",
+        "A pool of mercury, shallow, perfectly still",
+        "Bones fused into the wall as if grown there",
+        "A smell like hot copper that intensifies then fades",
+        "A section of floor that rings hollow — but nothing is beneath it",
+        "A crude altar with a fresh offering no one remembers placing",
+        "Light that casts shadows in the wrong direction",
+        "A single word burned into the ceiling: WAIT",
+        "A large iron key, corroded, no keyhole nearby fits it",
+        "Handprints on the ceiling going the wrong direction",
+        "A perfectly round hole in the wall, dark, exactly eye level",
+        "The corpse of something that does not exist in any bestiary",
+        "A mirror that shows an empty room regardless of who stands before it",
+        "Sand on the floor — fine, white, nowhere near a beach",
+        "The temperature drops ten degrees in one step and returns in the next"
+      ]
+    },
+    "corruption_flavor": {
+      "description": "Minor corruption manifestations (flavor only, not mechanical)",
+      "d8": [
+        "Fingernails turn black at the tips for a day",
+        "A second shadow appears briefly, moving independently",
+        "Words spoken sound faintly echoed in an empty room",
+        "Food tastes of ash for an hour",
+        "One eye briefly reflects light like an animal's",
+        "A small burn mark appears on the palm — painless",
+        "The caster's breath is visible as black fog for one minute",
+        "Nearby candles gutter and lean toward the caster"
+      ]
+    },
+    "npc_motivation": {
+      "description": "What an NPC wants in a DCC setting",
+      "d12": [
+        "To escape a patron's service before the contract expires",
+        "To find proof that what they saw was not real",
+        "Coin enough to leave this cursed town forever",
+        "To warn someone — anyone — about what is coming",
+        "A specific book, burned in a fire they started themselves",
+        "Absolution — from anyone willing to grant it",
+        "To sell their luck before it runs completely out",
+        "The location of a lost sibling who went into the dungeon",
+        "To destroy a specific object they are afraid to touch",
+        "An audience with whatever lives at the bottom of this place",
+        "To die on their own terms",
+        "Simply to not be alone right now"
+      ]
+    },
+    "weird_encounter": {
+      "description": "DCC-flavored strange encounters",
+      "d8": [
+        "A 0-level peasant who has survived here for weeks on rats and prayer",
+        "A mercenary who has sold their name to a demon and forgotten it",
+        "A map-seller offering accurate maps of places that do not exist yet",
+        "A priest whose god has not answered prayers in three days",
+        "Twins, one of whom died this morning — the other hasn't noticed",
+        "A thief who stole something they cannot describe or put down",
+        "A wizard's apprentice carrying a message the wizard died before sending",
+        "A soldier guarding a door to a room that no longer exists"
+      ]
+    }
+  }
+}

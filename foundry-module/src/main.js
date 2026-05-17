@@ -4,6 +4,7 @@ import { SceneExpander } from "./scene-expand.js";
 import { HexMapCreator } from "./hex-map.js";
 import { HandoutManager } from "./handout-manager.js";
 import { MapSync } from "./map-sync.js";
+import { SceneTemplates } from "./scene-templates.js";
 
 const MODULE_ID = "sanctum";
 const DEFAULT_API = "http://tower.local:8000";
@@ -54,6 +55,7 @@ Hooks.once("ready", () => {
   HexMapCreator.register();
   HandoutManager.register();
   MapSync.register();
+  SceneTemplates.register();
   console.log(`${MODULE_ID} | Ready`);
 });
 

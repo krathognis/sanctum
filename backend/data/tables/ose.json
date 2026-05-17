@@ -1,0 +1,88 @@
+{
+  "system": "ose",
+  "tables": {
+    "dungeon_dressing": {
+      "description": "Atmospheric details found in dungeon rooms",
+      "d20": [
+        "A rusted iron torch bracket, empty",
+        "Scratches on the floor suggesting something heavy was dragged through",
+        "A faded chalk marking — an arrow, now pointing nowhere",
+        "The smell of old smoke and tallow",
+        "A scattering of gnawed bones, humanoid",
+        "Faint phosphorescent mold along the base of one wall",
+        "A hook driven into the ceiling — rope long since rotted away",
+        "A child's wooden toy, inexplicably present",
+        "Initials carved into the stone beside the door",
+        "The echo of dripping water from somewhere deeper",
+        "A smashed lantern, glass ground to powder underfoot",
+        "A crude map scratched into the wall — unreadable",
+        "A large dark stain, old and dried",
+        "Cobwebs thick as curtains in one corner",
+        "A single iron coin, face unfamiliar, worth nothing",
+        "A pile of empty sacks, rotted",
+        "A wooden peg driven into a crack — once held something",
+        "An unpleasant draft from under one flagstone",
+        "Scattered teeth, more than could belong to one creature",
+        "A patch of gravel, out of place on the stone floor"
+      ]
+    },
+    "wandering_encounter_dungeon": {
+      "description": "Dungeon level 1-2 wandering monsters (OSE)",
+      "d12": [
+        "1d6 Goblins (skulking, carrying stolen goods)",
+        "1d4 Orcs (patrol, suspicious)",
+        "2d6 Giant Rats",
+        "1d3 Skeletons (animated, purposeless)",
+        "1 Stirge (hungry, alone)",
+        "1d6 Kobolds (traps nearby, retreating to warn others)",
+        "1d4 Giant Centipedes",
+        "1 Zombie (shambling toward a sound)",
+        "1d6 Bandits (lost, hostile)",
+        "1 Giant Spider (above, waiting)",
+        "2d4 Rot Grubs (in a corpse)",
+        "1 Ghoul (hungry, fast)"
+      ]
+    },
+    "npc_motivation": {
+      "description": "What an NPC wants right now",
+      "d12": [
+        "To leave this place alive",
+        "Revenge against a specific person",
+        "Money — badly, immediately",
+        "To protect someone nearby",
+        "Information about a specific location",
+        "To sell something of dubious origin",
+        "To be believed about something outlandish",
+        "Religious obligation, sincere or feigned",
+        "To find a missing person",
+        "Employment, any kind",
+        "To deliver a message, unopened",
+        "To forget something terrible they witnessed"
+      ]
+    },
+    "reaction_flavor": {
+      "description": "Flavor text for NPC first reactions",
+      "d6": [
+        "Eyes narrow, hand drifts toward weapon",
+        "Backs against the nearest wall",
+        "Laughs — too loud, too long",
+        "Stares for a long uncomfortable moment",
+        "Immediately begins talking, nervously",
+        "Looks past them, calculating escape routes"
+      ]
+    },
+    "treasure_description": {
+      "description": "How treasure looks when found",
+      "d8": [
+        "Wrapped in oilcloth, still dry",
+        "Stuffed inside a cracked clay pot",
+        "Scattered across the floor as if dropped in haste",
+        "Hidden behind a loose stone, marked with a small X",
+        "In a rotting leather satchel, still mostly intact",
+        "Piled carelessly in a corner under old bones",
+        "Inside a locked iron box, key missing",
+        "Sewn into the lining of a ruined garment"
+      ]
+    }
+  }
+}

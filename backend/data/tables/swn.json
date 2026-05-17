@@ -1,0 +1,60 @@
+{
+  "system": "swn",
+  "tables": {
+    "location_detail": {
+      "description": "Atmospheric details for SWN/WWN locations",
+      "d20": [
+        "A terminal that powers on and off at irregular intervals",
+        "Graffiti in three languages, one pre-Silence",
+        "A photo-print of a family, faces scratched out",
+        "The smell of recycled air and old sweat",
+        "Emergency lighting only — red, flickering",
+        "A door sealed with mag-locks, controls fried",
+        "Boot prints in dust leading away but not back",
+        "A locker standing open, personal effects still inside",
+        "A handwritten note warning of something in Sector 7",
+        "The hum of a still-functioning system no one can identify",
+        "A shrine — mixed faiths, recent offerings",
+        "A child's drawing taped to a bulkhead",
+        "Blast scoring on one wall, old but never repaired",
+        "A body, desiccated, in a sealed environment suit",
+        "A message light blinking on an old comm panel",
+        "Equipment stacked neatly — someone intended to return",
+        "A section of floor that has been recently cleaned",
+        "A corporate logo, partially scrubbed off",
+        "The sound of movement one deck below, then silence",
+        "A handmade calendar tracking days in a system with no sun"
+      ]
+    },
+    "npc_motivation": {
+      "description": "What an NPC wants in SWN/WWN",
+      "d12": [
+        "Off this planet before the faction war starts",
+        "To find out what happened to their ship",
+        "Credits — the medical bills won't pay themselves",
+        "Evidence that a specific person is still alive",
+        "A contact who can move goods without customs inspection",
+        "To deliver a package without knowing what's in it",
+        "Revenge, but they'll settle for justice if it's cheaper",
+        "To recover data from a crashed pre-Silence installation",
+        "A new identity — the old one is too dangerous now",
+        "To warn the players about what's coming without implicating themselves",
+        "Someone to watch their back for the next six hours",
+        "Anything the players have that they don't"
+      ]
+    },
+    "faction_rumor": {
+      "description": "Faction-related rumors and hooks",
+      "d8": [
+        "The Merchant's Guild is hiring independent couriers — no questions asked",
+        "A pre-Silence cache was found; three factions already know",
+        "Someone is bribing port officials and it isn't who you'd expect",
+        "A local militia commander has gone off-script from their patron faction",
+        "A psychic has gone silent — their handler is quietly panicking",
+        "A shipment of medical supplies has been redirected; people will die",
+        "The sector governor owes a personal debt to someone very dangerous",
+        "A faction safe house has been compromised — by whom is unclear"
+      ]
+    }
+  }
+}
