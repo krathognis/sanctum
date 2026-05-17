@@ -39,6 +39,10 @@ export class DungeonTracker extends Application {
       lightSource: "torch",
       lightRemaining: 6,
       noise: 0,
+      failureClockEnabled: false,
+      failureClockMax: 10,
+      failureClockCurrent: 10,
+      encounterDie: "d6",
       log: [],
     };
   }
@@ -53,6 +57,9 @@ export class DungeonTracker extends Application {
     const lightPct = src.turns ? Math.max(0, (s.lightRemaining / src.turns) * 100) : 100;
     const wanderDue = s.turnsSinceWander >= 2;
     const restDue = s.turnsSinceRest >= 5;
+    const clockPct = s.failureClockEnabled
+      ? Math.max(0, (s.failureClockCurrent / s.failureClockMax) * 100)
+      : 100;
     return {
       ...s,
       lightSourceLabel: src.label,
@@ -61,6 +68,8 @@ export class DungeonTracker extends Application {
       lightOut: s.lightRemaining <= 0 && src.turns !== null,
       wanderDue,
       restDue,
+      clockPct,
+      clockExpired: s.failureClockEnabled && s.failureClockCurrent <= 0,
       lightSources: Object.entries(LIGHT_SOURCES).map(([k, v]) => ({
         key: k, label: v.label, selected: k === s.lightSource,
       })),
@@ -75,6 +84,10 @@ export class DungeonTracker extends Application {
     html.find("#dt-light-source").change((e) => this._setLightSource(e.target.value));
     html.find("#dt-light-refill").click(() => this._refillLight());
     html.find("#dt-reset").click(() => this._reset());
+    html.find("#dt-clock-toggle").click(() => this._toggleClock());
+    html.find("#dt-clock-tick").click(() => this._tickClock());
+    html.find("#dt-clock-max").change((e) => this._setClockMax(parseInt(e.target.value)));
+    html.find("#dt-encounter-die").change((e) => { this._state.encounterDie = e.target.value; this._saveState(); });
   }
 
   _advanceTurn(html) {
@@ -102,21 +115,55 @@ export class DungeonTracker extends Application {
   }
 
   _wanderCheck(html) {
-    const roll = Math.ceil(Math.random() * 6);
-    const encounter = roll === 1;
     const s = this._state;
+    const sides = s.encounterDie === "d8" ? 8 : 6;
+    const roll = Math.ceil(Math.random() * sides);
+    const encounter = roll === 1;
     s.turnsSinceWander = 0;
 
-    const system = window.Sanctum.system;
-    let tableKey = "wandering_dungeon_1_2";
     const msg = encounter
-      ? `⚔ Wandering check: ${roll}/6 — ENCOUNTER! Roll on wandering table.`
-      : `✓ Wandering check: ${roll}/6 — No encounter.`;
+      ? `⚔ Wandering check: ${roll}/${sides} — ENCOUNTER! Roll on wandering table.`
+      : `✓ Wandering check: ${roll}/${sides} — No encounter.`;
 
     this._log(msg);
     if (encounter) {
       ui.notifications.warn(`Sanctum | Wandering Monster! Turn ${s.turn}`);
     }
+    this._saveState();
+    this.render();
+  }
+
+  _toggleClock() {
+    const s = this._state;
+    s.failureClockEnabled = !s.failureClockEnabled;
+    if (s.failureClockEnabled) {
+      s.failureClockCurrent = s.failureClockMax;
+      this._log(`Failure Clock started (${s.failureClockMax} beats).`);
+    } else {
+      this._log("Failure Clock disabled.");
+    }
+    this._saveState();
+    this.render();
+  }
+
+  _tickClock() {
+    const s = this._state;
+    if (!s.failureClockEnabled) return;
+    s.failureClockCurrent = Math.max(0, s.failureClockCurrent - 1);
+    if (s.failureClockCurrent === 0) {
+      this._log("⚠ FAILURE CLOCK EXPIRED — the scenario consequence triggers!");
+      ui.notifications.error(`Sanctum | Failure Clock: ZERO — consequence triggers!`);
+    } else {
+      this._log(`Failure Clock ticked: ${s.failureClockCurrent}/${s.failureClockMax} remaining.`);
+    }
+    this._saveState();
+    this.render();
+  }
+
+  _setClockMax(val) {
+    if (!val || val < 1) return;
+    this._state.failureClockMax = val;
+    this._state.failureClockCurrent = val;
     this._saveState();
     this.render();
   }
@@ -157,7 +204,9 @@ export class DungeonTracker extends Application {
     if (!confirm("Reset dungeon tracker to turn 1?")) return;
     this._state = {
       turn: 1, turnsSinceWander: 0, turnsSinceRest: 0,
-      lightSource: "torch", lightRemaining: 6, noise: 0, log: [],
+      lightSource: "torch", lightRemaining: 6, noise: 0,
+      failureClockEnabled: false, failureClockMax: 10, failureClockCurrent: 10,
+      encounterDie: "d6", log: [],
     };
     this._saveState();
     this.render();

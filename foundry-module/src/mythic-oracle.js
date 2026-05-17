@@ -83,6 +83,8 @@ export class MythicOracle extends Application {
     html.find("#oracle-chaos-up").click(() => this._adjustChaos(1));
     html.find("#oracle-chaos-down").click(() => this._adjustChaos(-1));
     html.find("#oracle-clear-log").click(() => this._clearLog());
+    html.find("#oracle-degrees-btn").click(() => this._degreesCheck(html));
+    html.find("#oracle-detail-btn").click(() => this._detailCheck(html));
   }
 
   async _initOracle() {
@@ -147,6 +149,58 @@ export class MythicOracle extends Application {
         <strong>Random Event: ${result.focus}</strong>
         <span class="oracle-meta">${result.focus_description}</span>
         <span class="oracle-meaning">⚡ ${result.meaning}</span>
+      </div>
+    `);
+  }
+
+  async _degreesCheck(html) {
+    const odds = html.find("#oracle-odds-select").val();
+    const question = html.find("#oracle-question").val().trim();
+
+    const result = await window.Sanctum.fetch(`/oracle/${this._campaignId}/degrees-check`, {
+      method: "POST",
+      body: JSON.stringify({ odds, question }),
+    });
+
+    const degreeClass = {
+      "Absolute Yes": "oracle-yes-ex",
+      "Yes":          "oracle-yes",
+      "Maybe":        "oracle-maybe",
+      "No":           "oracle-no",
+      "Absolute No":  "oracle-no-ex",
+    }[result.degree] || "oracle-yes";
+
+    this._appendResult(html, `
+      <div class="oracle-result ${degreeClass}">
+        ${question ? `<em>${question}</em><br>` : ""}
+        <strong>${result.degree}</strong>
+        <span class="oracle-meta">Degrees · Roll ${result.roll} vs ${result.threshold} (${ODDS_LABELS[odds]}, CF ${result.chaos_factor})</span>
+        ${result.random_event_triggered ? '<span class="oracle-event-flag">⚡ Random Event triggered!</span>' : ""}
+      </div>
+    `);
+
+    if (result.random_event && result.random_event.meaning) {
+      this._appendResult(html, `
+        <div class="oracle-result oracle-event">
+          <strong>Random Event: ${result.random_event.focus}</strong>
+          <span class="oracle-meaning">⚡ ${result.random_event.meaning}</span>
+        </div>
+      `);
+    }
+
+    html.find("#oracle-question").val("");
+  }
+
+  async _detailCheck(html) {
+    const result = await window.Sanctum.fetch(`/oracle/${this._campaignId}/detail-check`, {
+      method: "POST",
+    });
+
+    this._appendResult(html, `
+      <div class="oracle-result oracle-detail">
+        <strong>Detail: ${result.focus}</strong>
+        <span class="oracle-meaning">🔍 ${result.meaning}</span>
+        <span class="oracle-meta">CF ${result.chaos_factor} · Focus d10: ${result.focus_roll}</span>
       </div>
     `);
   }

@@ -109,6 +109,57 @@
 
 ---
 
+## Phase 8 — World Generation & Overland (planned)
+
+### Source stack (design reference)
+- **Mythic GME 2e** — Fate Check, Scene Check, Random Event, chaos factor (already implemented Phase 6)
+- **Mythic Variations 1 & 2** — Detail Check, Behavior Check, complex questions; Detail Check Revisited (Vol 56) integrates with 2e
+- **Adventure Crafter** — adventure arc generation (Themes, PlotPoints, Characters, Turning Points)
+- **Location Crafter** — fills individual hex/dungeon locations with Purpose, Focus, descriptors, NPCs, features
+- **Mythic Magazine Vol 49 — Society Crafter** — faction/civilization setup: origin, productivity, culture, covenants, defense, Society Events table
+- **Mythic Magazine Vol 60 — Fantasy World Crafter** — world-level setup: sub-genre, mythology, Central Society (calls Society Crafter), magic, monsters, threats; World Meaning Table, Adventure Seeds
+- **Mythic Magazine Vol 61 — City Crafter** — settlement level: City Identity, five Districts, City Map, City Events, four Landmarks
+- **Mythic Magazine Vol 63 — Campaign Crafter** — campaign arc: Hook, End Goal, Running Influences, Crucial Characters, Grand Conclusion; includes Rivals system
+- **Mythic Magazine Vol 25** — Handling Long Journeys: Journey Segmentation, Journey Check Table, Journey Events Elements
+- **Mythic Magazine Vol 51/62 — Event Crafter Collections** — Fantasy Treasure, Mercenary Missions, Quest Waypoints (Vol 62); Conspiracy, Creature Feature, Catastrophe (Vol 51)
+- **Mythic Magazine Vol 56 — Detail Check Revisited** — integrates Variations II Detail Check with GME 2e chaos factor
+- **Mythic Magazine Vol 61 — Degrees of Fate** — 5-level Yes/No oracle vs binary Fate Check
+- **SYWTBAGM (Justin Alexander)** — node-based scenario design (structural connectivity layer); failure clock; 4-watch hexcrawl running sheet; 12-mile hex alternative; comprehensive hexmap/dungeon symbol sets
+- **Justin Alexander Hexcrawl Series** — thealexandrian.net; hexcrawl procedures, navigation, encounter distance, watch structure
+- **Dolmenwood Campaign Book (Necrotic Gnome)** — weather tables (encoded: `backend/data/tables/weather.json`); getting lost procedures; foraging; OSE-compatible wilderness procedures; Seasons & Unseasons
+
+### Planned features
+
+#### Oracle enhancements
+- [x] Detail Check Revisited (Vol 56): Detail Focus table wired to chaos factor in MythicOracle panel (`POST /oracle/{id}/detail-check`)
+- [x] Degrees of Fate (Vol 61): 5-level oracle mode toggle in MythicOracle panel (`POST /oracle/{id}/degrees-check`)
+
+#### World / campaign setup endpoints
+- [x] `POST /world/setup` — Fantasy World Crafter (sub-genre, mythology, magic, threats, tone + AI overview + seed)
+- [x] `POST /world/society` — Society Crafter (origin, productivity, defense, culture, current event + AI expansion)
+- [x] `POST /world/settlement` — City Crafter (identity, 5 districts, 4 landmarks + AI names + rumour hook)
+- [x] `POST /world/campaign` — Campaign Crafter (hook, goal, 2 influences, rival + AI opening scene)
+- [x] WorldBuilder Foundry panel — tabbed UI (World / Society / Settlement / Campaign), seed input, Save to Journal
+
+#### Overland & travel
+- [ ] Journey Tracker Foundry panel — per-watch travel procedure (Vol 25): watch counter, Journey Check, Journey Events, weather roll, getting lost
+- [ ] `GET /rules/weather?season=` — 2d6 weather roll from Dolmenwood tables with I/V/W effects; optional AI flavor
+- [ ] `POST /world/tick` — monthly world tick: Society Events roll per faction, Event Crafter Collection roll, faction turn advancement
+- [ ] Wandering monster tables: per-terrain data files to complete existing endpoint (forest, hills, swamp, mountains, road, coast, desert)
+
+#### Dungeon
+- [ ] Failure Clock field in DungeonTracker panel (optional countdown; configurable max; AI-flavored zero event)
+- [ ] Dungeon node map: adjacency list on dungeon record (node IDs + connections) for Location Crafter context injection
+- [ ] Encounter check mode toggle: d6 (OSE default 1-in-6) vs d8 (SYWTBAGM 1-in-8) in DungeonTracker settings
+
+#### Data & DB extensions
+- [ ] NarrativeCharacter DB table — Mythic GME cast list (name, role, status, thread associations)
+- [ ] Settlement DB entity — links hex → faction, stores City Crafter output
+- [ ] Dungeon DB extended fields — cross-section layout, dungeon tags, faction ecology
+- [ ] Faction DB extended fields — problem, goal, domain_title, society_events_table reference
+
+---
+
 ## Backlog / Under Consideration
 
 - [?] Ambient audio hooks (link scene type to audio triggers in Foundry)
@@ -117,3 +168,4 @@
 - [?] Import: hex_crawl world data → Obsidian vault + Foundry scenes
 - [?] SWN sector generator integration
 - [?] OSRIC 3.0 — update rules module when released
+- [?] Alexander Hexcrawl series procedures — navigation rules, hex turn structure, pointcrawl variant

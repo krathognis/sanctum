@@ -14,6 +14,8 @@ import { XPPanel } from "./xp-panel.js";
 import { CalendarPanel } from "./calendar-panel.js";
 import { MythicOracle } from "./mythic-oracle.js";
 import { DungeonTracker } from "./dungeon-tracker.js";
+import { JourneyTracker } from "./journey-tracker.js";
+import { WorldBuilder } from "./world-builder.js";
 
 const MODULE_ID = "sanctum";
 const DEFAULT_API = "http://localhost:8000";
@@ -75,6 +77,8 @@ Hooks.once("ready", () => {
   CalendarPanel.register();
   MythicOracle.register();
   DungeonTracker.register();
+  JourneyTracker.register();
+  WorldBuilder.register();
   console.log(`${MODULE_ID} | Ready`);
 });
 

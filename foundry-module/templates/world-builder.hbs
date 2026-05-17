@@ -1,0 +1,112 @@
+<div class="sanctum-wb-inner">
+  <div class="wb-tabs">
+    {{#each tabs}}
+      <button class="wb-tab-btn {{#if this.active}}wb-tab-active{{/if}}" data-tab="{{this.key}}">
+        {{this.label}}
+      </button>
+    {{/each}}
+  </div>
+
+  <div class="wb-inputs">
+    {{#if (or (eq activeTab "society") (eq activeTab "settlement"))}}
+      <div class="wb-input-row">
+        <label class="wb-label">Name</label>
+        <input id="wb-name" type="text" class="wb-text-input" placeholder="Optional name…" />
+      </div>
+    {{/if}}
+
+    {{#if (eq activeTab "settlement")}}
+      <div class="wb-input-row">
+        <label class="wb-label">Society</label>
+        <input id="wb-context" type="text" class="wb-text-input" placeholder="Parent society / faction name…" />
+      </div>
+    {{/if}}
+
+    {{#if (eq activeTab "campaign")}}
+      <div class="wb-input-row">
+        <label class="wb-label">World context</label>
+        <input id="wb-context" type="text" class="wb-text-input" placeholder="Paste world overview for coherence…" />
+      </div>
+    {{/if}}
+
+    <div class="wb-input-row">
+      <label class="wb-label">Seed</label>
+      <input id="wb-seed" type="text" class="wb-text-input" placeholder="Optional constraint or flavour note…" />
+    </div>
+
+    <button id="wb-generate-btn" class="sanctum-btn-primary wb-gen-btn">
+      {{#if loading}}Generating…{{else}}Generate{{/if}}
+    </button>
+  </div>
+
+  {{#if loading}}
+    <div class="wb-loading">⏳ Asking the oracle…</div>
+  {{/if}}
+
+  {{#if result}}
+    {{#if result.error}}
+      <div class="sanctum-error">⚠ {{result.error}}</div>
+    {{else}}
+
+      <div class="wb-result">
+
+        {{#if (eq activeTab "world")}}
+          <div class="wb-field"><span class="wb-field-label">Sub-genre</span> {{result.subgenre}}</div>
+          <div class="wb-field"><span class="wb-field-label">Mythology</span> {{result.mythology}}</div>
+          <div class="wb-field"><span class="wb-field-label">Magic</span> {{result.magic}}</div>
+          {{#each result.threats}}
+            <div class="wb-field"><span class="wb-field-label">Threat</span> {{this}}</div>
+          {{/each}}
+          <div class="wb-field"><span class="wb-field-label">Tone</span> {{result.tone}}</div>
+        {{/if}}
+
+        {{#if (eq activeTab "society")}}
+          {{#if result.name}}<div class="wb-field"><span class="wb-field-label">Name</span> {{result.name}}</div>{{/if}}
+          <div class="wb-field"><span class="wb-field-label">Origin</span> {{result.origin}}</div>
+          <div class="wb-field"><span class="wb-field-label">Productivity</span> {{result.productivity}}</div>
+          <div class="wb-field"><span class="wb-field-label">Defense</span> {{result.defense}}</div>
+          <div class="wb-field"><span class="wb-field-label">Culture</span> {{result.culture}}</div>
+          <div class="wb-field wb-field-event"><span class="wb-field-label">Event</span> {{result.current_event}}</div>
+        {{/if}}
+
+        {{#if (eq activeTab "settlement")}}
+          {{#if result.name}}<div class="wb-field"><span class="wb-field-label">Name</span> {{result.name}}</div>{{/if}}
+          <div class="wb-field"><span class="wb-field-label">Identity</span> {{result.identity}}</div>
+          <div class="wb-field-list">
+            <span class="wb-field-label">Districts</span>
+            <ol class="wb-list">
+              {{#each result.districts}}<li>{{this}}</li>{{/each}}
+            </ol>
+          </div>
+          <div class="wb-field-list">
+            <span class="wb-field-label">Landmarks</span>
+            <ol class="wb-list">
+              {{#each result.landmarks}}<li>{{this}}</li>{{/each}}
+            </ol>
+          </div>
+        {{/if}}
+
+        {{#if (eq activeTab "campaign")}}
+          <div class="wb-field"><span class="wb-field-label">Hook</span> {{result.hook}}</div>
+          <div class="wb-field"><span class="wb-field-label">Goal</span> {{result.goal}}</div>
+          <div class="wb-field"><span class="wb-field-label">Rival</span> {{result.rival}}</div>
+          <div class="wb-field-list">
+            <span class="wb-field-label">Influences</span>
+            <ul class="wb-list">
+              {{#each result.influences}}<li>{{this}}</li>{{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        {{#if result.description}}
+          <div class="wb-description">{{result.description}}</div>
+        {{/if}}
+
+        <button id="wb-save-journal-btn" class="sanctum-btn-secondary wb-save-btn">
+          📖 Save to Journal
+        </button>
+
+      </div>
+    {{/if}}
+  {{/if}}
+</div>

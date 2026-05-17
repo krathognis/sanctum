@@ -135,6 +135,82 @@ def _scene_check(chaos: int) -> dict:
     return {"roll": roll, "chaos_factor": chaos, "outcome": outcome, "description": desc}
 
 
+# Detail Focus table (d10) — Detail Check Revisited, Mythic Magazine Vol 56
+DETAIL_FOCUS = [
+    "Visual — something notable to see: colour, light, shape, movement",
+    "Auditory — a sound or conspicuous silence",
+    "Olfactory / tactile — smell, taste, or texture",
+    "Spatial — layout, scale, distance, or proximity",
+    "Atmospheric — mood, emotional tone, or ambient tension",
+    "Creature / person — behaviour, expression, or appearance",
+    "Object / item — condition, apparent purpose, or origin",
+    "Temporal — age, history, or evidence of recent change",
+    "Structural — construction, materials, or state of repair",
+    "Incongruous — something that does not fit; a contradiction",
+]
+
+
+def _detail_check(chaos: int) -> dict:
+    """Detail Check Revisited (Vol 56): asks 'what detail stands out?'
+    Higher chaos = more unusual or contradictory detail focus."""
+    focus_roll = random.randint(1, 10)
+    # At high chaos, bias toward incongruous / atmospheric
+    if chaos >= 7 and random.randint(1, 6) == 1:
+        focus_roll = random.choice([5, 10])
+    focus = DETAIL_FOCUS[focus_roll - 1]
+    action = ACTION_WORDS[random.randint(0, len(ACTION_WORDS) - 1)]
+    subject = SUBJECT_WORDS[random.randint(0, len(SUBJECT_WORDS) - 1)]
+    return {
+        "chaos_factor": chaos,
+        "focus_roll": focus_roll,
+        "focus": focus,
+        "action": action,
+        "subject": subject,
+        "meaning": f"{action} / {subject}",
+    }
+
+
+def _degrees_of_fate(odds_key: str, chaos: int, question: str = "") -> dict:
+    """Degrees of Fate (Vol 61): 5-level outcome instead of binary Yes/No.
+    Bands: Absolute Yes | Yes | Maybe | No | Absolute No"""
+    threshold = _fate_threshold(odds_key, chaos)
+    roll = random.randint(1, 100)
+
+    abs_yes_ceil = max(1, int(threshold * 0.4))
+    maybe_ceil   = min(99, threshold + max(1, int((100 - threshold) * 0.12)))
+    no_ceil      = min(99, threshold + max(1, int((100 - threshold) * 0.65)))
+
+    if roll <= abs_yes_ceil:
+        degree = "Absolute Yes"
+        yes = True
+    elif roll <= threshold:
+        degree = "Yes"
+        yes = True
+    elif roll <= maybe_ceil:
+        degree = "Maybe"
+        yes = None
+    elif roll <= no_ceil:
+        degree = "No"
+        yes = False
+    else:
+        degree = "Absolute No"
+        yes = False
+
+    d1, d2 = roll // 10, roll % 10
+    random_event = (d1 == d2) and (roll // 11 <= chaos)
+
+    return {
+        "question": question,
+        "odds": odds_key,
+        "chaos_factor": chaos,
+        "threshold": threshold,
+        "roll": roll,
+        "degree": degree,
+        "yes": yes,
+        "random_event_triggered": random_event,
+    }
+
+
 def _random_event() -> dict:
     focus_roll = random.randint(1, 100)
     focus = next(
@@ -264,6 +340,50 @@ async def random_event(campaign_id: uuid.UUID, db: AsyncSession = Depends(get_db
     await db.commit()
 
     return result
+
+
+@router.post("/{campaign_id}/detail-check")
+async def detail_check(campaign_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    state = await _get(db, campaign_id)
+    if not state:
+        raise HTTPException(status_code=404, detail="Oracle not found")
+
+    result = _detail_check(state.chaos_factor)
+
+    log = list(state.log or [])
+    log.append({"type": "detail", "ts": datetime.utcnow().isoformat(), **result})
+    state.log = log[-50:]
+    await db.commit()
+
+    return result
+
+
+class DegreesCheckRequest(BaseModel):
+    odds: str = "fifty_fifty"
+    question: str = ""
+
+
+@router.post("/{campaign_id}/degrees-check")
+async def degrees_check(campaign_id: uuid.UUID, body: DegreesCheckRequest, db: AsyncSession = Depends(get_db)):
+    state = await _get(db, campaign_id)
+    if not state:
+        raise HTTPException(status_code=404, detail="Oracle not found")
+
+    result = _degrees_of_fate(body.odds, state.chaos_factor, body.question)
+
+    log = list(state.log or [])
+    log.append({"type": "degrees", "ts": datetime.utcnow().isoformat(), **result})
+    state.log = log[-50:]
+
+    if result["random_event_triggered"]:
+        event = _random_event()
+        log.append({"type": "event", "ts": datetime.utcnow().isoformat(), **event})
+        state.log = log[-50:]
+        result["random_event"] = event
+
+    await db.commit()
+    await db.refresh(state)
+    return {**result, "chaos_factor": state.chaos_factor}
 
 
 @router.get("/{campaign_id}/log")

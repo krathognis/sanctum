@@ -1,0 +1,156 @@
+/* Solo Field Manual — print stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Crimson+Pro:wght@400;600&display=swap');
+
+:root {
+  --ink: #1a1a1a;
+  --rule: #888;
+  --accent: #2c2c2c;
+  --bg-head: #f0ede6;
+  --border: #bbb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Crimson Pro', 'Georgia', serif;
+  font-size: 10.5pt;
+  color: var(--ink);
+  background: white;
+  max-width: 7.5in;
+  margin: 0 auto;
+  padding: 0.5in 0.6in;
+  line-height: 1.4;
+}
+
+h1.title {
+  font-size: 22pt;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin-bottom: 2pt;
+}
+
+p.subtitle {
+  text-align: center;
+  font-style: italic;
+  font-size: 11pt;
+  color: #555;
+  margin-bottom: 18pt;
+}
+
+.part-header {
+  font-size: 13pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: var(--bg-head);
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding: 4pt 6pt;
+  margin: 12pt 0 8pt 0;
+}
+
+h2 {
+  font-size: 11pt;
+  font-weight: 600;
+  margin: 10pt 0 4pt 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1pt;
+}
+
+h3 {
+  font-size: 10.5pt;
+  font-weight: 600;
+  margin: 8pt 0 3pt 0;
+  font-style: italic;
+}
+
+p { margin: 3pt 0; }
+
+ul, ol { padding-left: 1.2em; margin: 3pt 0; }
+li { margin: 1pt 0; }
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 8pt 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin: 4pt 0 8pt 0;
+}
+
+thead tr {
+  background: var(--bg-head);
+}
+
+th {
+  font-weight: 600;
+  text-align: left;
+  padding: 3pt 5pt;
+  border: 1px solid var(--border);
+  font-size: 9pt;
+}
+
+td {
+  padding: 2pt 5pt;
+  border: 1px solid #d0d0d0;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: #faf9f7; }
+
+td:first-child, th:first-child { white-space: nowrap; }
+
+/* Two-column layout for side-by-side tables */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12pt;
+  margin: 4pt 0;
+}
+
+/* Tracking boxes */
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 9.5pt;
+  background: #f5f4f0;
+  padding: 1pt 3pt;
+  border: 1px solid #ddd;
+}
+
+/* Page breaks */
+.pagebreak {
+  page-break-before: always;
+  break-before: page;
+}
+
+/* Chaos factor display */
+p code {
+  letter-spacing: 0.1em;
+}
+
+/* Footer / source line */
+p:last-child em {
+  font-size: 8pt;
+  color: #666;
+}
+
+@media print {
+  body {
+    padding: 0.4in 0.5in;
+    font-size: 9.5pt;
+  }
+  .pagebreak {
+    page-break-before: always;
+  }
+  a { color: inherit; text-decoration: none; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+}

@@ -45,8 +45,12 @@
     </div>
 
     <div class="oracle-action-row">
+      <button id="oracle-degrees-btn" class="sanctum-btn-secondary" title="5-level outcome: Absolute Yes / Yes / Maybe / No / Absolute No">◈ Degrees</button>
       <button id="oracle-scene-btn" class="sanctum-btn-secondary">Scene Check</button>
       <button id="oracle-event-btn" class="sanctum-btn-secondary">⚡ Random Event</button>
+    </div>
+    <div class="oracle-action-row">
+      <button id="oracle-detail-btn" class="sanctum-btn-secondary" title="What detail stands out? (Detail Check Revisited, Vol 56)">🔍 Detail Check</button>
       <button id="oracle-clear-log" class="sanctum-btn-secondary" style="margin-left:auto">Clear Log</button>
     </div>
 
@@ -68,6 +72,19 @@
           <div class="oracle-result oracle-event">
             <strong>{{this.focus}}</strong>
             <span class="oracle-meaning">⚡ {{this.meaning}}</span>
+          </div>
+        {{else if (eq this.type "degrees")}}
+          <div class="oracle-result oracle-degrees">
+            {{#if this.question}}<em>{{this.question}}</em><br>{{/if}}
+            <strong>{{this.degree}}</strong>
+            <span class="oracle-meta">Degrees · Roll {{this.roll}} vs {{this.threshold}} (CF {{this.chaos_factor}})</span>
+            {{#if this.random_event_triggered}}<span class="oracle-event-flag">⚡ Random Event</span>{{/if}}
+          </div>
+        {{else if (eq this.type "detail")}}
+          <div class="oracle-result oracle-detail">
+            <strong>Detail: {{this.focus}}</strong>
+            <span class="oracle-meaning">🔍 {{this.meaning}}</span>
+            <span class="oracle-meta">CF {{this.chaos_factor}} · Focus d10: {{this.focus_roll}}</span>
           </div>
         {{/if}}
       {{else}}

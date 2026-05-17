@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Solo Play Field Manual</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="print.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Solo Play Field Manual</h1>
+<p class="subtitle">OSE / OSE Advanced — Offline Reference</p>
+</header>
+<div class="part-header">
+Part 1 — The Oracle
+</div>
+<h2 id="chaos-factor">Chaos Factor</h2>
+<p>Track on a d10. <strong>Start at 5.</strong> Range: 1–9.</p>
+<ul>
+<li>Scene ends <strong>worse</strong> than expected → raise CF by 1</li>
+<li>Scene ends <strong>better</strong> than expected → lower CF by
+1</li>
+<li>Scene ends <strong>as expected</strong> → no change</li>
+</ul>
+<p><strong>Chaos Factor:</strong>
+<code>[ 1 ][ 2 ][ 3 ][ 4 ][ 5 ][ 6 ][ 7 ][ 8 ][ 9 ]</code></p>
+<hr />
+<h2 id="fate-check">Fate Check</h2>
+<p>Roll <strong>d100</strong> (2d10: tens + units). Read result against
+the table below. Roll ≤ threshold = <strong>YES</strong>; roll &gt;
+threshold = <strong>NO</strong>.</p>
+<p><strong>Exceptional Yes:</strong> Both dice show the same digit and
+result is Yes. <strong>Exceptional No:</strong> Both dice show the same
+digit and result is No. <strong>Random Event trigger:</strong> Either
+die shows a value ≤ the current Chaos Factor while the other die shows a
+value &gt; CF.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Odds</th>
+<th style="text-align: right;">CF 1</th>
+<th style="text-align: right;">CF 2</th>
+<th style="text-align: right;">CF 3</th>
+<th style="text-align: right;">CF 4</th>
+<th style="text-align: right;">CF 5</th>
+<th style="text-align: right;">CF 6</th>
+<th style="text-align: right;">CF 7</th>
+<th style="text-align: right;">CF 8</th>
+<th style="text-align: right;">CF 9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Impossible</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td style="text-align: left;">No way</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td style="text-align: left;">Very unlikely</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unlikely</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td style="text-align: left;">50/50</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td style="text-align: left;">Somewhat likely</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr>
+<td style="text-align: left;">Likely</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr>
+<td style="text-align: left;">Very likely</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr>
+<td style="text-align: left;">Near certain</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr>
+<td style="text-align: left;">Has to be</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="scene-check">Scene Check</h2>
+<p>Before each scene, state your intended scene then roll
+<strong>d10</strong> vs the current CF.</p>
+<ul>
+<li>Roll <strong>&gt; CF</strong> → Scene proceeds as expected</li>
+<li>Roll <strong>≤ CF</strong> → Something unexpected; roll d10 again:
+<ul>
+<li>Roll <strong>≤ CF ÷ 2</strong> (round down) →
+<strong>Interrupt:</strong> new scene entirely; roll Random Event</li>
+<li>Roll <strong>&gt; CF ÷ 2</strong> → <strong>Altered:</strong> scene
+happens but with a complication or twist</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="random-event">Random Event</h2>
+<p>Roll <strong>d10</strong> for Focus, <strong>d20</strong> each for
+Action and Subject. Combine into a two-word prompt and interpret in
+context.</p>
+<p><strong>Focus (d10)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d10</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Remote event (no direct connection to threads)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>NPC takes an action</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>A new NPC is introduced</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Event moves a thread forward</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Event moves a thread backward</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>A thread closes or resolves</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Something negative happens to the PC</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Something positive happens to the PC</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Ambiguous event (unclear meaning)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>New entity enters the story</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Action (d20)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d20</th>
+<th>Action</th>
+<th style="text-align: right;">d20</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Attain</td>
+<td style="text-align: right;">11</td>
+<td>Move</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Betray</td>
+<td style="text-align: right;">12</td>
+<td>Neglect</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Create</td>
+<td style="text-align: right;">13</td>
+<td>Oppose</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Destroy</td>
+<td style="text-align: right;">14</td>
+<td>Pursue</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Discover</td>
+<td style="text-align: right;">15</td>
+<td>Reduce</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>End</td>
+<td style="text-align: right;">16</td>
+<td>Reveal</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Escape</td>
+<td style="text-align: right;">17</td>
+<td>Separate</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Harm</td>
+<td style="text-align: right;">18</td>
+<td>Strengthen</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Help</td>
+<td style="text-align: right;">19</td>
+<td>Take</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Introduce</td>
+<td style="text-align: right;">20</td>
+<td>Transform</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Subject (d20)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d20</th>
+<th>Subject</th>
+<th style="text-align: right;">d20</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>A plan</td>
+<td style="text-align: right;">11</td>
+<td>The journey</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>A relationship</td>
+<td style="text-align: right;">12</td>
+<td>Knowledge</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>A resource</td>
+<td style="text-align: right;">13</td>
+<td>Leadership</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>An enemy</td>
+<td style="text-align: right;">14</td>
+<td>Mundane needs</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>An obstacle</td>
+<td style="text-align: right;">15</td>
+<td>Nature</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Ambitions</td>
+<td style="text-align: right;">16</td>
+<td>Power</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Battle</td>
+<td style="text-align: right;">17</td>
+<td>The quest</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Danger</td>
+<td style="text-align: right;">18</td>
+<td>Rumour</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Freedom</td>
+<td style="text-align: right;">19</td>
+<td>Safety</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Hardship</td>
+<td style="text-align: right;">20</td>
+<td>The unexpected</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="thread-character-lists">Thread &amp; Character Lists</h2>
+<p><strong>Active Threads</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thread</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Characters / NPCs</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Role</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="pagebreak">
+
+</div>
+<div class="part-header">
+Part 2 — Overland Travel
+</div>
+<h2 id="daily-procedure">Daily Procedure</h2>
+<p>The day is divided into <strong>4 watches</strong>: Dawn · Morning ·
+Afternoon · Dusk.</p>
+<p>Each watch:</p>
+<ol type="1">
+<li><strong>Roll weather</strong> (first watch of each new day only —
+see tables below)</li>
+<li><strong>Apply weather effects</strong> (I, V, W — see Effects)</li>
+<li><strong>Move</strong> — mark hexes crossed; check Getting Lost if
+travelling wild</li>
+<li><strong>Journey Check</strong> — roll d6 for watch events</li>
+</ol>
+<p><strong>Journey Check (d6)</strong></p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">d6</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>Encounter</strong> — roll on wandering monster table for
+terrain</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><strong>Setback</strong> — path blocked, wrong turn, or terrain
+obstacle</td>
+</tr>
+<tr>
+<td style="text-align: right;">3–4</td>
+<td>Uneventful travel</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><strong>Discovery</strong> — landmark, abandoned structure, or
+shortcut spotted</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><strong>Windfall</strong> — cache, friendly traveller, or
+exceptionally clear trail</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="getting-lost">Getting Lost</h2>
+<p>Roll d6 at the start of each watch when travelling wild (not on a
+road or track with a guide).</p>
+<table>
+<thead>
+<tr>
+<th>Terrain</th>
+<th style="text-align: center;">Base chance</th>
+<th style="text-align: center;">+V weather</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Road</td>
+<td style="text-align: center;">0-in-6 (no roll)</td>
+<td style="text-align: center;">0-in-6</td>
+</tr>
+<tr>
+<td>Track / trail</td>
+<td style="text-align: center;">1-in-6</td>
+<td style="text-align: center;">2-in-6</td>
+</tr>
+<tr>
+<td>Plains / fields</td>
+<td style="text-align: center;">1-in-6</td>
+<td style="text-align: center;">2-in-6</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td style="text-align: center;">2-in-6</td>
+<td style="text-align: center;">3-in-6</td>
+</tr>
+<tr>
+<td>Hills</td>
+<td style="text-align: center;">2-in-6</td>
+<td style="text-align: center;">3-in-6</td>
+</tr>
+<tr>
+<td>Mountains</td>
+<td style="text-align: center;">3-in-6</td>
+<td style="text-align: center;">4-in-6</td>
+</tr>
+<tr>
+<td>Swamp / bog</td>
+<td style="text-align: center;">3-in-6</td>
+<td style="text-align: center;">4-in-6</td>
+</tr>
+</tbody>
+</table>
+<p>If lost: travel proceeds in a random direction (d8 for compass
+point); players do not know they are off course unless a successful
+navigation roll is made.</p>
+<hr />
+<h2 id="weather-tables">Weather Tables</h2>
+<p>Roll <strong>2d6 once per day</strong> (first watch). Match result to
+current season.</p>
+<p><strong>Effects key:</strong> <strong>I</strong> = Travel impeded (−2
+Travel Points; forced march if reduced to 0) · <strong>V</strong> = Poor
+visibility (encounter distance halved; +1-in-6 lost chance) ·
+<strong>W</strong> = Wet (campfire difficult to light)</p>
+<p><strong>Winter</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">2d6</th>
+<th>Conditions</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Deep freeze, hoarfrost</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Snow storm</td>
+<td>I V W</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Relentless wind</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Bitter, silent</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Frigid, icy</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Clear, cold</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Freezing rain</td>
+<td>V W</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Cold wind, gloomy</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Frigid mist</td>
+<td>V</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Icy, steady snow</td>
+<td>V W</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Relentless blizzard</td>
+<td>I V W</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Spring</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">2d6</th>
+<th>Conditions</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Cold, gentle snow</td>
+<td>W</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Chilly, damp</td>
+<td>W</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Windy, cloudy</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Brisk, clear</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Clement, cheery</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Warm, sunny</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Bright, fresh</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Blustery, drizzle</td>
+<td>W</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Pouring rain</td>
+<td>V W</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Gloomy, cool</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Chill mist</td>
+<td>V</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summer</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">2d6</th>
+<th>Conditions</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Cool winds</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Low cloud, mist</td>
+<td>V</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Warm, gentle rain</td>
+<td>W</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Brooding thunder</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Balmy, clear</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Hot, humid</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Overcast, muggy</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Sweltering, still</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Baking, dry</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Warm wind</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Thunder storm</td>
+<td>V W</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Autumn</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">2d6</th>
+<th>Conditions</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Torrential rain</td>
+<td>V W</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Rolling fog</td>
+<td>V</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Driving rain</td>
+<td>V W</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Bracing wind</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Balmy, clement</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Clear, chilly</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Drizzle, damp</td>
+<td>W</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Cloudy, misty</td>
+<td>V</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Brooding clouds</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Frosty, chill</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Icy, gentle snow</td>
+<td>W</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ose-movement-reference">OSE Movement Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Terrain</th>
+<th style="text-align: right;">Movement/day</th>
+<th style="text-align: right;">Hexes/day (6-mile)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Road</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">Base ÷ 6</td>
+</tr>
+<tr>
+<td>Plains / track</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">Base ÷ 6</td>
+</tr>
+<tr>
+<td>Forest / hills</td>
+<td style="text-align: right;">Base × ⅔</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Mountains / swamp</td>
+<td style="text-align: right;">Base × ½</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Base movement = character movement rate ÷ 5 miles per day (e.g. 120’
+→ 24 miles → 4 standard hexes). Forced march: +⅓ distance; save vs Death
+or suffer fatigue penalty next day.</p>
+<div class="pagebreak">
+
+</div>
+<div class="part-header">
+Part 3 — Dungeon
+</div>
+<h2 id="ose-turn-procedure">OSE Turn Procedure</h2>
+<p>One turn = 10 minutes. Each turn, the party takes one action.</p>
+<table>
+<colgroup>
+<col style="width: 70%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr>
+<th>After each turn</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every 2 turns</td>
+<td>Wandering monster check (d6; encounter on <strong>1</strong>)</td>
+</tr>
+<tr>
+<td>Every 5 turns</td>
+<td>Party must rest 1 turn or suffer −1 to attack rolls and saves</td>
+</tr>
+<tr>
+<td>Light sources deplete</td>
+<td>Track turns remaining (see light table)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Actions that take 1 turn:</strong> Move through a room ·
+Search a 10×10 area · Pick a lock · Spike a door · First aid /
+bandaging</p>
+<p><strong>Wandering check:</strong> Roll d6 (or d8 for Alexander
+variant). On <strong>1</strong> → encounter. Roll on appropriate
+wandering table for dungeon level or terrain.</p>
+<hr />
+<h2 id="light-sources">Light Sources</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align: center;">Duration</th>
+<th style="text-align: center;">Radius</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Torch</td>
+<td style="text-align: center;">6 turns</td>
+<td style="text-align: center;">30’</td>
+</tr>
+<tr>
+<td>Lantern (1 flask oil)</td>
+<td style="text-align: center;">24 turns</td>
+<td style="text-align: center;">30’</td>
+</tr>
+<tr>
+<td>Candle</td>
+<td style="text-align: center;">12 turns</td>
+<td style="text-align: center;">5’</td>
+</tr>
+<tr>
+<td>Magical light</td>
+<td style="text-align: center;">Indefinite</td>
+<td style="text-align: center;">30’</td>
+</tr>
+<tr>
+<td>Darkness</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">0’ (infravision: 60’, grayscale)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Light remaining:</strong>
+<code>[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]</code>
+<em>(mark off each turn)</em></p>
+<hr />
+<h2 id="failure-clock-optional">Failure Clock <em>(optional)</em></h2>
+<p>Set a countdown at the start of a delve (recommended: 8–12 beats).
+Each setback, failed roll, or wandering encounter ticks it down by 1.
+When it reaches zero, the scenario consequence triggers.</p>
+<p><strong>Max beats:</strong> ____<br />
+<strong>Current:</strong>
+<code>[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]</code></p>
+<hr />
+<h2 id="dungeon-turn-log">Dungeon Turn Log</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Turn</th>
+<th>Action</th>
+<th style="text-align: center;">Wander</th>
+<th style="text-align: center;">Light left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><strong>Rest due</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><strong>Rest due</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="room-stocking-d6">Room Stocking (d6)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d6</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1–2</td>
+<td>Monster (roll on wandering table for level)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Trap</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Special (puzzle, trick, or unusual feature)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5–6</td>
+<td>Empty (roll d6: 1–3 = dressing; 4–6 = truly bare)</td>
+</tr>
+</tbody>
+</table>
+<p>Monsters: 50% chance of treasure. Empty rooms with dressing: 15%
+chance of unguarded treasure.</p>
+<hr />
+<h2 id="dungeon-doors">Dungeon Doors</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d6</th>
+<th>Door condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1–2</td>
+<td>Stuck; must force (Str check or open doors roll)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Locked; must pick or force</td>
+</tr>
+<tr>
+<td style="text-align: right;">4–5</td>
+<td>Normal; opens freely</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Open already; something came through recently</td>
+</tr>
+</tbody>
+</table>
+<p>Monsters ignore stuck doors. Doors close on their own unless spiked
+open.</p>
+<hr />
+<h2 id="common-traps-d8">Common Traps (d8)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d8</th>
+<th>Trap</th>
+<th>Damage / Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Pit (10’ deep)</td>
+<td>1d6 fall; save vs Death to grab edge</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Pit (20’ deep, spiked)</td>
+<td>2d6 fall + 1d6 spikes</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Poison dart</td>
+<td>Save vs Poison or d6 Str drain</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Falling block</td>
+<td>2d6 crush; Dex save to dodge</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Sleep gas</td>
+<td>Save vs Paralysis or sleep 1d6 turns</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Alarm (noise)</td>
+<td>Wandering check immediately, +1 to roll</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Scything blade</td>
+<td>1d8; save vs Death to halve</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Illusion / false passage</td>
+<td>Leads away from actual destination</td>
+</tr>
+</tbody>
+</table>
+<div class="pagebreak">
+
+</div>
+<div class="part-header">
+Part 4 — Combat &amp; Social
+</div>
+<h2 id="reaction-roll-2d6">Reaction Roll (2d6)</h2>
+<p>Roll at first encounter before either side acts. Apply CHA
+modifier.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">2d6</th>
+<th>Reaction</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Hostile</td>
+<td>Attacks immediately</td>
+</tr>
+<tr>
+<td style="text-align: right;">3–5</td>
+<td>Unfriendly</td>
+<td>Hostile posture; attacks if provoked</td>
+</tr>
+<tr>
+<td style="text-align: right;">6–8</td>
+<td>Uncertain</td>
+<td>Watching, undecided</td>
+</tr>
+<tr>
+<td style="text-align: right;">9–11</td>
+<td>Indifferent</td>
+<td>Willing to parley</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Friendly</td>
+<td>Enthusiastic; may offer aid</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="morale-check-2d6">Morale Check (2d6)</h2>
+<p>Check when: first ally drops; half the group is dead; leader falls;
+surprised. Roll ≤ morale score = holds; &gt; score = breaks.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">2d6</th>
+<th>Result</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Broken</td>
+<td>Surrenders or flees immediately</td>
+</tr>
+<tr>
+<td style="text-align: right;">3–5</td>
+<td>Retreating</td>
+<td>Fights defensively, withdrawing</td>
+</tr>
+<tr>
+<td style="text-align: right;">6–8</td>
+<td>Holding</td>
+<td>Continues; resolve wavering</td>
+</tr>
+<tr>
+<td style="text-align: right;">9–11</td>
+<td>Fierce</td>
+<td>Fights with determination</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Fanatical</td>
+<td>Fights to the death</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ose-saving-throws-reference">OSE Saving Throws Reference</h2>
+<p>Five saves, listed as target numbers (roll d20 equal or over to
+succeed):</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 20%" />
+<col style="width: 8%" />
+<col style="width: 24%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>Class</th>
+<th style="text-align: center;">Death / Poison</th>
+<th style="text-align: center;">Wands</th>
+<th style="text-align: center;">Paralysis / Stone</th>
+<th style="text-align: center;">Dragon Breath</th>
+<th style="text-align: center;">Spells / Rods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fighter 1–3</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr>
+<td>Fighter 4–6</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr>
+<td>Cleric 1–4</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr>
+<td>Thief 1–4</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr>
+<td>Magic-User 1–5</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">15</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="thac0-quick-reference">THAC0 Quick Reference</h2>
+<p>Roll d20 + modifiers. Hit if result ≥ target’s AC (ascending) or use
+THAC0 − roll = AC hit (descending).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Level</th>
+<th style="text-align: center;">Fighter THAC0</th>
+<th style="text-align: center;">Cleric THAC0</th>
+<th style="text-align: center;">Thief / MU THAC0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1–3</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr>
+<td style="text-align: right;">4–6</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr>
+<td style="text-align: right;">7–9</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">17</td>
+</tr>
+<tr>
+<td style="text-align: right;">10–12</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr>
+<td style="text-align: right;">13+</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Attack bonus (ascending AC):</strong> Fighter = Level, Cleric
+= Level − 1, Thief/MU = Level − 2. Base attack vs AC 9 = 10. Target AC 0
+(descending) = target AC 19 (ascending).</p>
+<div class="pagebreak">
+
+</div>
+<div class="part-header">
+Part 5 — Quick Tables
+</div>
+<h2 id="npc-motivation-d12">NPC Motivation (d12)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d12</th>
+<th>Motivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>To leave this place alive</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Revenge against a specific person</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Money — badly, immediately</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>To protect someone nearby</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Information about a specific location</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>To sell something of dubious origin</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>To be believed about something outlandish</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Religious obligation, sincere or feigned</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>To find a missing person</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Employment, any kind</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>To deliver a message, unopened</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>To forget something terrible they witnessed</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dungeon-dressing-d20">Dungeon Dressing (d20)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d20</th>
+<th>Dressing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>A rusted iron torch bracket, empty</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Scratches on the floor — something heavy dragged</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>A faded chalk marking; an arrow, pointing nowhere</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>The smell of old smoke and tallow</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>A scattering of gnawed bones, humanoid</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Faint phosphorescent mold along the base of a wall</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>A hook driven into the ceiling — rope long since rotted</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>A child’s wooden toy, inexplicably present</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Initials carved into stone beside the door</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>The echo of dripping water from somewhere deeper</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>A smashed lantern, glass ground to powder underfoot</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>A crude map scratched into the wall — unreadable</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>A large dark stain, old and dried</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Cobwebs thick as curtains in one corner</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>A single iron coin, face unfamiliar, worth nothing</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>A pile of empty sacks, rotted</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>A wooden peg in a crack — once held something</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>An unpleasant draft from under one flagstone</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>Scattered teeth, more than could belong to one creature</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>A patch of gravel, out of place on the stone floor</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="wandering-monsters-dungeon-d12-d10">Wandering Monsters — Dungeon
+(d12 / d10)</h2>
+<p><strong>Levels 1–2 (d12)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d12</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>1d6 Goblins (skulking, carrying stolen goods)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>1d4 Orcs (patrol, suspicious)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>2d6 Giant Rats</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>1d3 Skeletons (animated, purposeless)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>1 Stirge (hungry, alone — more nearby)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>1d6 Kobolds (retreating to warn others)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>1d4 Giant Centipedes</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>1 Zombie (shambling toward sound)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>1d6 Bandits (lost, hostile)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>1 Giant Spider (above, waiting)</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>2d4 Stirges (hunting in formation)</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>1 Ghoul (hungry, fast, paralysing touch)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Levels 3–4 (d12)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d12</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>1d6 Hobgoblins (disciplined patrol, armoured)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>1d4 Wights (undead, drain levels on hit)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>1d3 Ogres (hungry, mercenary)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>2d4 Ghouls (pack, paralysing touch)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>1d6 Gnolls (arrogant, with hyena)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>1 Gelatinous Cube (fills corridor, nearly invisible)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>1d4 Gray Ooze (acid, immune to fire/cold)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>1d3 Werewolves (cursed travellers by night)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>1d6 Lizard Men (territorial, amphibious)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>1 Wraith (incorporeal, level drain)</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>2d6 Skeletons (animated, purposeful — on patrol)</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>1d4 Gargoyles (perched, look like statuary)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="wandering-monsters-wilderness-d12-d10">Wandering Monsters —
+Wilderness (d12 / d10)</h2>
+<p><strong>Forest (d12)</strong> · <strong>Hills (d12)</strong> — see
+reverse or supplemental sheet</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d10</th>
+<th>Swamp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>2d6 Giant Frogs</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>1d6 Lizard Men (territorial)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>1 Black Dragon (acid breath, swims)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>2d4 Will-o-Wisps (lure to drowning)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>1d3 Hydra (d8+4 heads)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>1d6 Giant Leeches (drain 1d6/round)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>1d4 Crocodiles (lurking, fast in water)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>1 Hag (witch; bargain or fight)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>2d6 Stirges (rising from reed bed)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>1d4 Wererats (intelligent, skulking)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">d10</th>
+<th>Desert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>2d6 Giant Scorpions (buried at dawn / dusk)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>1d4 Giant Lizards (basking on hot rocks)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>1d6 Desert Raiders (mounted, demanding tribute)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>1 Lamia (disguised as distressed traveller)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>1d3 Gnoll Nomads (camel-mounted veterans)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>1d6 Giant Ants (soldier ants if disturbed)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>1 Efreeti (free or escaped; capricious)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>1d3 Mummies (from a half-buried tomb at dusk)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>1 Sphinx (blocking the only pass; demands riddle)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>1 Purple Worm (trembling before it erupts from sand)</td>
+</tr>
+</tbody>
+</table>
+<div class="pagebreak">
+
+</div>
+<div class="part-header">
+Part 6 — Session Tracking
+</div>
+<h2 id="party-roster">Party Roster</h2>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th style="text-align: center;">Class / Level</th>
+<th style="text-align: center;">HP Max</th>
+<th style="text-align: center;">HP Now</th>
+<th style="text-align: center;">AC</th>
+<th style="text-align: center;">Move</th>
+<th style="text-align: center;">Light</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Retainers</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th style="text-align: center;">Class</th>
+<th style="text-align: center;">HP</th>
+<th style="text-align: center;">Morale</th>
+<th style="text-align: right;">Wage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="overland-watch-log">Overland Watch Log</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Day</th>
+<th style="text-align: center;">Watch</th>
+<th>Terrain</th>
+<th>Weather</th>
+<th style="text-align: center;">Lost?</th>
+<th style="text-align: center;">Journey Check</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">1</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">2</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">3</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">4</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">1</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">2</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">3</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">4</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">1</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">2</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">3</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">4</td>
+<td></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dungeon-session-log">Dungeon Session Log</h2>
+<p><strong>Delve:</strong> ______________________   
+<strong>Date:</strong> ________    <strong>Failure Clock:</strong> ___ /
+___</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Turn</th>
+<th>Action</th>
+<th style="text-align: center;">Wander (d6)</th>
+<th style="text-align: center;">Light left</th>
+<th style="text-align: center;">Clock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><strong>Rest</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><strong>Rest</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><strong>Rest</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="active-scene">Active Scene</h2>
+<p><strong>Scene #:</strong> ____    <strong>Chaos Factor:</strong>
+____</p>
+<p><strong>Intended scene:</strong>
+________________________________________________</p>
+<p><strong>Scene Check result:</strong>
+____________________________________________</p>
+<p><strong>Key questions / Fate Checks this scene:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th style="text-align: center;">Odds</th>
+<th style="text-align: center;">CF</th>
+<th style="text-align: center;">Roll</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scene outcome / CF adjustment:</strong>
+_________________________________</p>
+<hr />
+<p><em>Sources: Mythic GME 2e (Word Mill Games) · Dolmenwood Campaign
+Book (Necrotic Gnome) · Old-School Essentials (Necrotic Gnome) · So You
+Want to Be a Game Master (Justin Alexander) · Mythic Magazine Vol. 25
+(Word Mill Games)</em></p>
+</body>
+</html>

@@ -167,6 +167,74 @@
       ]
     },
 
+    "wandering_wilderness_mountains": {
+      "description": "Wilderness encounters — mountains/high peaks (d12)",
+      "d12": [
+        "1d3 Stone Giants (hurling boulders from the ridge above)",
+        "1d4 Harpies (singing from a clifftop — save vs spells or compelled)",
+        "1 Roc (adult; enormous shadow circles overhead before it stoops)",
+        "1d6 Mountain Gnolls (hunting pack, cold-weather furs, well-armed)",
+        "1d3 Griffons (nesting season — extremely aggressive near any pass)",
+        "1d3 Manticores (stalking from above; spike volley before closing)",
+        "1 Frost Giant (wandering from northern peaks; carries enormous club)",
+        "2d6 Giant Mountain Goats (stampede risk on narrow ledge paths)",
+        "1d6 Orcs (mountain tribe, well-equipped, know the passes)",
+        "1 Basilisk (lair at a cave entrance; fresh stone victims outside)",
+        "1d4 Hippogriffs (territorial, aerial; attack anything near their eyrie)",
+        "1 White Dragon (young; ambushes from snow field, cold breath)"
+      ]
+    },
+
+    "wandering_wilderness_coast": {
+      "description": "Wilderness encounters — coast/shoreline (d10)",
+      "d10": [
+        "1d6 Pirates (landing party, armed, looking for water or plunder)",
+        "2d6 Giant Crabs (tide pools; aggressive when cornered)",
+        "1 Sea Serpent (surfaces 2d6×10' offshore; may approach)",
+        "1d4 Harpies (nesting in sea cliffs above a cove)",
+        "1d3 Mermaids (watching from rocks — may warn, lure, or bargain)",
+        "1d6 Lizard Men (fishing the shallows, defend territory violently)",
+        "1 Giant Octopus (tentacles reaching from a tidal pool or sea cave)",
+        "2d4 Giant Sharks (fins visible in surf zone; circle if blood in water)",
+        "1 Dragon Turtle (surfacing in a shallow bay; demands tribute to pass)",
+        "1d6 Wreckers (bandits using false lights to lure ships; armed)"
+      ]
+    },
+
+    "wandering_wilderness_desert": {
+      "description": "Wilderness encounters — desert/badlands (d10)",
+      "d10": [
+        "2d6 Giant Scorpions (hunting at dawn or dusk, half-buried in sand)",
+        "1d4 Giant Lizards (basking on hot rocks; flee or fight if cornered)",
+        "1d6 Desert Raiders (mounted, circling — demand water or toll)",
+        "1 Lamia (disguised as a distressed traveller at a dry well)",
+        "1d3 Gnoll Nomads (camel-mounted raiding party, scarred veterans)",
+        "1d6 Giant Ants (worker column — soldier ants swarm if disturbed)",
+        "1 Efreeti (free or recently escaped; capricious, dangerous mood)",
+        "1d3 Mummies (emerging from a half-buried tomb entrance at dusk)",
+        "1 Sphinx (blocking the only shaded pass; demands riddle answer)",
+        "1 Purple Worm (felt as deep trembling before it erupts from sand)"
+      ]
+    },
+
+    "wandering_wilderness_plains": {
+      "description": "Wilderness encounters — plains/grasslands (d12)",
+      "d12": [
+        "2d6 Hobgoblin Cavalry (disciplined patrol in formation)",
+        "1d6 Centaurs (suspicious of armed strangers; may parley if approached peacefully)",
+        "2d6 Wild Horses (stampede if startled on open ground)",
+        "1d4 Lions (hunting pride; stalking at grass level before rushing)",
+        "1d6 Nomadic Warriors (mounted archers; demand tribute to cross their range)",
+        "1 Wyvern (circling low and hungry; tail-stings from the air)",
+        "2d6 Giant Bison (herd; aggressive bulls patrol the flanks)",
+        "1d3 Hippogriffs (hunting livestock from height; swoop fast)",
+        "1d6 Gnolls (raiding on foot, dragging plunder from a recent farm)",
+        "1 Rogue Elephant (solitary male, unpredictable, enormous)",
+        "2d4 Halflings (merchant caravan with surprisingly well-armed guards)",
+        "1 Roc (young; hunting from great altitude — livestock or horse at risk)"
+      ]
+    },
+
     "npc_motivation": {
       "description": "What an NPC wants right now",
       "d12": [

@@ -1,0 +1,114 @@
+{
+  "source": "Dolmenwood Campaign Book (Necrotic Gnome), p111-112",
+  "system": "ose_compatible",
+  "description": "Roll 2d6 once per day at the start of the travel day to determine prevailing weather.",
+  "roll": "2d6",
+  "frequency": "once_per_day",
+  "effects": {
+    "I": "Travel impeded: party's daily Travel Points reduced by 2 (forced march if reduced to 0 or below)",
+    "V": "Poor visibility: encounter distance halved; +1-in-6 chance of getting lost while travelling wild",
+    "W": "Wet conditions: building a campfire is difficult"
+  },
+  "seasons": {
+    "winter": {
+      "description": "Cold, still, occasional deep snowfall. Waters seldom freeze; moss and fern cushion the worst of it.",
+      "table": [
+        { "roll": 2,  "description": "Deep freeze, hoarfrost",  "effects": [] },
+        { "roll": 3,  "description": "Snow storm",              "effects": ["I", "V", "W"] },
+        { "roll": 4,  "description": "Relentless wind",         "effects": [] },
+        { "roll": 5,  "description": "Bitter, silent",          "effects": [] },
+        { "roll": 6,  "description": "Frigid, icy",             "effects": [] },
+        { "roll": 7,  "description": "Clear, cold",             "effects": [] },
+        { "roll": 8,  "description": "Freezing rain",           "effects": ["V", "W"] },
+        { "roll": 9,  "description": "Cold wind, gloomy",       "effects": [] },
+        { "roll": 10, "description": "Frigid mist",             "effects": ["V"] },
+        { "roll": 11, "description": "Icy, steady snow",        "effects": ["V", "W"] },
+        { "roll": 12, "description": "Relentless blizzard",     "effects": ["I", "V", "W"] }
+      ]
+    },
+    "spring": {
+      "description": "Sunny and clement. Soft snow melts to reveal dainty flowers; animals and people move freely.",
+      "table": [
+        { "roll": 2,  "description": "Cold, gentle snow",   "effects": ["W"] },
+        { "roll": 3,  "description": "Chilly, damp",        "effects": ["W"] },
+        { "roll": 4,  "description": "Windy, cloudy",       "effects": [] },
+        { "roll": 5,  "description": "Brisk, clear",        "effects": [] },
+        { "roll": 6,  "description": "Clement, cheery",     "effects": [] },
+        { "roll": 7,  "description": "Warm, sunny",         "effects": [] },
+        { "roll": 8,  "description": "Bright, fresh",       "effects": [] },
+        { "roll": 9,  "description": "Blustery, drizzle",   "effects": ["W"] },
+        { "roll": 10, "description": "Pouring rain",        "effects": ["V", "W"] },
+        { "roll": 11, "description": "Gloomy, cool",        "effects": [] },
+        { "roll": 12, "description": "Chill mist",          "effects": ["V"] }
+      ]
+    },
+    "summer": {
+      "description": "Hot and humid, abuzz with insects. Syrupy stillness and reverie, punctuated by brooding thunderstorms.",
+      "table": [
+        { "roll": 2,  "description": "Cool winds",          "effects": [] },
+        { "roll": 3,  "description": "Low cloud, mist",     "effects": ["V"] },
+        { "roll": 4,  "description": "Warm, gentle rain",   "effects": ["W"] },
+        { "roll": 5,  "description": "Brooding thunder",    "effects": [] },
+        { "roll": 6,  "description": "Balmy, clear",        "effects": [] },
+        { "roll": 7,  "description": "Hot, humid",          "effects": [] },
+        { "roll": 8,  "description": "Overcast, muggy",     "effects": [] },
+        { "roll": 9,  "description": "Sweltering, still",   "effects": [] },
+        { "roll": 10, "description": "Baking, dry",         "effects": [] },
+        { "roll": 11, "description": "Warm wind",           "effects": [] },
+        { "roll": 12, "description": "Thunder storm",       "effects": ["V", "W"] }
+      ]
+    },
+    "autumn": {
+      "description": "Biting winds from the northeast, chill mists, interminable drizzle, and merciless downpours.",
+      "table": [
+        { "roll": 2,  "description": "Torrential rain",     "effects": ["V", "W"] },
+        { "roll": 3,  "description": "Rolling fog",         "effects": ["V"] },
+        { "roll": 4,  "description": "Driving rain",        "effects": ["V", "W"] },
+        { "roll": 5,  "description": "Bracing wind",        "effects": [] },
+        { "roll": 6,  "description": "Balmy, clement",      "effects": [] },
+        { "roll": 7,  "description": "Clear, chilly",       "effects": [] },
+        { "roll": 8,  "description": "Drizzle, damp",       "effects": ["W"] },
+        { "roll": 9,  "description": "Cloudy, misty",       "effects": ["V"] },
+        { "roll": 10, "description": "Brooding clouds",     "effects": [] },
+        { "roll": 11, "description": "Frosty, chill",       "effects": [] },
+        { "roll": 12, "description": "Icy, gentle snow",    "effects": ["W"] }
+      ]
+    }
+  },
+  "unseasons": {
+    "hitching": {
+      "description": "The fey moon shines at night alongside the true moon. Trees drip with dew; balmy mists; the fairy realm encroaches.",
+      "occurrence": "1-in-4 chance on Dolmenday (last day of year); lasts the first 20 days of winter.",
+      "table": [
+        { "roll": 2,  "description": "Torrential rain",         "effects": ["V", "W"] },
+        { "roll": 3,  "description": "Clear, fresh dew",        "effects": ["W"] },
+        { "roll": 4,  "description": "Sleepy, purple mist",     "effects": ["V"] },
+        { "roll": 5,  "description": "Interminable drizzle",    "effects": ["W"] },
+        { "roll": 6,  "description": "Balmy mist",              "effects": ["V"] },
+        { "roll": 7,  "description": "Thick fog, hot",          "effects": ["V"] },
+        { "roll": 8,  "description": "Misty, seeping damp",     "effects": ["V", "W"] },
+        { "roll": 9,  "description": "Hazy fog, dripping",      "effects": ["V", "W"] },
+        { "roll": 10, "description": "Sticky dew drips",        "effects": ["W"] },
+        { "roll": 11, "description": "Gloomy, shadows drip",    "effects": [] },
+        { "roll": 12, "description": "Befuddling green fog",    "effects": ["V"] }
+      ]
+    },
+    "vague": {
+      "description": "Thick sinister fog rolls through the forest. The dead rise; ghosts, phantoms, and ghouls roam. Only the desperate venture out.",
+      "occurrence": "1-in-10 chance on first day of each week in Lymewald and Haggryme (winter); lasts 1d6 days. Undead encounters: 2-in-6 chance on any encounter roll.",
+      "table": [
+        { "roll": 2,  "description": "Hoarfrost, freezing fog",    "effects": ["V"] },
+        { "roll": 3,  "description": "Steady snow, icy mist",      "effects": ["V", "W"] },
+        { "roll": 4,  "description": "Low mist, writhing soil",     "effects": [] },
+        { "roll": 5,  "description": "Sickly, yellow mist",         "effects": ["V"] },
+        { "roll": 6,  "description": "Thick, rolling fog",          "effects": ["V"] },
+        { "roll": 7,  "description": "Freezing fog",                "effects": ["V"] },
+        { "roll": 8,  "description": "Chill mist, winds wail",      "effects": ["V"] },
+        { "roll": 9,  "description": "Icy mist, eerie howling",     "effects": ["V"] },
+        { "roll": 10, "description": "Violet mist rises",           "effects": ["V"] },
+        { "roll": 11, "description": "Blizzard, earth tremors",     "effects": ["I", "V", "W"] },
+        { "roll": 12, "description": "Blizzard, dense fog",         "effects": ["I", "V", "W"] }
+      ]
+    }
+  }
+}

@@ -43,6 +43,36 @@
     <button id="dt-reset" class="sanctum-btn-secondary dt-reset-btn">Reset</button>
   </div>
 
+  <div class="dt-options">
+    <div class="dt-option-row">
+      <label class="dt-opt-label">Encounter die</label>
+      <select id="dt-encounter-die" class="dt-light-select dt-opt-select">
+        <option value="d6" {{#if (eq encounterDie "d6")}}selected{{/if}}>d6 (OSE — 1-in-6)</option>
+        <option value="d8" {{#if (eq encounterDie "d8")}}selected{{/if}}>d8 (Alexander — 1-in-8)</option>
+      </select>
+    </div>
+  </div>
+
+  {{#if failureClockEnabled}}
+  <div class="dt-clock-block {{#if clockExpired}}dt-clock-expired{{/if}}">
+    <div class="dt-clock-header">
+      <span class="dt-clock-label">⏳ Failure Clock: {{failureClockCurrent}}/{{failureClockMax}}</span>
+      <button id="dt-clock-tick" class="sanctum-btn-secondary dt-clock-tick-btn {{#if clockExpired}}dt-btn-warn{{/if}}">−1</button>
+      <button id="dt-clock-toggle" class="sanctum-btn-secondary dt-clock-off-btn">Off</button>
+    </div>
+    <div class="dt-clock-bar">
+      <div class="dt-clock-fill {{#if clockExpired}}dt-clock-fill-expired{{/if}}" style="width:{{clockPct}}%"></div>
+    </div>
+  </div>
+  {{else}}
+  <div class="dt-clock-off">
+    <div class="dt-clock-off-row">
+      <input id="dt-clock-max" type="number" min="1" max="20" value="{{failureClockMax}}" class="dt-clock-input" title="Clock beats" />
+      <button id="dt-clock-toggle" class="sanctum-btn-secondary">⏳ Start Failure Clock</button>
+    </div>
+  </div>
+  {{/if}}
+
   <div class="dt-procedures">
     <details>
       <summary class="dt-proc-title">OSE Dungeon Procedures</summary>

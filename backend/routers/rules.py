@@ -217,6 +217,74 @@ async def get_dungeon_procedures():
     }
 
 
+# --- Weather ---
+
+_WEATHER_DATA = None
+
+def _load_weather():
+    global _WEATHER_DATA
+    if _WEATHER_DATA is None:
+        path = _DATA / "tables" / "weather.json"
+        _WEATHER_DATA = json.loads(path.read_text())
+    return _WEATHER_DATA
+
+
+VALID_SEASONS = {"winter", "spring", "summer", "autumn", "hitching", "vague"}
+EFFECT_LABELS = {
+    "I": "Travel impeded (-2 Travel Points)",
+    "V": "Poor visibility (encounter distance halved, +1-in-6 lost chance)",
+    "W": "Wet conditions (campfire difficult)",
+}
+
+
+class WeatherRequest(BaseModel):
+    season: str = "summer"
+    ai_flavor: bool = False
+    system: str = "ose"
+    context: str = ""
+
+
+@router.post("/weather")
+async def roll_weather(req: WeatherRequest):
+    season = req.season.lower()
+    if season not in VALID_SEASONS:
+        raise HTTPException(status_code=400, detail=f"Unknown season: {season!r}. Valid: {sorted(VALID_SEASONS)}")
+
+    data = _load_weather()
+    table_key = "unseasons" if season in ("hitching", "vague") else "seasons"
+    table = data[table_key][season]["table"]
+
+    rolls = [random.randint(1, 6) for _ in range(2)]
+    total = sum(rolls)
+    entry = next((e for e in table if e["roll"] == total), table[-1])
+
+    effects = entry.get("effects", [])
+    result = {
+        "rolls": rolls,
+        "total": total,
+        "season": season,
+        "description": entry["description"],
+        "effects": effects,
+        "effect_descriptions": [EFFECT_LABELS[e] for e in effects],
+        "travel_impeded": "I" in effects,
+        "poor_visibility": "V" in effects,
+        "wet_conditions": "W" in effects,
+    }
+
+    if req.ai_flavor:
+        from services.ollama import ollama
+        sys = get_system(req.system)
+        ctx = f" {req.context}" if req.context else ""
+        prompt = (
+            f"Weather this day: {entry['description']}."
+            f" Effects: {', '.join(effects) or 'none'}.{ctx}"
+            " Write one atmospheric sentence describing what the travellers experience as they set out."
+        )
+        result["flavor"] = await ollama.generate(prompt, system=sys.system_prompt())
+
+    return result
+
+
 @router.get("/xp-table")
 async def xp_table(system: str = "ose", character_class: str = "default"):
     try:

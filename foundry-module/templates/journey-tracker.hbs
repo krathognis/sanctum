@@ -1,0 +1,79 @@
+<div class="sanctum-jt-inner">
+  <div class="dt-header">
+    <div class="dt-stat">
+      <span class="dt-stat-label">Day</span>
+      <span class="dt-stat-value">{{day}}</span>
+    </div>
+    <div class="dt-stat">
+      <span class="dt-stat-label">Watch</span>
+      <span class="dt-stat-value">{{watch}}/4 {{watchLabel}}</span>
+    </div>
+    <div class="dt-stat">
+      <span class="dt-stat-label">Hexes</span>
+      <span class="dt-stat-value">{{hexesToday}}</span>
+    </div>
+  </div>
+
+  <div class="jt-selectors">
+    <div class="jt-select-row">
+      <label class="jt-label">Season</label>
+      <select id="jt-season" class="dt-light-select">
+        {{#each seasons}}
+          <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="jt-select-row">
+      <label class="jt-label">Terrain</label>
+      <select id="jt-terrain" class="dt-light-select">
+        {{#each terrains}}
+          <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+
+  <div class="jt-weather-block {{#if weatherImpeded}}jt-weather-warn{{/if}}">
+    <span class="jt-weather-label">☁ {{weatherDesc}}</span>
+    {{#if weatherEffects.length}}
+      <div class="jt-effect-badges">
+        {{#if weatherImpeded}}<span class="jt-badge jt-badge-i" title="Travel impeded">I</span>{{/if}}
+        {{#if weatherVisibility}}<span class="jt-badge jt-badge-v" title="Poor visibility">V</span>{{/if}}
+        {{#if weatherWet}}<span class="jt-badge jt-badge-w" title="Wet conditions">W</span>{{/if}}
+      </div>
+    {{/if}}
+    {{#if weatherFlavor}}<p class="jt-weather-flavor">{{weatherFlavor}}</p>{{/if}}
+  </div>
+
+  <div class="dt-actions">
+    <button id="jt-advance" class="sanctum-btn-primary dt-main-btn">▶ Advance Watch</button>
+    <div class="dt-action-row">
+      <button id="jt-weather" class="sanctum-btn-secondary">☁ Roll Weather</button>
+      <button id="jt-journey-check" class="sanctum-btn-secondary">⚄ Journey Check</button>
+    </div>
+    <button id="jt-lost-check" class="sanctum-btn-secondary" style="width:100%">⊘ Getting Lost Check</button>
+    <button id="jt-reset" class="sanctum-btn-secondary dt-reset-btn">Reset</button>
+  </div>
+
+  <div class="dt-procedures">
+    <details>
+      <summary class="dt-proc-title">Overland Procedures</summary>
+      <ul class="dt-proc-list">
+        <li><strong>4 watches</strong> per day (Dawn / Morning / Afternoon / Dusk)</li>
+        <li>Roll weather <strong>once per day</strong> (first watch)</li>
+        <li><strong>I:</strong> −2 Travel Points · <strong>V:</strong> lost +1-in-6, distance ½ · <strong>W:</strong> campfire difficult</li>
+        <li>Journey check each watch (d6): 1 encounter · 2 setback · 3–4 nothing · 5 discovery · 6 windfall</li>
+        <li>Getting lost: road 0 · track/plains 1-in-6 · forest/hills 2-in-6 · mountains/swamp 3-in-6</li>
+        <li>Poor visibility adds <strong>+1-in-6</strong> to lost chance</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="dt-log">
+    {{#each log}}
+      <div class="dt-log-entry">{{this}}</div>
+    {{else}}
+      <div class="dt-log-entry dt-log-empty">No watches logged yet.</div>
+    {{/each}}
+  </div>
+</div>
