@@ -1,0 +1,40 @@
+<div class="sanctum-lore-inner">
+  {{#if error}}
+    <p class="sanctum-error">⚠ Could not connect to Sanctum backend: {{error}}</p>
+  {{/if}}
+
+  <div class="sanctum-search-row">
+    <input id="lore-search" type="text" placeholder="Search vault…" />
+    <button id="lore-search-btn">Search</button>
+  </div>
+  <ul id="lore-results" class="sanctum-lore-list"></ul>
+
+  <div class="sanctum-lore-sections">
+    <details open>
+      <summary>NPCs ({{npcs.length}})</summary>
+      <ul>
+        {{#each npcs}}
+          <li class="lore-entry" data-path="{{this}}">{{this}}</li>
+        {{/each}}
+      </ul>
+    </details>
+
+    <details>
+      <summary>Locations ({{locations.length}})</summary>
+      <ul>
+        {{#each locations}}
+          <li class="lore-entry" data-path="{{this}}">{{this}}</li>
+        {{/each}}
+      </ul>
+    </details>
+
+    <details>
+      <summary>Sessions ({{sessions.length}})</summary>
+      <ul>
+        {{#each sessions}}
+          <li class="lore-entry" data-path="{{this}}">{{this}}</li>
+        {{/each}}
+      </ul>
+    </details>
+  </div>
+</div>

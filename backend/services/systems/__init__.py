@@ -1,0 +1,20 @@
+from .ose import OSESystem
+from .dcc import DCCSystem
+from .swn import SWNSystem
+from .fgg import FGGSystem
+from .ars import ARSSystem
+
+SYSTEMS: dict = {
+    "ose": OSESystem(),
+    "dcc": DCCSystem(),
+    "swn": SWNSystem(),
+    "fgg": FGGSystem(),
+    "ars": ARSSystem(),
+}
+
+
+def get_system(system_id: str):
+    sys = SYSTEMS.get(system_id)
+    if sys is None:
+        raise ValueError(f"Unknown system: {system_id!r}. Available: {list(SYSTEMS)}")
+    return sys

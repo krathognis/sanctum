@@ -1,0 +1,113 @@
+/* Sanctum module styles */
+
+.sanctum-panel-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 6px;
+  padding: 8px;
+  font-family: var(--font-primary);
+}
+
+.sanctum-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sanctum-quick-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.sanctum-quick-btn {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.sanctum-log {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-light, #ccc);
+  border-radius: 4px;
+  padding: 6px;
+  background: var(--color-bg-option, #f9f5ef);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.sanctum-msg {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #e0d8cc);
+}
+
+.sanctum-input-row {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sanctum-input-row textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 52px;
+  font-size: 0.85rem;
+}
+
+/* Lore Browser */
+.sanctum-lore-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  gap: 6px;
+}
+
+.sanctum-search-row {
+  display: flex;
+  gap: 6px;
+}
+
+.sanctum-search-row input {
+  flex: 1;
+}
+
+.sanctum-lore-list, .sanctum-lore-sections ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lore-entry {
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 0.82rem;
+}
+
+.lore-entry:hover {
+  background: var(--color-bg-btn-hover, #e8e0d4);
+}
+
+.sanctum-error {
+  color: var(--color-level-error, #c00);
+  font-size: 0.82rem;
+}
+
+.sanctum-expansion {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding: 4px;
+}
+
+/* Sidebar button */
+.sanctum-open-btn {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}

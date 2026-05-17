@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Env
+.env
+backend/.env
+
+# Obsidian vault (live vault is not committed — only the template)
+vault-template/.obsidian/workspace.json
+vault-template/.obsidian/workspace-mobile.json
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Foundry
+foundry-module/node_modules/

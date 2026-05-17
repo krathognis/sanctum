@@ -1,0 +1,21 @@
+<div class="sanctum-panel-inner">
+  <div class="sanctum-toolbar">
+    <span class="sanctum-system-label">System: <strong>{{system}}</strong></span>
+    <div class="sanctum-quick-btns">
+      <button class="sanctum-quick-btn" data-type="scene" title="Expand current scene">Scene</button>
+      <button class="sanctum-quick-btn" data-type="token" title="Expand selected token NPC">NPC</button>
+      <button class="sanctum-quick-btn" data-type="location" title="Expand current location">Location</button>
+    </div>
+  </div>
+
+  <div id="sanctum-log" class="sanctum-log">
+    {{#each history}}
+      <div class="sanctum-msg"><strong>{{this.from}}:</strong> {{this.text}}</div>
+    {{/each}}
+  </div>
+
+  <div class="sanctum-input-row">
+    <textarea id="sanctum-input" placeholder="Ask Sanctum anything about the scene, rules, or lore…" rows="3"></textarea>
+    <button id="sanctum-submit">Send</button>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+import { SanctumPanel } from "./ai-panel.js";
+import { LoreBrowser } from "./lore-browser.js";
+import { SceneExpander } from "./scene-expand.js";
+
+const MODULE_ID = "sanctum";
+const DEFAULT_API = "http://tower.local:8000";
+
+Hooks.once("init", () => {
+  game.settings.register(MODULE_ID, "apiUrl", {
+    name: "Sanctum API URL",
+    hint: "URL of the Sanctum FastAPI backend running on tower.local",
+    scope: "world",
+    config: true,
+    type: String,
+    default: DEFAULT_API,
+  });
+
+  game.settings.register(MODULE_ID, "activeSystem", {
+    name: "Active RPG System",
+    hint: "Rule system the AI uses for tone and mechanics context",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      ose: "Old-School Essentials",
+      dcc: "Dungeon Crawl Classics",
+      swn: "Stars/Worlds Without Number",
+      fgg: "For Gold & Glory",
+      ars: "Advanced Roleplay System",
+    },
+    default: "ose",
+  });
+
+  game.settings.register(MODULE_ID, "autoCommitLore", {
+    name: "Auto-commit AI lore",
+    hint: "Write AI-generated lore directly to vault without review step",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+
+  console.log(`${MODULE_ID} | Settings registered`);
+});
+
+Hooks.once("ready", () => {
+  SanctumPanel.register();
+  LoreBrowser.register();
+  SceneExpander.register();
+  console.log(`${MODULE_ID} | Ready`);
+});
+
+// Expose API helper for other modules / macros
+window.Sanctum = {
+  get apiUrl() {
+    return game.settings.get(MODULE_ID, "apiUrl");
+  },
+  get system() {
+    return game.settings.get(MODULE_ID, "activeSystem");
+  },
+  async fetch(path, options = {}) {
+    const url = `${this.apiUrl}${path}`;
+    const res = await fetch(url, {
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+    if (!res.ok) throw new Error(`Sanctum API error ${res.status}: ${await res.text()}`);
+    return res.json();
+  },
+  async expandScene(description, context = {}) {
+    return this.fetch("/ai/expand/scene", {
+      method: "POST",
+      body: JSON.stringify({ description, context, system: this.system }),
+    });
+  },
+  async expandNPC(npcName, role = "commoner", context = {}) {
+    return this.fetch("/ai/expand/npc", {
+      method: "POST",
+      body: JSON.stringify({ npc_name: npcName, role, context, system: this.system }),
+    });
+  },
+  async expandLocation(locationName, terrain = "dungeon", context = {}) {
+    return this.fetch("/ai/expand/location", {
+      method: "POST",
+      body: JSON.stringify({ location_name: locationName, terrain, context, system: this.system }),
+    });
+  },
+  async roll(notation, reason = "") {
+    return this.fetch("/rules/roll", {
+      method: "POST",
+      body: JSON.stringify({ notation, reason, system: this.system }),
+    });
+  },
+};

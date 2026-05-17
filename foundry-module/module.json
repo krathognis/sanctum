@@ -1,0 +1,19 @@
+{
+  "id": "sanctum",
+  "title": "Sanctum — Solo RPG Assistant",
+  "description": "AI-powered solo companion: scene expansion, lore management, and rules support via a local LLM backend.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "11",
+    "verified": "12"
+  },
+  "esmodules": ["src/main.js"],
+  "styles": ["styles/sanctum.css"],
+  "languages": [],
+  "authors": [{ "name": "krathognis" }],
+  "flags": {
+    "sanctum": {
+      "apiUrl": "http://tower.local:8000"
+    }
+  }
+}
