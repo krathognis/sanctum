@@ -12,6 +12,7 @@ import { ThreadTracker } from "./thread-tracker.js";
 import { NPCGraph } from "./npc-graph.js";
 import { XPPanel } from "./xp-panel.js";
 import { CalendarPanel } from "./calendar-panel.js";
+import { MythicOracle } from "./mythic-oracle.js";
 
 const MODULE_ID = "sanctum";
 const DEFAULT_API = "http://localhost:8000";
@@ -70,6 +71,7 @@ Hooks.once("ready", () => {
   NPCGraph.register();
   XPPanel.register();
   CalendarPanel.register();
+  MythicOracle.register();
   console.log(`${MODULE_ID} | Ready`);
 });
 

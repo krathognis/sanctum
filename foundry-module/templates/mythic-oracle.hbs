@@ -1,0 +1,78 @@
+<div class="sanctum-oracle-inner">
+  {{#if campaigns}}
+    <div class="sanctum-select-row">
+      <label>Campaign</label>
+      <select id="oracle-campaign-select">
+        <option value="">— select —</option>
+        {{#each campaigns}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+  {{/if}}
+
+  {{#if needsInit}}
+    <div class="oracle-init-block">
+      <p>No oracle state for this campaign.</p>
+      <button id="oracle-init-btn" class="sanctum-btn-primary">⚄ Initialise Oracle (CF 5)</button>
+    </div>
+  {{/if}}
+
+  {{#if state}}
+    <div class="oracle-header">
+      <div class="oracle-stat">
+        <span class="oracle-stat-label">Chaos Factor</span>
+        <div class="oracle-cf-controls">
+          <button id="oracle-chaos-down" class="oracle-cf-btn">−</button>
+          <span class="oracle-cf-value">{{state.chaos_factor}}</span>
+          <button id="oracle-chaos-up" class="oracle-cf-btn">+</button>
+        </div>
+      </div>
+      <div class="oracle-stat">
+        <span class="oracle-stat-label">Scene</span>
+        <span class="oracle-scene-value">{{state.scene_number}}</span>
+      </div>
+    </div>
+
+    <div class="oracle-fate-row">
+      <input id="oracle-question" type="text" placeholder="Question (optional)…" style="flex:1" />
+      <select id="oracle-odds-select">
+        {{#each oddsOptions}}
+          <option value="{{@key}}" {{#if (eq @key "fifty_fifty")}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+      <button id="oracle-fate-btn" class="sanctum-btn-primary">Fate Check</button>
+    </div>
+
+    <div class="oracle-action-row">
+      <button id="oracle-scene-btn" class="sanctum-btn-secondary">Scene Check</button>
+      <button id="oracle-event-btn" class="sanctum-btn-secondary">⚡ Random Event</button>
+      <button id="oracle-clear-log" class="sanctum-btn-secondary" style="margin-left:auto">Clear Log</button>
+    </div>
+
+    <div id="oracle-log" class="oracle-log">
+      {{#each log}}
+        {{#if (eq this.type "fate")}}
+          <div class="oracle-result {{answerClass this.answer}}">
+            {{#if this.question}}<em>{{this.question}}</em><br>{{/if}}
+            <strong>{{this.answer}}</strong>
+            <span class="oracle-meta">Roll {{this.roll}} vs {{this.threshold}} (CF {{this.chaos_factor}})</span>
+            {{#if this.random_event_triggered}}<span class="oracle-event-flag">⚡ Random Event</span>{{/if}}
+          </div>
+        {{else if (eq this.type "scene")}}
+          <div class="oracle-result oracle-scene">
+            <strong>Scene {{this.scene}}: {{this.outcome}}</strong>
+            <span class="oracle-meta">{{this.description}}</span>
+          </div>
+        {{else if (eq this.type "event")}}
+          <div class="oracle-result oracle-event">
+            <strong>{{this.focus}}</strong>
+            <span class="oracle-meaning">⚡ {{this.meaning}}</span>
+          </div>
+        {{/if}}
+      {{else}}
+        <p class="sanctum-empty">No oracle checks yet.</p>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

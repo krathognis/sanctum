@@ -339,6 +339,37 @@
   font-size: 0.8rem; padding: 2px 8px; cursor: pointer; margin-right: 4px;
 }
 
+/* Mythic Oracle */
+.sanctum-oracle-inner {
+  display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 8px;
+}
+.oracle-header {
+  display: flex; gap: 16px; align-items: center; flex-shrink: 0;
+  padding: 8px 12px; background: var(--color-bg-tag, #4a3a28); border-radius: 6px;
+}
+.oracle-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.oracle-stat-label { font-size: 0.72rem; color: var(--color-text-light-secondary, #c8b89a); text-transform: uppercase; letter-spacing: 0.05em; }
+.oracle-cf-controls { display: flex; align-items: center; gap: 6px; }
+.oracle-cf-value, .oracle-scene-value { font-size: 1.4rem; font-weight: bold; color: var(--color-text-light-primary, #f0e8d8); font-family: monospace; }
+.oracle-cf-btn { font-size: 1.1rem; padding: 0 8px; cursor: pointer; background: rgba(255,255,255,0.1); color: var(--color-text-light-primary, #f0e8d8); border: 1px solid rgba(255,255,255,0.2); border-radius: 3px; }
+.oracle-fate-row { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.oracle-fate-row select { width: 130px; font-size: 0.82rem; }
+.oracle-action-row { display: flex; gap: 6px; flex-shrink: 0; }
+.oracle-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.oracle-result { padding: 8px 10px; border-radius: 4px; font-size: 0.85rem; border-left: 4px solid transparent; }
+.oracle-result strong { display: block; margin-bottom: 2px; }
+.oracle-yes    { background: #eaf5ea; border-left-color: #2a7a2a; }
+.oracle-yes-ex { background: #d0f0d0; border-left-color: #1a6a1a; }
+.oracle-no     { background: #f5eaea; border-left-color: #c00; }
+.oracle-no-ex  { background: #ffd0d0; border-left-color: #900; }
+.oracle-event  { background: #f0ecf5; border-left-color: #6a3a8a; }
+.oracle-scene  { background: #f0f3fa; border-left-color: #3a5a8a; }
+.oracle-meta { font-size: 0.75rem; color: var(--color-text-dark-secondary, #888); display: block; margin-top: 2px; }
+.oracle-meaning { font-size: 0.82rem; font-style: italic; display: block; margin-top: 3px; color: #6a3a8a; }
+.oracle-event-flag { font-size: 0.75rem; color: #6a3a8a; display: block; margin-top: 2px; }
+.oracle-init-block { text-align: center; padding: 20px; }
+.sanctum-oracle-btn { font-size: 0.8rem; padding: 2px 8px; cursor: pointer; margin-right: 4px; }
+
 /* NPC Dialog Panel */
 .sanctum-dialog .dialog-header {
   display: flex;

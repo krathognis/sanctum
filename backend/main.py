@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import ai, lore, rules, session, campaign, character, maps, tables, factions, calendar, relationships
+from routers import ai, lore, rules, session, campaign, character, maps, tables, factions, calendar, relationships, oracle, vault_templates
 
 
 @asynccontextmanager
@@ -38,6 +38,8 @@ app.include_router(tables.router, prefix="/tables", tags=["tables"])
 app.include_router(factions.router, prefix="/factions", tags=["factions"])
 app.include_router(calendar.router, prefix="/calendar", tags=["calendar"])
 app.include_router(relationships.router, prefix="/relationships", tags=["relationships"])
+app.include_router(oracle.router, prefix="/oracle", tags=["oracle"])
+app.include_router(vault_templates.router, prefix="/vault-templates", tags=["vault-templates"])
 
 
 @app.get("/health")

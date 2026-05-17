@@ -80,13 +80,13 @@
 - [x] Reaction and morale roll assistant: `/rules/reaction`, `/rules/morale` — 2d6 with optional AI flavor
 - [x] Calendar / time tracker: CalendarState DB model, advance time/days, rations, light tracking, Foundry panel
 - [x] `/rules/xp-table` endpoint — per-system/class XP thresholds for all supported systems
-- [ ] Obsidian Templater integration: auto-fill templates on note creation
+- [x] Obsidian Templater integration: template files for NPC/Location/Session/Faction/Item/Quest; `POST /vault-templates/init` writes to vault; `POST /vault-templates/from-template` creates stubs
 
 ---
 
 ## Backlog / Under Consideration
 
-- [?] Mythic GME oracle integration (Fate Check, Scene Check, random events)
+- [x] Mythic GME oracle integration: OracleState DB model, Fate Check (d100 vs odds+chaos), Scene Check, Random Event (focus+meaning), chaos factor tracker, Foundry panel (⚄ Oracle in Journal header)
 - [?] Ambient audio hooks (link scene type to audio triggers in Foundry)
 - [?] Web character sheet UI (standalone from Foundry, for mobile use)
 - [?] Export: session summary → formatted PDF or markdown

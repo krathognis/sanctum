@@ -218,6 +218,18 @@ class ThreadEvent(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
 
+class OracleState(Base):
+    """Mythic GME oracle state per campaign."""
+    __tablename__ = "oracle_states"
+    __table_args__ = (UniqueConstraint("campaign_id", name="uq_oracle_campaign"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"), unique=True)
+    chaos_factor: Mapped[int] = mapped_column(Integer, default=5)   # 1–9
+    scene_number: Mapped[int] = mapped_column(Integer, default=1)
+    log: Mapped[list] = mapped_column(JSONB, default=list)           # rolling history of checks
+
+
 class HexMap(Base):
     __tablename__ = "hex_maps"
 
