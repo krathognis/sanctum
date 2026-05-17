@@ -111,3 +111,96 @@
   font-size: 1.1rem;
   cursor: pointer;
 }
+
+/* Hex Map Creator */
+.sanctum-hex-form .form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sanctum-hex-form .form-row .form-group {
+  flex: 1;
+}
+
+.sanctum-terrain-legend {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--color-border-light, #ccc);
+  padding-top: 8px;
+}
+
+.terrain-swatches {
+  display: flex;
+  gap: 4px;
+  margin: 4px 0;
+  flex-wrap: wrap;
+}
+
+.terrain-swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.3);
+  cursor: default;
+}
+
+.sanctum-submit,
+.sanctum-btn-primary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: var(--color-bg-btn, #4a3a28);
+  color: var(--color-text-light-primary, #f0e8d8);
+  border: none;
+  border-radius: 3px;
+}
+
+.sanctum-btn-secondary {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Handout Manager */
+.sanctum-handout-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.sanctum-system-badge {
+  font-size: 0.8rem;
+  background: var(--color-bg-tag, #4a3a28);
+  color: var(--color-text-light-primary, #f0e8d8);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-family: monospace;
+}
+
+.sanctum-handout-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 0.82rem;
+}
+
+#handout-preview {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  width: 100%;
+  resize: vertical;
+}
+
+/* Hex / handout header buttons */
+.sanctum-hex-btn,
+.sanctum-handout-btn {
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  cursor: pointer;
+  margin-right: 4px;
+}

@@ -1,0 +1,48 @@
+<form class="sanctum-hex-form">
+  <div class="form-group">
+    <label>Scene Name</label>
+    <input type="text" name="name" placeholder="Overworld" value="Overworld" />
+  </div>
+
+  <div class="form-group">
+    <label>Hex Layout</label>
+    <select name="hexLayout">
+      {{#each hexLayouts}}
+        <option value="{{this.value}}">{{this.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Hex Size (px)</label>
+    <input type="number" name="hexSize" value="100" min="40" max="300" />
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Width (px)</label>
+      <input type="number" name="width" value="4000" min="1000" step="500" />
+    </div>
+    <div class="form-group">
+      <label>Height (px)</label>
+      <input type="number" name="height" value="3000" min="1000" step="500" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Background Colour</label>
+    <input type="color" name="bgColor" value="#1a2d1a" />
+  </div>
+
+  <div class="sanctum-terrain-legend">
+    <strong>Terrain palette</strong>
+    <div class="terrain-swatches">
+      {{#each terrainTypes}}
+        <span class="terrain-swatch" style="background:{{this.color}}" title="{{this.label}}"></span>
+      {{/each}}
+    </div>
+    <small>Alt+click any hex on the scene to look up or create a vault location note.</small>
+  </div>
+
+  <button type="submit" class="sanctum-submit">Create Scene</button>
+</form>

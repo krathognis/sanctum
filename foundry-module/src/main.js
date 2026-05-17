@@ -1,6 +1,9 @@
 import { SanctumPanel } from "./ai-panel.js";
 import { LoreBrowser } from "./lore-browser.js";
 import { SceneExpander } from "./scene-expand.js";
+import { HexMapCreator } from "./hex-map.js";
+import { HandoutManager } from "./handout-manager.js";
+import { MapSync } from "./map-sync.js";
 
 const MODULE_ID = "sanctum";
 const DEFAULT_API = "http://tower.local:8000";
@@ -22,11 +25,11 @@ Hooks.once("init", () => {
     config: true,
     type: String,
     choices: {
-      ose: "Old-School Essentials",
-      dcc: "Dungeon Crawl Classics",
-      swn: "Stars/Worlds Without Number",
-      fgg: "For Gold & Glory",
-      ars: "Advanced Roleplay System",
+      ose:   "Old-School Essentials",
+      dcc:   "Dungeon Crawl Classics",
+      swn:   "Stars/Worlds Without Number",
+      fgg:   "For Gold & Glory",
+      ars:   "Advanced Roleplay System",
       osric: "OSRIC 3.0 (placeholder)",
     },
     default: "ose",
@@ -48,10 +51,13 @@ Hooks.once("ready", () => {
   SanctumPanel.register();
   LoreBrowser.register();
   SceneExpander.register();
+  HexMapCreator.register();
+  HandoutManager.register();
+  MapSync.register();
   console.log(`${MODULE_ID} | Ready`);
 });
 
-// Expose API helper for other modules / macros
+// Global API helper — usable from macros and other modules
 window.Sanctum = {
   get apiUrl() {
     return game.settings.get(MODULE_ID, "apiUrl");
@@ -65,7 +71,7 @@ window.Sanctum = {
       headers: { "Content-Type": "application/json" },
       ...options,
     });
-    if (!res.ok) throw new Error(`Sanctum API error ${res.status}: ${await res.text()}`);
+    if (!res.ok) throw new Error(`Sanctum API ${res.status}: ${await res.text()}`);
     return res.json();
   },
   async expandScene(description, context = {}) {
@@ -90,6 +96,12 @@ window.Sanctum = {
     return this.fetch("/rules/roll", {
       method: "POST",
       body: JSON.stringify({ notation, reason, system: this.system }),
+    });
+  },
+  async generateHandout(type, name, context = "") {
+    return this.fetch("/ai/handout", {
+      method: "POST",
+      body: JSON.stringify({ type, name, context, system: this.system }),
     });
   },
 };

@@ -1,0 +1,40 @@
+<div class="sanctum-handout-inner">
+  <div class="form-group">
+    <label>System</label>
+    <span class="sanctum-system-badge">{{system}}</span>
+  </div>
+
+  <div class="form-group">
+    <label>Type</label>
+    <select id="handout-type">
+      {{#each handoutTypes}}
+        <option value="{{this.value}}">{{this.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Name</label>
+    <input id="handout-name" type="text" placeholder="e.g. The Black Merchant, Dungeon of Dread…" />
+  </div>
+
+  <div class="form-group">
+    <label>Context / Notes <small>(optional)</small></label>
+    <textarea id="handout-context" rows="3" placeholder="Any details to constrain the AI…"></textarea>
+  </div>
+
+  <button id="handout-generate" class="sanctum-btn-primary">Generate</button>
+
+  <div class="form-group" style="margin-top:10px">
+    <label>Preview / Edit</label>
+    <textarea id="handout-preview" rows="6" disabled placeholder="Generated content appears here…"></textarea>
+  </div>
+
+  <div class="sanctum-handout-actions">
+    <label>
+      <input id="handout-vault" type="checkbox" {{#if autoCommit}}checked{{/if}} />
+      Also write to Obsidian vault
+    </label>
+    <button id="handout-to-journal" class="sanctum-btn-secondary" disabled>→ Create Journal Entry</button>
+  </div>
+</div>
