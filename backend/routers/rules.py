@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from services.systems import get_system, SYSTEMS
 
 _DATA = Path(__file__).parent.parent / "data"
+_OSE_CLASSES = _DATA / "ose_classes.json"
 
 router = APIRouter()
 
@@ -155,6 +156,66 @@ async def morale_roll(req: SocialRollRequest):
 
 
 # --- XP Table ---
+
+@router.get("/classes")
+async def list_classes(system: str = "ose"):
+    """Return class list for a system with HD, max level, and XP thresholds."""
+    try:
+        data = json.loads(_OSE_CLASSES.read_text())
+    except FileNotFoundError:
+        raise HTTPException(status_code=500, detail="OSE class data not found")
+
+    xp_data = json.loads((_DATA / "xp_tables.json").read_text())
+    sys_xp = xp_data.get(system, xp_data.get("ose", {}))
+
+    if system in ("ose", "ose_advanced"):
+        classes = data.get("standard", [])
+        if system == "ose_advanced":
+            classes = classes + data.get("advanced", {}).get("classes", []) + data.get("advanced", {}).get("races", [])
+    else:
+        # For non-OSE systems, return minimal placeholder data
+        return {"system": system, "classes": [], "note": "Full class data only available for ose/ose_advanced"}
+
+    result = []
+    for c in classes:
+        key = c["name"].lower().replace("-", "-").replace(" ", "-")
+        result.append({
+            "name": c["name"],
+            "abbreviation": c.get("abbreviation", ""),
+            "hit_die": c["hit_die"],
+            "max_level": c.get("max_level", 14),
+            "prime_requisite": c.get("prime_requisite", []),
+            "armor": c.get("armor", ""),
+            "weapons": c.get("weapons", ""),
+            "spells": c.get("spells", False),
+            "special": c.get("special", []),
+            "saves_at_level_1": c.get("saves_at_level_1", {}),
+            "xp_thresholds": sys_xp.get(key, c.get("xp_thresholds", [])),
+        })
+    return {"system": system, "classes": result}
+
+
+@router.get("/classes/{class_name}")
+async def get_class(class_name: str, system: str = "ose"):
+    result = await list_classes(system)
+    match = next((c for c in result["classes"] if c["name"].lower() == class_name.lower()), None)
+    if not match:
+        raise HTTPException(status_code=404, detail=f"Class not found: {class_name!r} in system {system!r}")
+    return match
+
+
+@router.get("/dungeon-procedures")
+async def get_dungeon_procedures():
+    """Return OSE dungeon turn procedures and light source data."""
+    try:
+        data = json.loads(_OSE_CLASSES.read_text())
+    except FileNotFoundError:
+        raise HTTPException(status_code=500, detail="OSE class data not found")
+    return {
+        "procedures": data.get("dungeon_procedures", {}),
+        "light_sources": data.get("light_sources", {}),
+    }
+
 
 @router.get("/xp-table")
 async def xp_table(system: str = "ose", character_class: str = "default"):

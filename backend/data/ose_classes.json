@@ -1,0 +1,265 @@
+{
+  "_note": "OSE standard classes (B/X chassis) + OSE Advanced classes (Carcass Crawler 1-4). Saves at level 1; attack = THAC0 at level 1.",
+
+  "standard": [
+    {
+      "name": "Cleric",
+      "abbreviation": "C",
+      "hit_die": "d6",
+      "max_level": 14,
+      "prime_requisite": ["WIS"],
+      "xp_thresholds": [1500, 3000, 6000, 12000, 25000, 50000, 100000, 200000, 300000, 400000, 500000, 600000, 700000],
+      "thac0_at_level": {"1": 19, "4": 17, "8": 14, "12": 12, "14": 10},
+      "saves_at_level_1": {"death": 11, "wands": 12, "paralysis": 14, "breath": 16, "spells": 15},
+      "armor": "Any",
+      "weapons": "Blunt only",
+      "spells": true,
+      "special": ["Turn Undead", "Spells from level 2"]
+    },
+    {
+      "name": "Dwarf",
+      "abbreviation": "D",
+      "hit_die": "d8",
+      "max_level": 12,
+      "prime_requisite": ["STR"],
+      "xp_thresholds": [2200, 4400, 8800, 17000, 35000, 70000, 140000, 270000, 400000, 530000, 660000],
+      "thac0_at_level": {"1": 19, "4": 17, "8": 14, "12": 12},
+      "saves_at_level_1": {"death": 8, "wands": 9, "paralysis": 10, "breath": 13, "spells": 12},
+      "armor": "Any",
+      "weapons": "Any",
+      "spells": false,
+      "special": ["Infravision 60'", "Detect stonework (1-2 on d6)", "Initiative +1", "Resist magic +4 saves", "Halfling/gnome languages"]
+    },
+    {
+      "name": "Elf",
+      "abbreviation": "E",
+      "hit_die": "d6",
+      "max_level": 10,
+      "prime_requisite": ["STR", "INT"],
+      "xp_thresholds": [4000, 8000, 16000, 32000, 64000, 128000, 250000, 400000, 600000],
+      "thac0_at_level": {"1": 19, "3": 17, "6": 14, "9": 12, "10": 10},
+      "saves_at_level_1": {"death": 12, "wands": 13, "paralysis": 13, "breath": 15, "spells": 15},
+      "armor": "Any",
+      "weapons": "Any",
+      "spells": true,
+      "special": ["Infravision 60'", "Find secret doors (1-2 on d6)", "Immune to ghoul paralysis", "Fighter + Magic-User abilities", "Spells from level 1"]
+    },
+    {
+      "name": "Fighter",
+      "abbreviation": "F",
+      "hit_die": "d8",
+      "max_level": 14,
+      "prime_requisite": ["STR"],
+      "xp_thresholds": [2000, 4000, 8000, 16000, 32000, 64000, 128000, 256000, 360000, 480000, 600000, 720000, 840000],
+      "thac0_at_level": {"1": 19, "4": 17, "8": 14, "12": 12, "14": 10},
+      "saves_at_level_1": {"death": 12, "wands": 13, "paralysis": 14, "breath": 15, "spells": 16},
+      "armor": "Any",
+      "weapons": "Any",
+      "spells": false,
+      "special": ["Multiple attacks vs 1 HD creatures (1 per level)"]
+    },
+    {
+      "name": "Halfling",
+      "abbreviation": "H",
+      "hit_die": "d6",
+      "max_level": 8,
+      "prime_requisite": ["DEX", "STR"],
+      "xp_thresholds": [2000, 4000, 8000, 16000, 32000, 64000, 120000],
+      "thac0_at_level": {"1": 19, "4": 17, "8": 14},
+      "saves_at_level_1": {"death": 8, "wands": 9, "paralysis": 10, "breath": 13, "spells": 12},
+      "armor": "Any (sized)",
+      "weapons": "Small or normal",
+      "spells": false,
+      "special": ["Initiative +1", "Hiding (2 in 6 outdoors, 1 in 6 indoors)", "Ranged +1 to hit", "Resist magic +4 saves", "AC +2 vs large creatures"]
+    },
+    {
+      "name": "Magic-User",
+      "abbreviation": "MU",
+      "hit_die": "d4",
+      "max_level": 14,
+      "prime_requisite": ["INT"],
+      "xp_thresholds": [2500, 5000, 10000, 20000, 40000, 80000, 150000, 300000, 450000, 600000, 750000, 900000, 1050000],
+      "thac0_at_level": {"1": 19, "6": 17, "11": 14, "14": 12},
+      "saves_at_level_1": {"death": 13, "wands": 14, "paralysis": 13, "breath": 16, "spells": 15},
+      "armor": "None",
+      "weapons": "Dagger only",
+      "spells": true,
+      "special": ["Arcane magic", "Spells from level 1", "Read Magic", "Spell memorisation from spellbook"]
+    },
+    {
+      "name": "Thief",
+      "abbreviation": "T",
+      "hit_die": "d4",
+      "max_level": 14,
+      "prime_requisite": ["DEX"],
+      "xp_thresholds": [1200, 2400, 4800, 9600, 20000, 40000, 80000, 160000, 280000, 400000, 520000, 640000, 760000],
+      "thac0_at_level": {"1": 19, "5": 17, "9": 14, "13": 12, "14": 10},
+      "saves_at_level_1": {"death": 13, "wands": 14, "paralysis": 13, "breath": 16, "spells": 15},
+      "armor": "Leather only",
+      "weapons": "Any",
+      "spells": false,
+      "special": ["Backstab (×2 at level 1)", "Thief skills (climb, hear, hide, move silently, open locks, pick pockets, find/remove traps)", "Read languages at level 4", "Read magic scrolls at level 10"]
+    }
+  ],
+
+  "advanced": {
+    "_source": "Carcass Crawler issues 1-4 + OSE Advanced Fantasy",
+    "classes": [
+      {
+        "name": "Acrobat",
+        "abbreviation": "Acr",
+        "hit_die": "d6",
+        "max_level": 14,
+        "prime_requisite": ["DEX"],
+        "xp_thresholds": [1200, 2400, 4800, 9600, 20000, 40000, 80000, 160000, 280000, 400000, 520000, 640000, 760000],
+        "armor": "Leather only (no shield)",
+        "weapons": "As thief",
+        "spells": false,
+        "special": ["Acrobatic movement", "Tumble/balance", "Reduced falling damage", "Thief skills (subset)"]
+      },
+      {
+        "name": "Assassin",
+        "abbreviation": "As",
+        "hit_die": "d6",
+        "max_level": 14,
+        "prime_requisite": ["STR", "DEX"],
+        "xp_thresholds": [1500, 3000, 6000, 12000, 25000, 50000, 100000, 200000, 300000, 400000, 500000, 600000, 700000],
+        "armor": "Leather only",
+        "weapons": "Any",
+        "spells": false,
+        "special": ["Assassination (instant kill on surprised target)", "Disguise", "Poison use", "Thief skills (subset)"]
+      },
+      {
+        "name": "Barbarian",
+        "abbreviation": "Brb",
+        "hit_die": "d8",
+        "max_level": 14,
+        "prime_requisite": ["STR"],
+        "xp_thresholds": [2000, 4000, 8000, 16000, 32000, 64000, 128000, 256000, 360000, 480000, 600000, 720000, 840000],
+        "armor": "Leather or chain (no plate)",
+        "weapons": "Any",
+        "spells": false,
+        "special": ["Rage (bonus attacks/damage)", "Survival skills", "Alertness (surprised less often)", "Distrust of magic"]
+      },
+      {
+        "name": "Bard",
+        "abbreviation": "Bd",
+        "hit_die": "d6",
+        "max_level": 14,
+        "prime_requisite": ["CHA", "DEX"],
+        "xp_thresholds": [1500, 3000, 6000, 12000, 25000, 50000, 100000, 200000, 300000, 400000, 500000, 600000, 700000],
+        "armor": "Leather only",
+        "weapons": "Any",
+        "spells": true,
+        "special": ["Arcane spells (limited)", "Inspire allies (bonus to saves/morale)", "Legend lore", "Thief skills (subset)"]
+      },
+      {
+        "name": "Druid",
+        "abbreviation": "Dr",
+        "hit_die": "d6",
+        "max_level": 14,
+        "prime_requisite": ["WIS", "CHA"],
+        "xp_thresholds": [2000, 4000, 8000, 16000, 32000, 64000, 128000, 256000, 360000, 480000, 600000, 720000, 840000],
+        "armor": "Leather only (wooden shield)",
+        "weapons": "Club, dagger, dart, sling, spear, staff",
+        "spells": true,
+        "special": ["Divine nature magic", "Wilderness survival", "Animal empathy", "Shapechange (high levels)"]
+      },
+      {
+        "name": "Illusionist",
+        "abbreviation": "Il",
+        "hit_die": "d4",
+        "max_level": 14,
+        "prime_requisite": ["INT", "DEX"],
+        "xp_thresholds": [2250, 4500, 9000, 18000, 36000, 75000, 150000, 300000, 450000, 600000, 750000, 900000, 1050000],
+        "armor": "None",
+        "weapons": "Dagger only",
+        "spells": true,
+        "special": ["Illusion school magic", "Phantasmal forces", "Separate spell list from Magic-User"]
+      },
+      {
+        "name": "Knight",
+        "abbreviation": "Kn",
+        "hit_die": "d8",
+        "max_level": 14,
+        "prime_requisite": ["STR", "CHA"],
+        "xp_thresholds": [2200, 4400, 8800, 17000, 35000, 70000, 140000, 270000, 400000, 530000, 660000, 800000, 940000],
+        "armor": "Any",
+        "weapons": "Any",
+        "spells": false,
+        "special": ["Mounted combat", "Intimidate (CHA-based)", "Challenge to combat", "Code of honour"]
+      },
+      {
+        "name": "Paladin",
+        "abbreviation": "Pa",
+        "hit_die": "d8",
+        "max_level": 14,
+        "prime_requisite": ["STR", "WIS", "CHA"],
+        "xp_thresholds": [2750, 5500, 12000, 25000, 45000, 95000, 175000, 350000, 700000, 1050000, 1400000, 1750000, 2100000],
+        "armor": "Any",
+        "weapons": "Any",
+        "spells": true,
+        "special": ["Lay on Hands (heal 2hp/level)", "Detect evil", "Divine protection (+2 saves)", "Turn undead (as cleric 2 levels lower)", "Cleric spells from level 9", "Lawful only"]
+      },
+      {
+        "name": "Ranger",
+        "abbreviation": "Ra",
+        "hit_die": "d8",
+        "max_level": 14,
+        "prime_requisite": ["STR", "DEX", "WIS"],
+        "xp_thresholds": [2200, 4400, 8800, 17000, 35000, 70000, 140000, 270000, 400000, 530000, 660000, 800000, 940000],
+        "armor": "Any",
+        "weapons": "Any",
+        "spells": true,
+        "special": ["Tracking", "Wilderness survival", "Favoured enemy", "Druid spells (high levels)", "Giant class foes +1 damage/level", "Lone travel (surprised only 1 in 8)"]
+      }
+    ],
+    "races": [
+      {
+        "name": "Gnome",
+        "hit_die": "d6",
+        "max_level": 8,
+        "xp_thresholds": [2200, 4400, 8800, 17000, 35000, 70000, 140000],
+        "saves_at_level_1": {"death": 8, "wands": 9, "paralysis": 10, "breath": 13, "spells": 12},
+        "special": ["Infravision 90'", "Detect stone/slope/depth", "Resist illusions (+4 saves)", "Speak with burrowing mammals", "Fighter + Illusionist abilities"]
+      },
+      {
+        "name": "Half-Elf",
+        "hit_die": "d6",
+        "max_level": 12,
+        "xp_thresholds": [2500, 5000, 10000, 20000, 40000, 80000, 150000, 300000, 450000, 600000, 750000],
+        "saves_at_level_1": {"death": 12, "wands": 13, "paralysis": 13, "breath": 15, "spells": 15},
+        "special": ["Infravision 60'", "Find secret doors (1-2 on d6)", "Fighter + limited Thief + Cleric/MU abilities"]
+      },
+      {
+        "name": "Half-Orc",
+        "hit_die": "d8",
+        "max_level": 10,
+        "xp_thresholds": [2000, 4000, 8000, 16000, 32000, 64000, 128000, 256000, 360000],
+        "saves_at_level_1": {"death": 10, "wands": 11, "paralysis": 12, "breath": 13, "spells": 14},
+        "special": ["Infravision 60'", "Fighter + Thief abilities", "Intimidation bonus"]
+      }
+    ]
+  },
+
+  "light_sources": {
+    "torch":     {"turns": 6,  "radius_ft": 30, "note": "1-in-6 chance of going out in wind"},
+    "lantern":   {"turns": 24, "radius_ft": 30, "note": "Burns 1 flask oil per 24 turns; can be shuttered"},
+    "candle":    {"turns": 12, "radius_ft": 5,  "note": "Poor light; -2 to-hit in combat if sole source"},
+    "continual_light": {"turns": null, "radius_ft": 30, "note": "Permanent until dispelled"},
+    "infravision": {"turns": null, "radius_ft": 60, "note": "Heat vision only; no colour; no reading"}
+  },
+
+  "dungeon_procedures": {
+    "turn_length_minutes": 10,
+    "wandering_check_every_turns": 2,
+    "wandering_die": "d6",
+    "wandering_encounter_on": 1,
+    "rest_required_every_turns": 5,
+    "rest_duration_turns": 1,
+    "listen_at_door_chance": "1-2 on d6 (humans), 1-2 on d6 (demi-humans)",
+    "open_stuck_door": "1-2 on d6 STR check; door stays open",
+    "secret_door_detect": "1-2 on d6 (all), 1-2 on d6 (elves auto when passing)",
+    "surprise_chance": "1-2 on d6 (both sides); surprised side loses action"
+  }
+}

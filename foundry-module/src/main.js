@@ -13,6 +13,7 @@ import { NPCGraph } from "./npc-graph.js";
 import { XPPanel } from "./xp-panel.js";
 import { CalendarPanel } from "./calendar-panel.js";
 import { MythicOracle } from "./mythic-oracle.js";
+import { DungeonTracker } from "./dungeon-tracker.js";
 
 const MODULE_ID = "sanctum";
 const DEFAULT_API = "http://localhost:8000";
@@ -34,12 +35,13 @@ Hooks.once("init", () => {
     config: true,
     type: String,
     choices: {
-      ose:   "Old-School Essentials",
-      dcc:   "Dungeon Crawl Classics",
-      swn:   "Stars/Worlds Without Number",
-      fgg:   "For Gold & Glory",
-      ars:   "Advanced Roleplay System",
-      osric: "OSRIC 3.0 (placeholder)",
+      ose:          "Old-School Essentials",
+      ose_advanced: "OSE Advanced Fantasy (Carcass Crawler)",
+      dcc:          "Dungeon Crawl Classics",
+      swn:          "Stars/Worlds Without Number",
+      fgg:          "For Gold & Glory",
+      ars:          "Advanced Roleplay System",
+      osric:        "OSRIC 3.0 (placeholder)",
     },
     default: "ose",
   });
@@ -72,6 +74,7 @@ Hooks.once("ready", () => {
   XPPanel.register();
   CalendarPanel.register();
   MythicOracle.register();
+  DungeonTracker.register();
   console.log(`${MODULE_ID} | Ready`);
 });
 

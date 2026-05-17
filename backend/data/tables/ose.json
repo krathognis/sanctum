@@ -26,23 +26,147 @@
         "A patch of gravel, out of place on the stone floor"
       ]
     },
-    "wandering_encounter_dungeon": {
-      "description": "Dungeon level 1-2 wandering monsters (OSE)",
+
+    "wandering_dungeon_1_2": {
+      "description": "Wandering monsters — dungeon levels 1-2 (d12)",
       "d12": [
         "1d6 Goblins (skulking, carrying stolen goods)",
         "1d4 Orcs (patrol, suspicious)",
         "2d6 Giant Rats",
         "1d3 Skeletons (animated, purposeless)",
-        "1 Stirge (hungry, alone)",
-        "1d6 Kobolds (traps nearby, retreating to warn others)",
+        "1 Stirge (hungry, alone — more nearby)",
+        "1d6 Kobolds (retreating to warn others)",
         "1d4 Giant Centipedes",
-        "1 Zombie (shambling toward a sound)",
+        "1 Zombie (shambling toward sound)",
         "1d6 Bandits (lost, hostile)",
         "1 Giant Spider (above, waiting)",
-        "2d4 Rot Grubs (in a corpse)",
-        "1 Ghoul (hungry, fast)"
+        "2d4 Stirges (hunting in formation)",
+        "1 Ghoul (hungry, fast, paralysing touch)"
       ]
     },
+
+    "wandering_dungeon_3_4": {
+      "description": "Wandering monsters — dungeon levels 3-4 (d12)",
+      "d12": [
+        "1d6 Hobgoblins (disciplined patrol, armoured)",
+        "1d4 Wights (undead, drain levels on hit)",
+        "1d3 Ogres (hungry, mercenary)",
+        "2d4 Ghouls (pack, paralysing touch)",
+        "1d6 Gnolls (arrogant, with hyena)",
+        "1 Gelatinous Cube (fills corridor, nearly invisible)",
+        "1d4 Gray Ooze (acid, immune to fire/cold)",
+        "1d3 Werewolves (cursed travellers by night)",
+        "1d6 Lizard Men (territorial, amphibious)",
+        "1 Wraith (incorporeal, level drain)",
+        "2d6 Skeletons (animated, purposeful — on patrol)",
+        "1d4 Gargoyles (perched, look like statuary)"
+      ]
+    },
+
+    "wandering_dungeon_5_6": {
+      "description": "Wandering monsters — dungeon levels 5-6 (d12)",
+      "d12": [
+        "1d3 Trolls (regenerating, fear fire/acid)",
+        "1 Mummy (fear aura, disease touch)",
+        "1d4 Vampires (1d4-3, min 1; charming gaze)",
+        "1d6 Wights (pack, draining)",
+        "1 Basilisk (petrifying gaze — avert eyes!)",
+        "1d3 Manticores (flying, spike volley)",
+        "1 Black Pudding (dissolves metal and wood)",
+        "1d4 Wraiths (incorporeal, resist non-magic weapons)",
+        "1 Medusa (petrifying gaze, poisonous hair)",
+        "1d3 Stone Giants (throwing boulders)",
+        "1 Spectre (level drain ×2, only magic weapons)",
+        "1 Dragon (roll age: 1-3 young, 4-5 adult, 6 old)"
+      ]
+    },
+
+    "wandering_dungeon_7_plus": {
+      "description": "Wandering monsters — dungeon levels 7+ (d10)",
+      "d10": [
+        "1d3 Vampires (charming, gaseous form, level drain)",
+        "1 Lich (archmage undead, immune to most magic)",
+        "1d4 Stone Golems (immune to most spells)",
+        "1d3 Purple Worms (swallow on natural 20)",
+        "1 Dragon (adult to ancient; breath weapon)",
+        "1d4 Spectres (only magic weapons, ×2 drain)",
+        "1 Pit Fiend (devil, nearly indestructible)",
+        "1d3 Balrogs / Balors (demon lords)",
+        "1 Titan (godling, spells + melee)",
+        "1d4 Death Knights (undead paladins, level drain)"
+      ]
+    },
+
+    "wandering_wilderness_forest": {
+      "description": "Wilderness encounters — forest/woods (d12)",
+      "d12": [
+        "1d6 Bandits (ambush from treeline)",
+        "1d3 Ogres (hungry, territorial)",
+        "2d6 Wolves (pack, will pursue)",
+        "1 Black Bear (with cubs — highly aggressive)",
+        "1d4 Giant Spiders (web across trail)",
+        "1d6 Elves (suspicious of strangers; may aid Law)",
+        "1d3 Treants (walking; slow to anger, implacable once roused)",
+        "1d6 Brigands (mounted, toll demand)",
+        "1 Unicorn (glimpsed, only approaches Lawful women)",
+        "2d4 Gnolls (raiding patrol)",
+        "1d3 Weretigers (dusk only)",
+        "1 Green Dragon (lair nearby, territorial)"
+      ]
+    },
+
+    "wandering_wilderness_hills": {
+      "description": "Wilderness encounters — hills/broken ground (d12)",
+      "d12": [
+        "1d6 Orcs (patrol from nearby lair)",
+        "1d3 Hill Giants (boulder-throwing, dim)",
+        "2d6 Goblins (mounted on wolves)",
+        "1d4 Ogres (collecting toll at a pass)",
+        "1d3 Griffons (hunting livestock)",
+        "1d6 Hobgoblins (disciplined, armoured)",
+        "1 Chimera (hungry, ranging far from lair)",
+        "2d6 Giant Bats (dusk/night only)",
+        "1d4 Gargoyles (stone-still, patient predators)",
+        "1d6 Bugbears (ambush specialists, stealthy)",
+        "1d3 Manticores (spike volley from distance)",
+        "1 Roc (young; shadow passes over first)"
+      ]
+    },
+
+    "wandering_wilderness_swamp": {
+      "description": "Wilderness encounters — swamp/marsh (d10)",
+      "d10": [
+        "2d6 Giant Frogs (surprise on 1-3)",
+        "1d6 Lizard Men (territorial, speak own language)",
+        "1 Black Dragon (acid breath, swims)",
+        "2d4 Will-o-Wisps (lure travellers to drowning)",
+        "1d3 Hydra (roll d8+4 for heads)",
+        "1d6 Giant Leeches (attach on hit, drain 1d6/round)",
+        "1d4 Crocodiles (lurking, very fast in water)",
+        "1 Hag (witch; bargain or fight)",
+        "2d6 Stirges (rising from reed bed)",
+        "1d4 Wererats (intelligent, skulking)"
+      ]
+    },
+
+    "wandering_wilderness_road": {
+      "description": "Wilderness encounters — road or settled land (d12)",
+      "d12": [
+        "1d6 Merchants (with 2d6 guards, nervous)",
+        "1d4+1 Bandits (mounted; demand toll or attack)",
+        "A patrol of 2d6 soldiers (kingdom livery; suspicious of armed strangers)",
+        "1d3 Pilgrims (unarmed, heading to a shrine)",
+        "1d6 Refugees (fleeing something; know something useful)",
+        "1 Wandering cleric (Lawful; offers healing for aid)",
+        "2d6 Goblins (raiding from roadside copse)",
+        "1 Travelling wizard (Neutral; interested in strange things)",
+        "1d4 Knights (Lawful; challenge the party's purpose)",
+        "A funeral procession (12 commoners + 1 priest; do not interrupt)",
+        "1d6 Deserters (armed, desperate, dangerous)",
+        "An empty cart, horse dead in harness"
+      ]
+    },
+
     "npc_motivation": {
       "description": "What an NPC wants right now",
       "d12": [
@@ -60,6 +184,7 @@
         "To forget something terrible they witnessed"
       ]
     },
+
     "reaction_flavor": {
       "description": "Flavor text for NPC first reactions",
       "d6": [
@@ -71,6 +196,7 @@
         "Looks past them, calculating escape routes"
       ]
     },
+
     "treasure_description": {
       "description": "How treasure looks when found",
       "d8": [
@@ -82,6 +208,46 @@
         "Piled carelessly in a corner under old bones",
         "Inside a locked iron box, key missing",
         "Sewn into the lining of a ruined garment"
+      ]
+    },
+
+    "dungeon_room_contents": {
+      "description": "What is in a dungeon room (d6 — OSE procedure)",
+      "d6": [
+        "Monster (roll on level wandering table)",
+        "Monster (roll on level wandering table) with Treasure",
+        "Special (trap, puzzle, or unique hazard)",
+        "Special (trap, puzzle, or unique hazard)",
+        "Empty",
+        "Empty (but with Treasure on 1-3 on d6)"
+      ]
+    },
+
+    "dungeon_doors": {
+      "description": "What is behind that door (d6)",
+      "d6": [
+        "Open — nothing on the other side",
+        "Stuck (1-2 on d6 STR to force)",
+        "Locked (requires key or Thief)",
+        "Barred from the other side",
+        "Secret or concealed (find on 1-2 on d6)",
+        "Trapped (roll on trap table)"
+      ]
+    },
+
+    "dungeon_traps": {
+      "description": "Trap types (d10)",
+      "d10": [
+        "Pit trap — 10' deep, 1d6 damage, 1-2 on d6 to spot",
+        "Spiked pit trap — 10' deep, 2d6 damage",
+        "Falling block — blocks passage, 2d6 damage to those beneath",
+        "Poison dart — 1d4 damage + save vs Death or die",
+        "Alarm bell — summons 2d6 guards in 2 turns",
+        "Gas trap — save vs Paralysis or sleep 1d6 turns",
+        "Arrow trap — 1d6 damage, resets after 1 turn",
+        "Portcullis — drops and locks party in/out",
+        "Rolling boulder — 3d6 damage, blocks passage",
+        "Illusion — false wall, floor, or creature"
       ]
     }
   }

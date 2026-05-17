@@ -93,13 +93,27 @@
 
 ---
 
+## Phase 7 — OSE / OSE Advanced Focus (complete)
+
+- [x] OSE Advanced Fantasy as distinct system (`ose_advanced`) — separate system prompt, tone, class list
+- [x] Full OSE class data: all 7 standard classes with HD, saves, XP, armor, weapons, special abilities
+- [x] OSE Advanced classes (Carcass Crawler): Acrobat, Assassin, Barbarian, Bard, Druid, Illusionist, Knight, Paladin, Ranger + new races (Gnome, Half-Elf, Half-Orc)
+- [x] `GET /rules/classes?system=ose|ose_advanced` — full class reference with saves, HD, XP
+- [x] `GET /rules/dungeon-procedures` — OSE turn procedures and light source data
+- [x] Expanded OSE random tables: wandering monsters by dungeon level (1-2, 3-4, 5-6, 7+) and terrain (forest, hills, swamp, road); room contents; doors; traps
+- [x] Dungeon Tracker Foundry panel: turn counter, light source tracker (torch/lantern/candle), wandering check (d6), rest reminder, OSE procedure reference
+- [x] OSE system prompt expanded: THAC0, all five saves, turn procedure, light, surprise, encounter distance, reaction table
+- [x] OSE Advanced system prompt: class-aware tone, same mechanics, expanded class roster
+- [x] XP tables: all OSE and OSE Advanced classes with correct per-level thresholds
+- [x] `ose_advanced` added to Foundry module system selector
+
+---
+
 ## Backlog / Under Consideration
 
 - [?] Ambient audio hooks (link scene type to audio triggers in Foundry)
 - [?] Web character sheet UI (standalone from Foundry, for mobile use)
 - [?] Export: session summary → formatted PDF or markdown
 - [?] Import: hex_crawl world data → Obsidian vault + Foundry scenes
-- [?] Wandering monster tables: per-system data files (endpoint already exists)
 - [?] SWN sector generator integration
-- [?] OSE Carcass Crawler class support in character model
 - [?] OSRIC 3.0 — update rules module when released

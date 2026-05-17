@@ -339,6 +339,41 @@
   font-size: 0.8rem; padding: 2px 8px; cursor: pointer; margin-right: 4px;
 }
 
+/* Dungeon Tracker */
+.sanctum-dt-inner {
+  display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 8px;
+}
+.dt-header {
+  display: flex; justify-content: space-around; padding: 8px;
+  background: var(--color-bg-tag, #4a3a28); border-radius: 6px; flex-shrink: 0;
+}
+.dt-stat { text-align: center; }
+.dt-stat-label { font-size: 0.7rem; color: var(--color-text-light-secondary, #c8b89a); display: block; text-transform: uppercase; letter-spacing: 0.05em; }
+.dt-stat-value { font-size: 1.3rem; font-weight: bold; color: var(--color-text-light-primary, #f0e8d8); font-family: monospace; display: block; }
+.dt-warn { color: #ffcc44 !important; }
+.dt-danger { color: #ff4444 !important; }
+.dt-light-section { flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; }
+.dt-light-row { display: flex; align-items: center; gap: 6px; }
+.dt-light-label { flex: 1; font-size: 0.85rem; }
+.dt-light-bar { height: 8px; background: #ddd; border-radius: 4px; overflow: hidden; }
+.dt-light-fill { height: 100%; background: #f0a030; border-radius: 4px; transition: width 0.4s; }
+.dt-light-warn { background: #e06020; }
+.dt-light-out { background: #600; }
+.dt-light-select { font-size: 0.8rem; width: 100%; }
+.dt-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.dt-main-btn { padding: 8px; font-size: 0.95rem; }
+.dt-action-row { display: flex; gap: 6px; }
+.dt-action-row button { flex: 1; }
+.dt-btn-warn { border: 1px solid #ffcc44 !important; font-weight: bold; }
+.dt-reset-btn { font-size: 0.75rem; opacity: 0.6; }
+.dt-procedures { flex-shrink: 0; }
+.dt-proc-title { font-size: 0.8rem; cursor: pointer; color: var(--color-text-dark-secondary, #888); }
+.dt-proc-list { font-size: 0.78rem; margin: 4px 0; padding-left: 16px; line-height: 1.6; color: var(--color-text-dark-secondary, #666); }
+.dt-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.dt-log-entry { font-size: 0.78rem; padding: 3px 4px; border-bottom: 1px solid var(--color-border-light-tertiary, #eee); line-height: 1.4; }
+.dt-log-empty { color: var(--color-text-dark-secondary, #aaa); font-style: italic; }
+.sanctum-dungeon-btn { font-size: 0.8rem; padding: 2px 8px; cursor: pointer; margin-right: 4px; }
+
 /* Mythic Oracle */
 .sanctum-oracle-inner {
   display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 8px;

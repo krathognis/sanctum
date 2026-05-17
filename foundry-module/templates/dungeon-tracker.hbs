@@ -1,0 +1,67 @@
+<div class="sanctum-dt-inner">
+  <div class="dt-header">
+    <div class="dt-stat">
+      <span class="dt-stat-label">Turn</span>
+      <span class="dt-stat-value">{{turn}}</span>
+    </div>
+    <div class="dt-stat">
+      <span class="dt-stat-label">Since Wander</span>
+      <span class="dt-stat-value {{#if wanderDue}}dt-warn{{/if}}">{{turnsSinceWander}}/2</span>
+    </div>
+    <div class="dt-stat">
+      <span class="dt-stat-label">Since Rest</span>
+      <span class="dt-stat-value {{#if restDue}}dt-warn{{/if}}">{{turnsSinceRest}}/5</span>
+    </div>
+  </div>
+
+  <div class="dt-light-section">
+    <div class="dt-light-row">
+      <span class="dt-light-label {{#if lightOut}}dt-danger{{else if lightWarning}}dt-warn{{/if}}">
+        🕯 {{lightSourceLabel}}
+        {{#if (and (not lightOut) lightRemaining)}}— {{lightRemaining}} turns{{/if}}
+        {{#if lightOut}}— OUT{{/if}}
+      </span>
+      <button id="dt-light-refill" class="sanctum-btn-secondary" title="Replace / refill">↺</button>
+    </div>
+    <div class="dt-light-bar">
+      <div class="dt-light-fill {{#if lightWarning}}dt-light-warn{{/if}} {{#if lightOut}}dt-light-out{{/if}}"
+           style="width:{{lightPct}}%"></div>
+    </div>
+    <select id="dt-light-source" class="dt-light-select">
+      {{#each lightSources}}
+        <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="dt-actions">
+    <button id="dt-advance" class="sanctum-btn-primary dt-main-btn">▶ Advance Turn</button>
+    <div class="dt-action-row">
+      <button id="dt-wander" class="sanctum-btn-secondary {{#if wanderDue}}dt-btn-warn{{/if}}">⚄ Wander Check</button>
+      <button id="dt-rest" class="sanctum-btn-secondary {{#if restDue}}dt-btn-warn{{/if}}">⏸ Rest (1 turn)</button>
+    </div>
+    <button id="dt-reset" class="sanctum-btn-secondary dt-reset-btn">Reset</button>
+  </div>
+
+  <div class="dt-procedures">
+    <details>
+      <summary class="dt-proc-title">OSE Dungeon Procedures</summary>
+      <ul class="dt-proc-list">
+        <li>Wandering check every <strong>2 turns</strong> (d6, encounter on 1)</li>
+        <li>Rest <strong>1 turn in 5</strong> or suffer movement penalties</li>
+        <li>Torch: <strong>6 turns</strong> · Lantern: <strong>24 turns</strong> (1 flask)</li>
+        <li>Surprise: <strong>1-2 on d6</strong> (both sides roll)</li>
+        <li>Encounter distance: <strong>2d6 × 10'</strong></li>
+        <li>Reaction: <strong>2d6 + CHA</strong> · Open door: <strong>1-2 on d6</strong></li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="dt-log">
+    {{#each log}}
+      <div class="dt-log-entry">{{this}}</div>
+    {{else}}
+      <div class="dt-log-entry dt-log-empty">No turns logged yet.</div>
+    {{/each}}
+  </div>
+</div>
