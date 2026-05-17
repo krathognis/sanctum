@@ -59,14 +59,14 @@
 ## Phase 4 — AI Expansion
 
 - [x] Context injection: active session + party pulled from DB into AI system prompt (opt-in via campaign_id)
-- [x] Random tables: OSE (dungeon dressing, encounters, treasure), DCC (weird dressing, corruption, encounters), SWN (location details, rumors) with optional AI flavor
-- [ ] Vault context: inject relevant NPC/location notes into AI prompts automatically
-- [ ] Dialog generator: multi-turn NPC conversation within system tone
-- [ ] Encounter builder: AI suggests encounters appropriate to dungeon level and system
-- [ ] Treasure generator: system-appropriate with AI description
-- [ ] Wandering monster tables: per-system, per-terrain
-- [ ] AI lore review queue: list all `pending_review: true` notes in one UI
-- [ ] Model selector per request (use smaller model for flavor, larger for rules)
+- [x] Random tables: OSE, DCC, SWN, FGG, generic — dungeon dressing, encounters, treasure, rumors, NPC motivation, reaction with optional AI flavor
+- [x] Vault context: keyword-search relevant NPC/location notes injected into AI prompts (`build_vault_context`)
+- [x] Dialog generator: multi-turn NPC conversation panel, stateless history, persona from vault note, Save to Journal
+- [x] Encounter builder: `/ai/encounter` endpoint — dungeon level, terrain, party size/level
+- [x] Treasure generator: `/ai/treasure` endpoint — room/hoard/personal/cache/incidental with AI description
+- [x] AI lore review queue: list all `pending_review: true` notes, approve/edit/reject in Foundry; badge on Journal header
+- [x] Model selector per request (model param on expand/dialog/encounter endpoints)
+- [ ] Wandering monster tables: per-system, per-terrain (data files only, endpoint exists)
 - [ ] OSRIC 3.0 — update module when rules are released
 
 ---

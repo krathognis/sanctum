@@ -82,3 +82,28 @@ async def approve_lore(path: str):
     meta = {**note["metadata"], "pending_review": False}
     vault.write(path, note["content"], meta)
     return {"status": "approved", "path": path}
+
+
+@router.delete("/notes/{path:path}")
+async def delete_note(path: str):
+    from pathlib import Path
+    full = vault._resolve(path)
+    if not full.exists():
+        raise HTTPException(status_code=404, detail=f"Note not found: {path}")
+    full.unlink()
+    return {"status": "deleted", "path": path}
+
+
+@router.get("/pending")
+async def list_pending():
+    """Return all vault notes flagged pending_review: true."""
+    results = []
+    for note_path in vault.list_notes():
+        note = vault.read(note_path)
+        if note and note["metadata"].get("pending_review"):
+            results.append({
+                "path": note_path,
+                "metadata": note["metadata"],
+                "excerpt": note["content"][:300].strip(),
+            })
+    return results

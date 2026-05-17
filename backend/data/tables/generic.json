@@ -1,0 +1,70 @@
+{
+  "dungeon_dressing": {
+    "die": "d20",
+    "entries": [
+      "A sconce bracket, its torch long since spent",
+      "Scratches on the wall at eye level",
+      "A crumpled piece of parchment, text illegible from moisture",
+      "Broken pottery shards near a low alcove",
+      "The lingering smell of old tallow",
+      "A rusted chain bolted to the wall",
+      "Dried mud tracked through from another passage",
+      "A crude symbol chalked onto the floor — religious or warding?",
+      "A wooden beam propping up a sagging section of ceiling",
+      "Patches of pale fungus glowing faintly at the base of the walls",
+      "A discarded leather satchel, empty and mildewed",
+      "Scratch marks low on the wall — made by something with claws",
+      "A shallow depression in the stone worn smooth by years of passing feet",
+      "A torn banner — colours faded, heraldry unrecognisable",
+      "An iron door hinge lying on the floor, no door attached",
+      "Faint dripping water that stops whenever you listen for it",
+      "Three rough stone steps leading down an inch before levelling out",
+      "A pile of straw that once served as a sleeping area",
+      "Words carved into the lintel — a language no one in the party reads",
+      "Soot on the ceiling directly above an empty section of floor"
+    ]
+  },
+  "npc_motivation": {
+    "die": "d12",
+    "entries": [
+      "Wealth — wants to profit from this situation",
+      "Safety — terrified and looking for protection",
+      "Information — gathering intelligence for someone else",
+      "Survival — will do anything to stay alive",
+      "Loyalty — bound to serve a master, cause, or code",
+      "Revenge — someone wronged them and they haven't forgotten",
+      "Curiosity — they simply want to know what's going on",
+      "Power — seeking influence or control",
+      "Love — protecting or seeking someone they care about",
+      "Redemption — trying to make right a past wrong",
+      "Boredom — this seemed more exciting than their usual life",
+      "Obligation — they owe a debt that must be repaid"
+    ]
+  },
+  "reaction_flavor": {
+    "die": "d6",
+    "entries": [
+      "Hostile — aggressive, looking for any reason to act",
+      "Wary — suspicious, keeping distance",
+      "Uncertain — watching, not yet decided",
+      "Cautious — polite but guarded",
+      "Open — willing to talk",
+      "Warm — friendly, perhaps too friendly"
+    ]
+  },
+  "rumor": {
+    "die": "d10",
+    "entries": [
+      "They say there's a hidden room behind the old altar — but no one's found the trigger",
+      "The merchant who passed through last week was selling stolen goods. Watch yourself.",
+      "A light was seen in the ruins two nights running. Treasure hunters, or something worse?",
+      "The old road used to go further east before the bridge washed out. No one's rebuilt it.",
+      "Someone's been leaving offerings at the crossroads stone. Nobody admits to it.",
+      "Three travellers set off into the hills a fortnight ago. Only one came back, and they won't speak of it.",
+      "The garrison hasn't been paid in two months. Morale's low.",
+      "There's a hermit in the forest who supposedly knows the way through the marsh.",
+      "The local lord owes favours to the wrong sort of people. Quiet about it.",
+      "Strange tracks were found near the mill — too large to be a wolf, too heavy to be a man."
+    ]
+  }
+}

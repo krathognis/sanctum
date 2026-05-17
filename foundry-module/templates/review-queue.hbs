@@ -1,0 +1,30 @@
+<div class="sanctum-review-inner">
+  {{#if error}}
+    <p class="sanctum-error">⚠ {{error}}</p>
+  {{/if}}
+
+  {{#if count}}
+    <p class="review-count">{{count}} note{{#if (gt count 1)}}s{{/if}} pending review</p>
+  {{else}}
+    <p class="review-empty">No notes pending review. ✓</p>
+  {{/if}}
+
+  <div class="review-list">
+    {{#each pending}}
+      <div class="review-item">
+        <div class="review-entry" data-path="{{this.path}}">
+          <strong>{{this.path}}</strong>
+          {{#if this.metadata.type}}
+            <span class="review-type-badge">{{this.metadata.type}}</span>
+          {{/if}}
+          <p class="review-excerpt">{{this.excerpt}}</p>
+        </div>
+        <div class="review-controls">
+          <button class="review-edit sanctum-btn-secondary" data-path="{{this.path}}">Edit</button>
+          <button class="review-approve" data-path="{{this.path}}">✓ Approve</button>
+          <button class="review-reject" data-path="{{this.path}}">✗ Delete</button>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</div>

@@ -5,6 +5,8 @@ import { HexMapCreator } from "./hex-map.js";
 import { HandoutManager } from "./handout-manager.js";
 import { MapSync } from "./map-sync.js";
 import { SceneTemplates } from "./scene-templates.js";
+import { DialogPanel } from "./dialog-panel.js";
+import { ReviewQueue } from "./review-queue.js";
 
 const MODULE_ID = "sanctum";
 const DEFAULT_API = "http://tower.local:8000";
@@ -56,6 +58,8 @@ Hooks.once("ready", () => {
   HandoutManager.register();
   MapSync.register();
   SceneTemplates.register();
+  DialogPanel.register();
+  ReviewQueue.register();
   console.log(`${MODULE_ID} | Ready`);
 });
 

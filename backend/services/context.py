@@ -1,8 +1,10 @@
-"""Builds enriched AI context by pulling live session + party data from the DB."""
+"""Builds enriched AI context from live DB session data and Obsidian vault notes."""
+import re
 import uuid
 from sqlalchemy.ext.asyncio import AsyncSession
 from db.crud.session import get_active, get_journal
 from db.crud.character import list_for_campaign
+from services.obsidian import vault
 
 
 async def build_session_context(db: AsyncSession, campaign_id: uuid.UUID) -> dict:
@@ -32,6 +34,29 @@ async def build_session_context(db: AsyncSession, campaign_id: uuid.UUID) -> dic
         ],
         "recent_journal": recent_journal,
     }
+
+
+def build_vault_context(prompt: str, max_notes: int = 3) -> str:
+    """Search the vault for notes relevant to the prompt and return excerpts."""
+    # Extract significant words (length > 4, not common stop words)
+    _STOP = {"about", "after", "before", "their", "there", "where", "which", "would",
+             "could", "should", "while", "these", "those", "being", "having"}
+    words = [w for w in re.findall(r"[a-zA-Z]{5,}", prompt) if w.lower() not in _STOP][:8]
+
+    seen: set[str] = set()
+    excerpts: list[str] = []
+    for word in words:
+        for note in vault.search(word)[:2]:
+            if note["path"] not in seen:
+                seen.add(note["path"])
+                name = note["metadata"].get("name") or note["path"]
+                excerpts.append(f"[{name}]: {note['excerpt'].strip()}")
+            if len(excerpts) >= max_notes:
+                break
+        if len(excerpts) >= max_notes:
+            break
+
+    return "\n".join(excerpts)
 
 
 def format_context_for_prompt(ctx: dict) -> str:

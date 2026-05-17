@@ -1,0 +1,85 @@
+{
+  "dungeon_dressing": {
+    "die": "d20",
+    "entries": [
+      "A rusted iron torch bracket, sconce long crumbled away",
+      "Faded chalk marks on the wall — a previous adventurer's route?",
+      "The bones of a small animal picked clean by something",
+      "Scraps of rotted cloth tangled around a support beam",
+      "A crude arrow scratched into the stone floor, pointing east",
+      "Dried blood in a long-smeared arc across the flagstones",
+      "An overturned stool with one leg snapped off",
+      "Dozens of tiny claw marks scoring the lower walls",
+      "The smell of old smoke; a blackened section of ceiling above",
+      "A single coin lying face-down in a crack between stones",
+      "Cobwebs so thick they muffle sound near the corner",
+      "A wooden peg hammered into the mortar, nothing hanging from it",
+      "Gravel and grit in a drift along the north wall",
+      "A rusted bucket with a hole in the bottom",
+      "Slick green moss on the floor near a seeping wall crack",
+      "Three empty iron rings set into the ceiling at regular intervals",
+      "Scratched tally marks — groups of five — beside a low archway",
+      "A damp burlap sack containing only sawdust",
+      "The faint echo of dripping water somewhere ahead",
+      "An iron spike driven into the floor, bent at an angle"
+    ]
+  },
+  "npc_motivation": {
+    "die": "d12",
+    "entries": [
+      "Greed — wants coin above all else",
+      "Revenge — nursing a grudge against someone in this dungeon",
+      "Duty — bound by oath or loyalty to a lord or guild",
+      "Curiosity — drawn by rumour of what lies deeper",
+      "Fear — running from something worse than this place",
+      "Ambition — seeking power or prestige",
+      "Desperation — out of options, this is a last resort",
+      "Love — someone they care for is in danger",
+      "Faith — a divine mission drives them forward",
+      "Guilt — atoning for a past misdeed",
+      "Freedom — enslaved or indentured, trying to escape",
+      "Honour — a point of pride must be satisfied"
+    ]
+  },
+  "reaction_flavor": {
+    "die": "d6",
+    "entries": [
+      "Hostile — hand moves to weapon, eyes narrow",
+      "Unfriendly — arms crossed, clipped one-word answers",
+      "Neutral — watchful, waiting to see what you do next",
+      "Indifferent — glances up briefly, then back to their work",
+      "Friendly — offers a nod and a seat if you have one",
+      "Enthusiastic — leans forward, clearly glad to see you"
+    ]
+  },
+  "wandering_encounter_dungeon": {
+    "die": "d12",
+    "entries": [
+      "1d6 goblins squabbling over scraps",
+      "A lone skeleton shambling without purpose",
+      "2d4 giant rats, skittish but hungry",
+      "An orc patrol of 1d4+1 armed warriors",
+      "A single bandit scout watching from the shadows",
+      "1d3 giant spiders descending from the ceiling",
+      "A wandering zombie following old instincts",
+      "1d6 kobolds fleeing something further in",
+      "A cave bear that has wandered through a collapsed wall",
+      "2d6 giant centipedes pouring from a crack in the floor",
+      "A lost halfling NPC looking for companions",
+      "An echo — sounds like a large creature, but nothing arrives"
+    ]
+  },
+  "treasure_description": {
+    "die": "d8",
+    "entries": [
+      "Loose coins scattered among bones",
+      "A locked iron strongbox with a broken hasp",
+      "A velvet pouch heavy with mixed silver and copper",
+      "Bundled furs, dusty but still valuable",
+      "A ceramic jug sealed with wax — contents unknown",
+      "A carved wooden coffer holding costume jewellery and one real gem",
+      "A tarnished silver candlestick pair",
+      "A rolled map tucked inside a leather tube"
+    ]
+  }
+}

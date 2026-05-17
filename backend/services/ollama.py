@@ -5,10 +5,15 @@ from config import settings
 class OllamaClient:
     def __init__(self):
         self.base_url = settings.ollama_url
-        self.model = settings.ollama_model
+        self.default_model = settings.ollama_model
 
-    async def generate(self, prompt: str, system: str | None = None) -> str:
-        payload: dict = {"model": self.model, "prompt": prompt, "stream": False}
+    async def generate(self, prompt: str, system: str | None = None,
+                       model: str | None = None) -> str:
+        payload: dict = {
+            "model": model or self.default_model,
+            "prompt": prompt,
+            "stream": False,
+        }
         if system:
             payload["system"] = system
 
@@ -17,8 +22,13 @@ class OllamaClient:
             r.raise_for_status()
             return r.json()["response"]
 
-    async def chat(self, messages: list[dict], system: str | None = None) -> str:
-        payload: dict = {"model": self.model, "messages": messages, "stream": False}
+    async def chat(self, messages: list[dict], system: str | None = None,
+                   model: str | None = None) -> str:
+        payload: dict = {
+            "model": model or self.default_model,
+            "messages": messages,
+            "stream": False,
+        }
         if system:
             payload["system"] = system
 

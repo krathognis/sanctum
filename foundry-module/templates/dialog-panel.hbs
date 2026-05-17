@@ -1,0 +1,26 @@
+<div class="sanctum-dialog-inner">
+  <div class="dialog-header">
+    <label>NPC</label>
+    <input id="dialog-npc-name" type="text" value="{{npcName}}" placeholder="NPC name…" />
+    <span class="sanctum-system-badge">{{system}}</span>
+  </div>
+
+  <div id="dialog-log" class="dialog-log">
+    {{#each history}}
+      <div class="dialog-msg dialog-msg--{{this.role}}">
+        <strong>{{#if (eq this.role "player")}}You{{else}}NPC{{/if}}:</strong>
+        <span>{{this.text}}</span>
+      </div>
+    {{/each}}
+  </div>
+
+  <div class="dialog-input-row">
+    <textarea id="dialog-input" rows="2" placeholder="Say something… (Enter to send)"></textarea>
+    <button id="dialog-send">Send</button>
+  </div>
+
+  <div class="dialog-actions">
+    <button id="dialog-clear" class="sanctum-btn-secondary">Clear</button>
+    <button id="dialog-save" class="sanctum-btn-secondary">Save to Journal</button>
+  </div>
+</div>

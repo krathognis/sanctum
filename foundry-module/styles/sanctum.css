@@ -204,3 +204,194 @@
   cursor: pointer;
   margin-right: 4px;
 }
+
+/* NPC Dialog Panel */
+.sanctum-dialog .dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-light, #ccc);
+}
+
+.sanctum-dialog .dialog-header label {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.sanctum-dialog .dialog-header input {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.sanctum-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  gap: 6px;
+}
+
+.dialog-log {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-light, #ccc);
+  border-radius: 4px;
+  padding: 6px;
+  background: var(--color-bg-option, #f9f5ef);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dialog-msg {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #e0d8cc);
+}
+
+.dialog-msg:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.dialog-msg--npc strong {
+  color: var(--color-level-warning, #7a5500);
+}
+
+.dialog-msg--error strong {
+  color: var(--color-level-error, #c00);
+}
+
+.dialog-input-row {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dialog-input-row textarea {
+  flex: 1;
+  resize: none;
+  font-size: 0.85rem;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Lore Review Queue */
+.sanctum-review .review-count {
+  font-size: 0.85rem;
+  color: var(--color-level-warning, #7a5500);
+  margin: 0 0 6px 0;
+}
+
+.sanctum-review .review-empty {
+  font-size: 0.85rem;
+  color: var(--color-level-success, #2a7a2a);
+  margin: 0 0 6px 0;
+}
+
+.sanctum-review-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  gap: 6px;
+}
+
+.review-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-item {
+  border: 1px solid var(--color-border-light, #ccc);
+  border-radius: 4px;
+  padding: 8px;
+  background: var(--color-bg-option, #f9f5ef);
+}
+
+.review-entry {
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.review-entry:hover strong {
+  text-decoration: underline;
+}
+
+.review-entry strong {
+  font-size: 0.88rem;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.review-type-badge {
+  font-size: 0.72rem;
+  background: var(--color-bg-tag, #4a3a28);
+  color: var(--color-text-light-primary, #f0e8d8);
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-family: monospace;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.review-excerpt {
+  font-size: 0.8rem;
+  color: var(--color-text-dark-secondary, #555);
+  margin: 4px 0 0 0;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.review-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.review-approve {
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  background: var(--color-level-success, #2a7a2a);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+}
+
+.review-reject {
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  background: var(--color-level-error, #c00);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+}
+
+/* Journal sidebar badge */
+.sanctum-review-btn {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.sanctum-badge {
+  display: inline-block;
+  background: var(--color-level-error, #c00);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 0 5px;
+  border-radius: 8px;
+  vertical-align: middle;
+  line-height: 1.4;
+}
