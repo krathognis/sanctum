@@ -27,6 +27,7 @@ Hooks.once("init", () => {
       swn: "Stars/Worlds Without Number",
       fgg: "For Gold & Glory",
       ars: "Advanced Roleplay System",
+      osric: "OSRIC 3.0 (placeholder)",
     },
     default: "ose",
   });

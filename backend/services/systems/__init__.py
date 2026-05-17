@@ -3,6 +3,7 @@ from .dcc import DCCSystem
 from .swn import SWNSystem
 from .fgg import FGGSystem
 from .ars import ARSSystem
+from .osric import OSRICSystem
 
 SYSTEMS: dict = {
     "ose": OSESystem(),
@@ -10,6 +11,7 @@ SYSTEMS: dict = {
     "swn": SWNSystem(),
     "fgg": FGGSystem(),
     "ars": ARSSystem(),
+    "osric": OSRICSystem(),
 }
 
 

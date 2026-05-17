@@ -1,0 +1,92 @@
+# Sanctum — Roadmap
+
+## Status legend
+- [x] Done
+- [-] In progress
+- [ ] Planned
+- [?] Under consideration
+
+---
+
+## Phase 1 — Scaffold (complete)
+
+- [x] Project structure and git repo
+- [x] FastAPI backend skeleton with CORS
+- [x] Ollama async client (generate + chat + model list)
+- [x] Obsidian vault R/W service (frontmatter-aware)
+- [x] Per-system rules modules: OSE, DCC, SWN/WWN, FGG, ARS
+- [x] OSRIC 3.0 placeholder module
+- [x] AI expansion endpoints: scene, NPC, location, freeform query
+- [x] Lore endpoints: list, read, write, search, AI-generate with review flag
+- [x] Rules endpoints: dice roller (XdY+Z), system info, rules query
+- [x] Session endpoints: start, current state, journal, threads, party (in-memory)
+- [x] Foundry VTT module: AI panel sidebar, lore browser, scene/NPC context menus
+- [x] `window.Sanctum` API helper for macros
+- [x] Obsidian vault template: NPC, location, session, faction templates
+- [x] Rules index pages for all systems
+- [x] Docker compose for backend
+
+---
+
+## Phase 2 — Data Persistence
+
+- [ ] Wire session/party/character storage to PostgreSQL (tower.local)
+- [ ] SQLAlchemy async models: Character, Session, Thread, JournalEntry
+- [ ] Migration tooling (Alembic)
+- [ ] Character CRUD with full stat block (abilities, saves, HP, inventory, XP)
+- [ ] Retainer / hireling tracking
+- [ ] Session history log (persisted, searchable)
+- [ ] Multi-campaign support (campaigns as top-level namespace)
+
+---
+
+## Phase 3 — Maps & VTT Integration
+
+- [ ] Deploy Foundry module to tower.local and smoke-test all endpoints
+- [ ] Hex overland map display (Foundry hex canvas or Leaflet overlay)
+- [ ] Import hex_crawl tile assets into Foundry scenes
+- [ ] Dungeon / settlement map support (Foundry scene importer)
+- [ ] Battle map with grid and token management
+- [ ] Handout system: AI-generated handouts saved to Foundry journal
+- [ ] Map annotation sync to Obsidian (hex → location note)
+- [ ] Fog of war / exploration tracking per campaign
+
+---
+
+## Phase 4 — AI Expansion
+
+- [ ] Context injection: auto-include active session + party in every AI request
+- [ ] Vault context: inject relevant NPC/location notes into AI prompts automatically
+- [ ] Dialog generator: multi-turn NPC conversation within system tone
+- [ ] Random table roller with AI flavor: OSE dungeon dressing, DCC weird mutations, etc.
+- [ ] Encounter builder: AI suggests encounters appropriate to dungeon level and system
+- [ ] Treasure generator: system-appropriate with AI description
+- [ ] Wandering monster tables: per-system, per-terrain
+- [ ] AI lore review queue: list all `pending_review: true` notes in one UI
+- [ ] Model selector per request (use smaller model for flavor, larger for rules)
+- [ ] OSRIC 3.0 — update module when rules are released
+
+---
+
+## Phase 5 — Campaign Tools
+
+- [ ] Faction tracker: assets, HP, actions per faction turn (SWN model)
+- [ ] Thread / quest tracker: open/close/branch threads with timeline view
+- [ ] NPC relationship graph: connections between NPCs visible in lore browser
+- [ ] XP and leveling assistant: calculate and award XP by system rules
+- [ ] Reaction and morale roll assistant: 2d6 table with AI flavor for results
+- [ ] Calendar / time tracker: in-world date, rations, light sources
+- [ ] Obsidian Templater integration: auto-fill templates on note creation
+
+---
+
+## Backlog / Under Consideration
+
+- [?] Mythic GME oracle integration (Fate Check, Scene Check, random events)
+- [?] Ambient audio hooks (link scene type to audio triggers in Foundry)
+- [?] Web character sheet UI (standalone from Foundry, for mobile use)
+- [?] Export: session summary → formatted PDF or markdown
+- [?] Import: hex_crawl world data → Obsidian vault + Foundry scenes
+- [?] OSRIC 3.0 adventure compilation support (once released)
+- [?] SWN sector generator integration
+- [?] OSE Carcass Crawler class support in character model
