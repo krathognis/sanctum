@@ -41,7 +41,7 @@
 
 ---
 
-## Phase 3 — Maps & VTT Integration (in progress)
+## Phase 3 — Maps & VTT Integration
 
 - [x] Deploy Foundry module to tower.local (`/mnt/foundry/FountryVTT/Data/modules/sanctum/`)
 - [x] Hex overland map scene creator (pointy-top / flat-top, configurable size)
@@ -56,7 +56,7 @@
 
 ---
 
-## Phase 4 — AI Expansion
+## Phase 4 — AI Expansion (complete)
 
 - [x] Context injection: active session + party pulled from DB into AI system prompt (opt-in via campaign_id)
 - [x] Random tables: OSE, DCC, SWN, FGG, generic — dungeon dressing, encounters, treasure, rumors, NPC motivation, reaction with optional AI flavor
@@ -71,7 +71,7 @@
 
 ---
 
-## Phase 5 — Campaign Tools
+## Phase 5 — Campaign Tools (complete)
 
 - [x] Faction tracker: Faction/Asset/Turn DB models, CRUD API, Foundry panel with HP bars and turn log
 - [x] Thread / quest tracker: ThreadEvent model, event log API, Foundry timeline panel with open/close/branch
@@ -84,13 +84,22 @@
 
 ---
 
+## Phase 6 — Oracle & Solo Tools (complete)
+
+- [x] Mythic GME oracle: OracleState DB model, Fate Check (d100 vs odds+chaos), Scene Check, Random Event (focus+meaning tables), chaos factor tracker, Foundry panel (⚄ Oracle in Journal header)
+- [x] Reaction roll assistant: `/rules/reaction` — 2d6 with optional AI flavor *(moved from Phase 5)*
+- [x] Morale roll assistant: `/rules/morale` — 2d6 with optional AI flavor *(moved from Phase 5)*
+- [x] Note: official foundryvtt-mythic-gme module incompatible with Foundry 14; Sanctum oracle is the working replacement
+
+---
+
 ## Backlog / Under Consideration
 
-- [x] Mythic GME oracle integration: OracleState DB model, Fate Check (d100 vs odds+chaos), Scene Check, Random Event (focus+meaning), chaos factor tracker, Foundry panel (⚄ Oracle in Journal header)
 - [?] Ambient audio hooks (link scene type to audio triggers in Foundry)
 - [?] Web character sheet UI (standalone from Foundry, for mobile use)
 - [?] Export: session summary → formatted PDF or markdown
 - [?] Import: hex_crawl world data → Obsidian vault + Foundry scenes
-- [?] OSRIC 3.0 adventure compilation support (once released)
+- [?] Wandering monster tables: per-system data files (endpoint already exists)
 - [?] SWN sector generator integration
 - [?] OSE Carcass Crawler class support in character model
+- [?] OSRIC 3.0 — update rules module when released
