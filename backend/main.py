@@ -1,9 +1,23 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import ai, lore, rules, session
+from routers import ai, lore, rules, session, campaign, character
 
-app = FastAPI(title="Sanctum", version="0.1.0", description="Solo RPG Assistant backend")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    from db import init_db
+    await init_db()
+    yield
+
+
+app = FastAPI(
+    title="Sanctum",
+    version="0.1.0",
+    description="Solo RPG Assistant backend",
+    lifespan=lifespan,
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -13,10 +27,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(campaign.router, prefix="/campaigns", tags=["campaigns"])
+app.include_router(character.router, prefix="/characters", tags=["characters"])
+app.include_router(session.router, prefix="/sessions", tags=["sessions"])
 app.include_router(ai.router, prefix="/ai", tags=["ai"])
 app.include_router(lore.router, prefix="/lore", tags=["lore"])
 app.include_router(rules.router, prefix="/rules", tags=["rules"])
-app.include_router(session.router, prefix="/session", tags=["session"])
 
 
 @app.get("/health")

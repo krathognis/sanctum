@@ -28,15 +28,16 @@
 
 ---
 
-## Phase 2 — Data Persistence
+## Phase 2 — Data Persistence (complete)
 
-- [ ] Wire session/party/character storage to PostgreSQL (tower.local)
-- [ ] SQLAlchemy async models: Character, Session, Thread, JournalEntry
-- [ ] Migration tooling (Alembic)
-- [ ] Character CRUD with full stat block (abilities, saves, HP, inventory, XP)
-- [ ] Retainer / hireling tracking
-- [ ] Session history log (persisted, searchable)
-- [ ] Multi-campaign support (campaigns as top-level namespace)
+- [x] Wire session/party/character storage to PostgreSQL (tower.local)
+- [x] SQLAlchemy async models: Campaign, Character, GameSession, Thread, JournalEntry
+- [x] Migration tooling (Alembic) — initial migration in alembic/versions/0001
+- [x] Character CRUD with full stat block (abilities, saves, HP, inventory, XP, spells)
+- [x] Retainer / hireling tracking (retainer_of_id, morale, wage)
+- [x] Session history log (persisted, searchable by campaign)
+- [x] Multi-campaign support (campaigns as top-level namespace)
+- [x] Dedicated /campaigns, /characters, /sessions routers replacing in-memory store
 
 ---
 

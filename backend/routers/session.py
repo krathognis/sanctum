@@ -1,121 +1,169 @@
 import uuid
 from datetime import datetime
-from fastapi import APIRouter, HTTPException
-from models.session import SessionState, SessionCreate, JournalEntry
-from models.character import Character, CharacterCreate
+from fastapi import APIRouter, HTTPException, Depends
+from pydantic import BaseModel
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from db import get_db
+from db.crud import session as crud_session, thread as crud_thread
 
 router = APIRouter()
 
-# In-memory store — replace with DB calls when persistence is wired up
-_sessions: dict[str, SessionState] = {}
-_characters: dict[str, Character] = {}
-_active_session_id: str | None = None
+
+class SessionCreate(BaseModel):
+    campaign_id: uuid.UUID
+    location: str = ""
+    party_ids: list[uuid.UUID] = []
 
 
-@router.post("/start", response_model=SessionState)
-async def start_session(req: SessionCreate):
-    global _active_session_id
-    session_id = str(uuid.uuid4())
-    session = SessionState(
-        id=session_id,
-        system=req.system,
-        location=req.location,
-        party_ids=req.party_ids,
+class SessionOut(BaseModel):
+    id: uuid.UUID
+    campaign_id: uuid.UUID
+    session_number: int
+    started_at: datetime
+    ended_at: datetime | None
+    location: str
+    scene: str
+    notes: str
+    xp_awarded: int
+    gold_recovered: float
+    party_snapshot: list
+
+    model_config = {"from_attributes": True}
+
+
+class JournalEntryIn(BaseModel):
+    text: str
+    tags: list[str] = []
+
+
+class JournalEntryOut(BaseModel):
+    id: uuid.UUID
+    session_id: uuid.UUID
+    text: str
+    tags: list
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class EndSessionIn(BaseModel):
+    xp_awarded: int = 0
+    gold_recovered: float = 0.0
+    notes: str = ""
+
+
+class ThreadCreate(BaseModel):
+    title: str
+    notes: str = ""
+
+
+class ThreadOut(BaseModel):
+    id: uuid.UUID
+    campaign_id: uuid.UUID
+    title: str
+    status: str
+    notes: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+# --- Sessions ---
+
+@router.post("/", response_model=SessionOut, status_code=201)
+async def start_session(body: SessionCreate, db: AsyncSession = Depends(get_db)):
+    session = await crud_session.create(
+        db,
+        campaign_id=body.campaign_id,
+        location=body.location,
+        party_snapshot=[str(cid) for cid in body.party_ids],
     )
-    _sessions[session_id] = session
-    _active_session_id = session_id
     return session
 
 
-@router.get("/current", response_model=SessionState)
-async def get_current_session():
-    if _active_session_id is None or _active_session_id not in _sessions:
-        raise HTTPException(status_code=404, detail="No active session")
-    return _sessions[_active_session_id]
-
-
-@router.patch("/current/location")
-async def update_location(location: str):
-    if _active_session_id is None:
-        raise HTTPException(status_code=404, detail="No active session")
-    _sessions[_active_session_id].location = location
-    return {"location": location}
-
-
-@router.patch("/current/scene")
-async def update_scene(scene: str):
-    if _active_session_id is None:
-        raise HTTPException(status_code=404, detail="No active session")
-    _sessions[_active_session_id].scene = scene
-    return {"scene": scene}
-
-
-@router.post("/current/journal")
-async def add_journal_entry(entry: JournalEntry):
-    if _active_session_id is None:
-        raise HTTPException(status_code=404, detail="No active session")
-    _sessions[_active_session_id].journal.append(entry.text)
-    return {"status": "logged", "entry": entry.text}
-
-
-@router.post("/current/threads/open")
-async def open_thread(thread: str):
-    if _active_session_id is None:
-        raise HTTPException(status_code=404, detail="No active session")
-    _sessions[_active_session_id].active_threads.append(thread)
-    return {"active_threads": _sessions[_active_session_id].active_threads}
-
-
-@router.post("/current/threads/close")
-async def close_thread(thread: str):
-    if _active_session_id is None:
-        raise HTTPException(status_code=404, detail="No active session")
-    session = _sessions[_active_session_id]
-    if thread in session.active_threads:
-        session.active_threads.remove(thread)
-    session.closed_threads.append(thread)
-    return {"active_threads": session.active_threads, "closed_threads": session.closed_threads}
-
-
-# --- Party / Characters ---
-
-@router.post("/party/character", response_model=Character)
-async def add_character(req: CharacterCreate):
-    char_id = str(uuid.uuid4())
-    char = Character(id=char_id, **req.model_dump())
-    _characters[char_id] = char
-    if _active_session_id:
-        _sessions[_active_session_id].party_ids.append(char_id)
-    return char
-
-
-@router.get("/party", response_model=list[Character])
-async def get_party():
-    if _active_session_id is None:
-        return list(_characters.values())
-    session = _sessions.get(_active_session_id)
+@router.get("/active", response_model=SessionOut)
+async def get_active_session(campaign_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    session = await crud_session.get_active(db, campaign_id)
     if session is None:
-        return []
-    return [_characters[cid] for cid in session.party_ids if cid in _characters]
+        raise HTTPException(status_code=404, detail="No active session for this campaign")
+    return session
 
 
-@router.get("/party/{character_id}", response_model=Character)
-async def get_character(character_id: str):
-    char = _characters.get(character_id)
-    if char is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-    return char
+@router.get("/{session_id}", response_model=SessionOut)
+async def get_session(session_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    session = await crud_session.get(db, session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="Session not found")
+    return session
 
 
-@router.patch("/party/{character_id}/hp")
-async def update_hp(character_id: str, current: int):
-    char = _characters.get(character_id)
-    if char is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-    char.hp_current = current
-    return {"id": character_id, "hp_current": current, "hp_max": char.hp_max}
+@router.get("/campaign/{campaign_id}", response_model=list[SessionOut])
+async def list_sessions(campaign_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    return await crud_session.list_for_campaign(db, campaign_id)
 
 
-@router.get("/all", response_model=list[SessionState])
-async def list_sessions():
-    return list(_sessions.values())
+@router.patch("/{session_id}/location")
+async def update_location(session_id: uuid.UUID, location: str, db: AsyncSession = Depends(get_db)):
+    s = await crud_session.update(db, session_id, {"location": location})
+    if s is None:
+        raise HTTPException(status_code=404, detail="Session not found")
+    return {"location": s.location}
+
+
+@router.patch("/{session_id}/scene")
+async def update_scene(session_id: uuid.UUID, scene: str, db: AsyncSession = Depends(get_db)):
+    s = await crud_session.update(db, session_id, {"scene": scene})
+    if s is None:
+        raise HTTPException(status_code=404, detail="Session not found")
+    return {"scene": s.scene}
+
+
+@router.post("/{session_id}/end", response_model=SessionOut)
+async def end_session(session_id: uuid.UUID, body: EndSessionIn, db: AsyncSession = Depends(get_db)):
+    s = await crud_session.end_session(db, session_id, xp=body.xp_awarded, gold=body.gold_recovered, notes=body.notes)
+    if s is None:
+        raise HTTPException(status_code=404, detail="Session not found")
+    return s
+
+
+# --- Journal ---
+
+@router.post("/{session_id}/journal", response_model=JournalEntryOut, status_code=201)
+async def add_journal_entry(session_id: uuid.UUID, body: JournalEntryIn, db: AsyncSession = Depends(get_db)):
+    entry = await crud_session.add_journal_entry(db, session_id, body.text, body.tags)
+    return entry
+
+
+@router.get("/{session_id}/journal", response_model=list[JournalEntryOut])
+async def get_journal(session_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    return await crud_session.get_journal(db, session_id)
+
+
+# --- Threads ---
+
+@router.post("/threads", response_model=ThreadOut, status_code=201)
+async def open_thread(body: ThreadCreate, campaign_id: uuid.UUID, session_id: uuid.UUID | None = None, db: AsyncSession = Depends(get_db)):
+    thread = await crud_thread.create(db, campaign_id, body.title, session_id=session_id, notes=body.notes)
+    return thread
+
+
+@router.get("/threads/campaign/{campaign_id}", response_model=list[ThreadOut])
+async def list_threads(campaign_id: uuid.UUID, status: str | None = None, db: AsyncSession = Depends(get_db)):
+    return await crud_thread.list_for_campaign(db, campaign_id, status=status)
+
+
+@router.post("/threads/{thread_id}/close", response_model=ThreadOut)
+async def close_thread(thread_id: uuid.UUID, session_id: uuid.UUID | None = None, db: AsyncSession = Depends(get_db)):
+    thread = await crud_thread.close(db, thread_id, session_id=session_id)
+    if thread is None:
+        raise HTTPException(status_code=404, detail="Thread not found")
+    return thread
+
+
+@router.post("/threads/{thread_id}/reopen", response_model=ThreadOut)
+async def reopen_thread(thread_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    thread = await crud_thread.reopen(db, thread_id)
+    if thread is None:
+        raise HTTPException(status_code=404, detail="Thread not found")
+    return thread

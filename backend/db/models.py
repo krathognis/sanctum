@@ -1,0 +1,124 @@
+import uuid
+from datetime import datetime
+from typing import Optional
+
+from sqlalchemy import ForeignKey, Integer, Float, Boolean, Text, DateTime, String
+from sqlalchemy.dialects.postgresql import UUID, JSONB
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from db import Base
+
+
+class Campaign(Base):
+    __tablename__ = "campaigns"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    name: Mapped[str] = mapped_column(String(200))
+    system: Mapped[str] = mapped_column(String(20), default="ose")
+    description: Mapped[str] = mapped_column(Text, default="")
+    vault_subfolder: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    characters: Mapped[list["Character"]] = relationship(back_populates="campaign", cascade="all, delete-orphan")
+    sessions: Mapped[list["GameSession"]] = relationship(back_populates="campaign", cascade="all, delete-orphan", order_by="GameSession.session_number")
+    threads: Mapped[list["Thread"]] = relationship(back_populates="campaign", cascade="all, delete-orphan")
+
+
+class Character(Base):
+    __tablename__ = "characters"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(200))
+    player: Mapped[str] = mapped_column(String(100), default="solo")
+    character_class: Mapped[str] = mapped_column(String(100), default="")
+    race: Mapped[str] = mapped_column(String(100), default="")
+    level: Mapped[int] = mapped_column(Integer, default=1)
+    xp: Mapped[int] = mapped_column(Integer, default=0)
+    xp_next: Mapped[int] = mapped_column(Integer, default=0)
+    hp_current: Mapped[int] = mapped_column(Integer, default=0)
+    hp_max: Mapped[int] = mapped_column(Integer, default=0)
+    ac: Mapped[int] = mapped_column(Integer, default=9)
+    # Ability scores
+    strength: Mapped[int] = mapped_column(Integer, default=10)
+    intelligence: Mapped[int] = mapped_column(Integer, default=10)
+    wisdom: Mapped[int] = mapped_column(Integer, default=10)
+    dexterity: Mapped[int] = mapped_column(Integer, default=10)
+    constitution: Mapped[int] = mapped_column(Integer, default=10)
+    charisma: Mapped[int] = mapped_column(Integer, default=10)
+    # Saving throws (labelled for OSE/AD&D; reinterpreted per system via `extra`)
+    save_death: Mapped[int] = mapped_column(Integer, default=0)
+    save_wands: Mapped[int] = mapped_column(Integer, default=0)
+    save_paralysis: Mapped[int] = mapped_column(Integer, default=0)
+    save_breath: Mapped[int] = mapped_column(Integer, default=0)
+    save_spells: Mapped[int] = mapped_column(Integer, default=0)
+    # Resources
+    gold: Mapped[float] = mapped_column(Float, default=0.0)
+    inventory: Mapped[list] = mapped_column(JSONB, default=list)
+    spells: Mapped[dict] = mapped_column(JSONB, default=dict)
+    special_abilities: Mapped[list] = mapped_column(JSONB, default=list)
+    # Retainer support
+    is_retainer: Mapped[bool] = mapped_column(Boolean, default=False)
+    retainer_of_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"), nullable=True)
+    morale: Mapped[int] = mapped_column(Integer, default=7)
+    wage: Mapped[float] = mapped_column(Float, default=0.0)
+    # Status and overflow
+    status: Mapped[str] = mapped_column(String(20), default="active")  # active | dead | retired | missing
+    notes: Mapped[str] = mapped_column(Text, default="")
+    extra: Mapped[dict] = mapped_column(JSONB, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    campaign: Mapped["Campaign"] = relationship(back_populates="characters")
+    retainer_of: Mapped[Optional["Character"]] = relationship(remote_side="Character.id", foreign_keys=[retainer_of_id])
+    retainers: Mapped[list["Character"]] = relationship(back_populates="retainer_of", foreign_keys=[retainer_of_id])
+
+
+class GameSession(Base):
+    __tablename__ = "sessions"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    session_number: Mapped[int] = mapped_column(Integer, default=1)
+    started_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    ended_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    location: Mapped[str] = mapped_column(String(200), default="")
+    scene: Mapped[str] = mapped_column(Text, default="")
+    notes: Mapped[str] = mapped_column(Text, default="")
+    xp_awarded: Mapped[int] = mapped_column(Integer, default=0)
+    gold_recovered: Mapped[float] = mapped_column(Float, default=0.0)
+    # UUIDs of characters present this session (denormalized for speed)
+    party_snapshot: Mapped[list] = mapped_column(JSONB, default=list)
+
+    campaign: Mapped["Campaign"] = relationship(back_populates="sessions")
+    journal_entries: Mapped[list["JournalEntry"]] = relationship(back_populates="session", cascade="all, delete-orphan", order_by="JournalEntry.created_at")
+    threads_opened: Mapped[list["Thread"]] = relationship(back_populates="opened_in_session", foreign_keys="Thread.opened_in_session_id")
+    threads_closed: Mapped[list["Thread"]] = relationship(back_populates="closed_in_session", foreign_keys="Thread.closed_in_session_id")
+
+
+class JournalEntry(Base):
+    __tablename__ = "journal_entries"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    session_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("sessions.id", ondelete="CASCADE"))
+    text: Mapped[str] = mapped_column(Text)
+    tags: Mapped[list] = mapped_column(JSONB, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    session: Mapped["GameSession"] = relationship(back_populates="journal_entries")
+
+
+class Thread(Base):
+    __tablename__ = "threads"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    title: Mapped[str] = mapped_column(String(500))
+    status: Mapped[str] = mapped_column(String(20), default="open")  # open | closed
+    opened_in_session_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("sessions.id"), nullable=True)
+    closed_in_session_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("sessions.id"), nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    campaign: Mapped["Campaign"] = relationship(back_populates="threads")
+    opened_in_session: Mapped[Optional["GameSession"]] = relationship(back_populates="threads_opened", foreign_keys=[opened_in_session_id])
+    closed_in_session: Mapped[Optional["GameSession"]] = relationship(back_populates="threads_closed", foreign_keys=[closed_in_session_id])
