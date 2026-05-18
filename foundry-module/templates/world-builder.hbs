@@ -8,7 +8,13 @@
   </div>
 
   <div class="wb-inputs">
-    {{#if (or (eq activeTab "society") (eq activeTab "settlement"))}}
+    {{#if (eq activeTab "society")}}
+      <div class="wb-input-row">
+        <label class="wb-label">Name</label>
+        <input id="wb-name" type="text" class="wb-text-input" placeholder="Optional name…" />
+      </div>
+    {{/if}}
+    {{#if (eq activeTab "settlement")}}
       <div class="wb-input-row">
         <label class="wb-label">Name</label>
         <input id="wb-name" type="text" class="wb-text-input" placeholder="Optional name…" />

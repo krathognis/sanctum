@@ -87,7 +87,7 @@ export class ReviewQueue extends Application {
         const badge = count > 0 ? ` <span class="sanctum-badge">${count}</span>` : "";
         const btn = $(`<button class="sanctum-review-btn" title="AI Lore Review Queue">⚑ Review${badge}</button>`);
         btn.click(() => new ReviewQueue().render(true));
-        html.find(".header-actions").prepend(btn);
+        $(html).find(".header-actions").prepend(btn);
       } catch (_) {
         // Backend not reachable — skip badge
       }

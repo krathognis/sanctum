@@ -228,7 +228,7 @@ export class MythicOracle extends Application {
     Hooks.on("renderJournalDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-oracle-btn" title="Mythic Oracle">⚄ Oracle</button>`);
       btn.click(() => new MythicOracle().render(true));
-      html.find(".header-actions").prepend(btn);
+      $(html).find(".header-actions").prepend(btn);
     });
   }
 }

@@ -138,7 +138,7 @@ export class WorldBuilder extends Application {
     Hooks.on("renderJournalDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-wb-btn" title="World Builder">⊕ World</button>`);
       btn.click(() => new WorldBuilder().render(true));
-      html.find(".header-actions").append(btn);
+      $(html).find(".header-actions").append(btn);
     });
   }
 }

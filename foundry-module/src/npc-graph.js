@@ -174,7 +174,7 @@ export class NPCGraph extends Application {
     Hooks.on("renderActorDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-graph-btn" title="NPC Relationships">⬡ Relations</button>`);
       btn.click(() => new NPCGraph().render(true));
-      html.find(".header-actions").prepend(btn);
+      $(html).find(".header-actions").prepend(btn);
     });
   }
 }

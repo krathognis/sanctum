@@ -202,7 +202,7 @@ export class JourneyTracker extends Application {
     Hooks.on("renderSceneDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-journey-btn" title="Journey Tracker">⊞ Journey</button>`);
       btn.click(() => new JourneyTracker().render(true));
-      html.find(".header-actions").append(btn);
+      $(html).find(".header-actions").append(btn);
     });
   }
 }

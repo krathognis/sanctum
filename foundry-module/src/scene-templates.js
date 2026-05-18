@@ -107,7 +107,7 @@ export class SceneTemplates extends FormApplication {
     Hooks.on("renderSceneDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-scene-btn" title="Sanctum Scene Templates">⚙ Templates</button>`);
       btn.click(() => new SceneTemplates().render(true));
-      html.find(".header-actions").prepend(btn);
+      $(html).find(".header-actions").prepend(btn);
     });
   }
 }

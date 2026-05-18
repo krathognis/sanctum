@@ -246,7 +246,7 @@ export class DungeonTracker extends Application {
     Hooks.on("renderSceneDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-dungeon-btn" title="Dungeon Tracker">⊞ Dungeon</button>`);
       btn.click(() => new DungeonTracker().render(true));
-      html.find(".header-actions").append(btn);
+      $(html).find(".header-actions").append(btn);
     });
   }
 }

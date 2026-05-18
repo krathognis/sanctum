@@ -106,7 +106,7 @@ export class FactionTracker extends Application {
     Hooks.on("renderCombatTracker", (_app, html) => {
       const btn = $(`<button class="sanctum-faction-btn" title="Faction Tracker">⚑ Factions</button>`);
       btn.click(() => new FactionTracker().render(true));
-      html.find(".combat-controls").append(btn);
+      $(html).find(".combat-controls").append(btn);
     });
   }
 }

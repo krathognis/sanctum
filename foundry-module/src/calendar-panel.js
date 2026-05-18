@@ -105,7 +105,7 @@ export class CalendarPanel extends Application {
     Hooks.on("renderSceneDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-cal-btn" title="Calendar & Time">⌚ Time</button>`);
       btn.click(() => new CalendarPanel().render(true));
-      html.find(".header-actions").prepend(btn);
+      $(html).find(".header-actions").prepend(btn);
     });
   }
 }

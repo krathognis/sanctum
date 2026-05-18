@@ -59,7 +59,7 @@ export class HexMapCreator extends FormApplication {
     Hooks.on("renderSceneDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-hex-btn" title="Create Hex Overworld Scene">⬡ Hex Map</button>`);
       btn.click(() => new HexMapCreator().render(true));
-      html.find(".header-actions").prepend(btn);
+      $(html).find(".header-actions").prepend(btn);
     });
 
     // Alt+click on canvas: look up or create vault location for that hex
