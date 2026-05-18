@@ -111,10 +111,13 @@ export class HandoutManager extends Application {
   }
 
   static register() {
-    Hooks.on("renderJournalDirectory", (_app, html) => {
+    const addBtn = (html) => {
+      const $h = $(html);
+      if ($h.find(".sanctum-handout-btn").length) return;
       const btn = $(`<button class="sanctum-handout-btn" title="AI Handout Generator">✦ AI Handout</button>`);
       btn.click(() => new HandoutManager().render(true));
-      html.find(".header-actions").prepend(btn);
-    });
+      $h.find(".header-actions").prepend(btn);
+    };
+    Hooks.on("renderJournalDirectory", (_app, html) => addBtn(html));
   }
 }

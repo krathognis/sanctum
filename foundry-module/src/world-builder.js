@@ -30,6 +30,7 @@ export class WorldBuilder extends Application {
         { key: "society",    label: "Society",    active: this._activeTab === "society" },
         { key: "settlement", label: "Settlement", active: this._activeTab === "settlement" },
         { key: "campaign",   label: "Campaign",   active: this._activeTab === "campaign" },
+        { key: "tick",       label: "Tick",       active: this._activeTab === "tick" },
       ],
     };
   }
@@ -46,10 +47,11 @@ export class WorldBuilder extends Application {
   }
 
   async _generate(html) {
-    const seed   = html.find("#wb-seed").val().trim();
-    const nameVal = html.find("#wb-name").val().trim();
-    const ctxVal  = html.find("#wb-context").val().trim();
-    const system  = window.Sanctum.system;
+    const seed       = html.find("#wb-seed").val()?.trim() ?? "";
+    const nameVal    = html.find("#wb-name").val()?.trim() ?? "";
+    const ctxVal     = html.find("#wb-context").val()?.trim() ?? "";
+    const campaignId = html.find("#wb-campaign-id").val()?.trim() ?? "";
+    const system     = window.Sanctum.system;
 
     this._loading = true;
     this._result  = null;
@@ -61,6 +63,7 @@ export class WorldBuilder extends Application {
         society:    "/world/society",
         settlement: "/world/settlement",
         campaign:   "/world/campaign",
+        tick:       "/world/tick",
       };
 
       const bodies = {
@@ -68,6 +71,7 @@ export class WorldBuilder extends Application {
         society:    { system, seed, name: nameVal, ai_expand: true },
         settlement: { system, seed, name: nameVal, society: ctxVal, ai_expand: true },
         campaign:   { system, seed, world_context: ctxVal, ai_expand: true },
+        tick:       { system, campaign_id: campaignId, ai_expand: true },
       };
 
       this._result = await window.Sanctum.fetch(endpoints[this._activeTab], {
@@ -87,7 +91,8 @@ export class WorldBuilder extends Application {
 
     const tab   = this._activeTab;
     const r     = this._result;
-    const title = r.name || `${tab.charAt(0).toUpperCase() + tab.slice(1)} — Generated`;
+    const defaultTitle = tab === "tick" ? "World Tick — Month Summary" : `${tab.charAt(0).toUpperCase() + tab.slice(1)} — Generated`;
+    const title = r.name || defaultTitle;
 
     let content = `<h2>${title}</h2>`;
 
@@ -128,17 +133,31 @@ export class WorldBuilder extends Application {
         content += `</ul>`;
       }
       if (r.description) content += `<hr><p>${r.description.replace(/\n/g, "<br>")}</p>`;
+    } else if (tab === "tick") {
+      content += `<p><strong>World Event:</strong> ${r.world_event}</p>`;
+      if (r.faction_events?.length) {
+        content += `<p><strong>Faction Events:</strong></p><ul>`;
+        r.faction_events.forEach(f => { content += `<li><strong>${f.faction_name}</strong> — ${f.event}</li>`; });
+        content += `</ul>`;
+      }
+      if (r.description) content += `<hr><p>${r.description.replace(/\n/g, "<br>")}</p>`;
     }
 
-    await JournalEntry.create({ name: title, content });
+    await JournalEntry.create({
+      name: title,
+      pages: [{ name: "Content", type: "text", text: { content, format: 1 } }],
+    });
     ui.notifications.info(`Sanctum | Saved "${title}" to Journal.`);
   }
 
   static register() {
-    Hooks.on("renderJournalDirectory", (_app, html) => {
+    const addBtn = (html) => {
+      const $h = $(html);
+      if ($h.find(".sanctum-wb-btn").length) return;
       const btn = $(`<button class="sanctum-wb-btn" title="World Builder">⊕ World</button>`);
       btn.click(() => new WorldBuilder().render(true));
-      $(html).find(".header-actions").append(btn);
-    });
+      $h.find(".header-actions").append(btn);
+    };
+    Hooks.on("renderJournalDirectory", (_app, html) => addBtn(html));
   }
 }

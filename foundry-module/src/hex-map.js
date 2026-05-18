@@ -64,15 +64,15 @@ export class HexMapCreator extends FormApplication {
 
     // Alt+click on canvas: look up or create vault location for that hex
     Hooks.on("canvasReady", () => {
-      canvas.app.renderer.plugins.interaction.on("pointerdown", HexMapCreator._onCanvasClick);
+      canvas.stage.on("pointerdown", HexMapCreator._onCanvasClick);
     });
   }
 
   static async _onCanvasClick(event) {
-    if (!event.data?.originalEvent?.altKey) return;
+    if (!event.originalEvent?.altKey) return;
     if (!canvas.scene?.grid?.type || canvas.scene.grid.type < 2) return; // non-hex scene
 
-    const pos = event.data.getLocalPosition(canvas.stage);
+    const pos = event.getLocalPosition(canvas.stage);
     const [gx, gy] = canvas.grid.getGridPositionFromPixels(pos.x, pos.y);
     const hexKey = `${gx},${gy}`;
 

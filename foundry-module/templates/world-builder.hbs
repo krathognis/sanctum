@@ -35,13 +35,22 @@
       </div>
     {{/if}}
 
-    <div class="wb-input-row">
-      <label class="wb-label">Seed</label>
-      <input id="wb-seed" type="text" class="wb-text-input" placeholder="Optional constraint or flavour note…" />
-    </div>
+    {{#if (eq activeTab "tick")}}
+      <div class="wb-input-row">
+        <label class="wb-label">Campaign ID</label>
+        <input id="wb-campaign-id" type="text" class="wb-text-input" placeholder="Paste campaign UUID…" />
+      </div>
+    {{/if}}
+
+    {{#unless (eq activeTab "tick")}}
+      <div class="wb-input-row">
+        <label class="wb-label">Seed</label>
+        <input id="wb-seed" type="text" class="wb-text-input" placeholder="Optional constraint or flavour note…" />
+      </div>
+    {{/unless}}
 
     <button id="wb-generate-btn" class="sanctum-btn-primary wb-gen-btn">
-      {{#if loading}}Generating…{{else}}Generate{{/if}}
+      {{#if loading}}Running…{{else}}{{#if (eq activeTab "tick")}}Run Tick{{else}}Generate{{/if}}{{/if}}
     </button>
   </div>
 
@@ -102,6 +111,20 @@
               {{#each result.influences}}<li>{{this}}</li>{{/each}}
             </ul>
           </div>
+        {{/if}}
+
+        {{#if (eq activeTab "tick")}}
+          <div class="wb-field wb-field-event"><span class="wb-field-label">World Event</span> {{result.world_event}}</div>
+          {{#if result.faction_events}}
+            <div class="wb-field-list">
+              <span class="wb-field-label">Factions</span>
+              <ul class="wb-list">
+                {{#each result.faction_events}}
+                  <li><strong>{{this.faction_name}}</strong> — {{this.event}}</li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/if}}
         {{/if}}
 
         {{#if result.description}}

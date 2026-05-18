@@ -58,10 +58,13 @@ export class LoreBrowser extends Application {
   }
 
   static register() {
-    Hooks.on("renderJournalDirectory", (_app, html) => {
+    const addBtn = (html) => {
+      const $h = $(html);
+      if ($h.find(".sanctum-lore-btn").length) return;
       const btn = $(`<button class="sanctum-lore-btn">📚 Vault</button>`);
       btn.click(() => new LoreBrowser().render(true));
-      html.find(".header-actions").prepend(btn);
-    });
+      $h.find(".header-actions").prepend(btn);
+    };
+    Hooks.on("renderJournalDirectory", (_app, html) => addBtn(html));
   }
 }

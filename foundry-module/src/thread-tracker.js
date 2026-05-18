@@ -110,10 +110,13 @@ export class ThreadTracker extends Application {
   }
 
   static register() {
-    Hooks.on("renderJournalDirectory", (_app, html) => {
+    const addBtn = (html) => {
+      const $h = $(html);
+      if ($h.find(".sanctum-thread-btn").length) return;
       const btn = $(`<button class="sanctum-thread-btn" title="Thread Tracker">↯ Threads</button>`);
       btn.click(() => new ThreadTracker().render(true));
-      html.find(".header-actions").append(btn);
-    });
+      $h.find(".header-actions").append(btn);
+    };
+    Hooks.on("renderJournalDirectory", (_app, html) => addBtn(html));
   }
 }

@@ -79,18 +79,20 @@ export class ReviewQueue extends Application {
   }
 
   static register() {
-    // Badge on the Journal sidebar button showing pending count
-    Hooks.on("renderJournalDirectory", async (_app, html) => {
+    const addBtn = async (html) => {
+      const $h = $(html);
+      if ($h.find(".sanctum-review-btn").length) return;
       try {
         const pending = await window.Sanctum.fetch("/lore/pending");
         const count = pending.length;
         const badge = count > 0 ? ` <span class="sanctum-badge">${count}</span>` : "";
         const btn = $(`<button class="sanctum-review-btn" title="AI Lore Review Queue">⚑ Review${badge}</button>`);
         btn.click(() => new ReviewQueue().render(true));
-        $(html).find(".header-actions").prepend(btn);
+        $h.find(".header-actions").prepend(btn);
       } catch (_) {
         // Backend not reachable — skip badge
       }
-    });
+    };
+    Hooks.on("renderJournalDirectory", (_app, html) => addBtn(html));
   }
 }

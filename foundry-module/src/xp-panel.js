@@ -110,10 +110,13 @@ export class XPPanel extends Application {
   }
 
   static register() {
-    Hooks.on("renderActorDirectory", (_app, html) => {
+    const addBtn = (html) => {
+      const $h = $(html);
+      if ($h.find(".sanctum-xp-btn").length) return;
       const btn = $(`<button class="sanctum-xp-btn" title="XP & Leveling">★ XP</button>`);
       btn.click(() => new XPPanel().render(true));
-      html.find(".header-actions").append(btn);
-    });
+      $h.find(".header-actions").append(btn);
+    };
+    Hooks.on("renderActorDirectory", (_app, html) => addBtn(html));
   }
 }

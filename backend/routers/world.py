@@ -2,10 +2,15 @@
 City Crafter, Campaign Crafter (Mythic Magazine Vol 49, 60, 61, 63)."""
 import random
 import uuid
-from fastapi import APIRouter
+from datetime import datetime
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Optional
 
+from db import get_db
+from db.models import Faction, FactionTurn
 from services.ollama import ollama
 from services.systems import get_system
 
@@ -200,6 +205,18 @@ RIVALS = [
     "Someone the PC wronged, justifiably, who hasn't forgotten",
 ]
 
+# Event Crafter Collections (Mythic Magazine Vol 51/62)
+WORLD_EVENT_TYPES = [
+    "Conspiracy — a hidden faction makes a covert move against a rival or public figure",
+    "Creature Feature — a dangerous beast or monster emerges near a settled area",
+    "Catastrophe — a natural or magical disaster reshapes a local region",
+    "Quest Waypoint — a new destination, rumour, or opportunity becomes widely known",
+    "Mercenary Mission — armed conflict erupts between two factions or powers",
+    "Treasure Emergence — a significant discovery or windfall becomes public knowledge",
+    "Political Upheaval — leadership within a power structure is challenged or overthrown",
+    "Trade Disruption — a key route, resource, or market is closed, contested, or opened",
+]
+
 
 def _pick(table: list) -> str:
     return random.choice(table)
@@ -241,6 +258,13 @@ class CampaignRequest(BaseModel):
     world_context: str = ""   # paste world/society output here for coherence
     system: str = "ose"
     seed: str = ""
+    ai_expand: bool = True
+    model: Optional[str] = None
+
+
+class WorldTickRequest(BaseModel):
+    campaign_id: uuid.UUID
+    system: str = "ose"
     ai_expand: bool = True
     model: Optional[str] = None
 
@@ -424,3 +448,61 @@ async def campaign_crafter(req: CampaignRequest):
         result["description"] = expanded
 
     return result
+
+
+@router.post("/tick")
+async def world_tick(req: WorldTickRequest, db: AsyncSession = Depends(get_db)):
+    """Monthly world tick — Society Events per faction + Event Crafter world event."""
+    res = await db.execute(
+        select(Faction).where(Faction.campaign_id == req.campaign_id).order_by(Faction.name)
+    )
+    factions = list(res.scalars())
+
+    faction_events = []
+    for f in factions:
+        event = _pick(SOCIETY_EVENTS)
+        turn = FactionTurn(
+            id=uuid.uuid4(),
+            faction_id=f.id,
+            action_type="world_tick",
+            description=f"Society Event: {event}",
+            outcome="",
+            created_at=datetime.utcnow(),
+        )
+        db.add(turn)
+        faction_events.append({
+            "faction_id": str(f.id),
+            "faction_name": f.name,
+            "tier": f.tier,
+            "income": f.income,
+            "event": event,
+        })
+
+    world_event = _pick(WORLD_EVENT_TYPES)
+    await db.commit()
+
+    description = None
+    if req.ai_expand:
+        sys_info = get_system(req.system)
+        if faction_events:
+            faction_lines = "\n".join(
+                f"- {e['faction_name']} (Tier {e['tier']}): {e['event']}"
+                for e in faction_events
+            )
+        else:
+            faction_lines = "No active factions."
+        prompt = (
+            f"Monthly world tick for a solo {sys_info.name} campaign.\n\n"
+            f"Faction events this month:\n{faction_lines}\n\n"
+            f"World event: {world_event}\n\n"
+            "Write a brief referee note (3-5 sentences) summarizing these events as coherent "
+            "off-screen activity. Weave them into a single evocative paragraph — do not list "
+            "them mechanically. Make it feel like a living world the PC is part of."
+        )
+        description = await ollama.generate(prompt, system=sys_info.system_prompt(), model=req.model)
+
+    return {
+        "faction_events": faction_events,
+        "world_event": world_event,
+        "description": description,
+    }

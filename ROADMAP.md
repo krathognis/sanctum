@@ -142,15 +142,16 @@
 - [x] WorldBuilder Foundry panel — tabbed UI (World / Society / Settlement / Campaign), seed input, Save to Journal
 
 #### Overland & travel
-- [ ] Journey Tracker Foundry panel — per-watch travel procedure (Vol 25): watch counter, Journey Check, Journey Events, weather roll, getting lost
-- [ ] `GET /rules/weather?season=` — 2d6 weather roll from Dolmenwood tables with I/V/W effects; optional AI flavor
-- [ ] `POST /world/tick` — monthly world tick: Society Events roll per faction, Event Crafter Collection roll, faction turn advancement
-- [ ] Wandering monster tables: per-terrain data files to complete existing endpoint (forest, hills, swamp, mountains, road, coast, desert)
+- [x] Journey Tracker Foundry panel — per-watch travel procedure (Vol 25): watch counter, Journey Check, Journey Events, weather roll, getting lost
+- [x] `POST /rules/weather` — 2d6 weather roll from Dolmenwood tables with I/V/W effects; optional AI flavor
+- [x] Wandering monster tables: mountains, coast, desert, plains added to `data/tables/ose.json`
+- [x] `POST /world/tick` — monthly world tick: Society Events roll per faction, Event Crafter Collection roll, faction turn advancement; Tick tab in WorldBuilder panel
+- [x] Wandering monster tables: forest, hills, swamp, road terrain entries complete
 
 #### Dungeon
-- [ ] Failure Clock field in DungeonTracker panel (optional countdown; configurable max; AI-flavored zero event)
+- [x] Failure Clock field in DungeonTracker panel (optional countdown; configurable max; AI-flavored zero event)
+- [x] Encounter check mode toggle: d6 (OSE default 1-in-6) vs d8 (SYWTBAGM 1-in-8) in DungeonTracker settings
 - [ ] Dungeon node map: adjacency list on dungeon record (node IDs + connections) for Location Crafter context injection
-- [ ] Encounter check mode toggle: d6 (OSE default 1-in-6) vs d8 (SYWTBAGM 1-in-8) in DungeonTracker settings
 
 #### Data & DB extensions
 - [ ] NarrativeCharacter DB table — Mythic GME cast list (name, role, status, thread associations)

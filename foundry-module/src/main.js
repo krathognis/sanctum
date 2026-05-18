@@ -79,6 +79,11 @@ Hooks.once("ready", () => {
   DungeonTracker.register();
   JourneyTracker.register();
   WorldBuilder.register();
+
+  // Journal renders before ready fires (it's the active tab on load).
+  // Re-render it now so renderJournalDirectory fires with hooks registered.
+  setTimeout(() => { if (ui.journal?.rendered) ui.journal.render(true); }, 0);
+
   console.log(`${MODULE_ID} | Ready`);
 });
 
