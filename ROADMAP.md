@@ -161,6 +161,76 @@
 
 ---
 
+## Phase 9 — Hexmap & Dungeon Generation
+
+### Source stack
+- **Location Crafter (Mythic Cartographer)** — Purpose (d20) + Focus (d20) + descriptor pairs per hex/room; drives AI expansion
+- **OSE Dungeon Stocking** — 2-in-6 monster, 1-in-6 trap, 1-in-6 special, empty otherwise; treasure type per monster HD
+- **SYWTBAGM (Justin Alexander)** — node-based dungeon design; room connections as graph; hidden information layer
+- **Dolmenwood / OSE wilderness** — feature density by terrain; hex landmark types; lair categories
+
+### Hexmap generation
+
+#### Backend
+- [ ] `POST /world/hexmap/{map_id}/generate` — procedural terrain + feature seeding for a region
+  - Input: region_type (coastal/inland/mountain/forest/mixed), world_context seed, feature_density
+  - Terrain distribution tables per region type → bulk-update HexCell terrain fields
+  - Feature seeding: per-terrain density tables → mark hexes as dungeon/settlement/lair/ruin/special/empty
+  - Returns summary: terrain counts, feature list with hex coords
+- [ ] `POST /world/location` — Location Crafter: Purpose (d20) + Focus (d20) + descriptor pair + AI description
+  - Usable for both hex POIs and dungeon rooms
+  - Input: context (terrain, region, existing notes), seed
+- [ ] `GET /maps/{map_id}/poi` — list all feature hexes with known/hidden status
+
+#### Data
+- [ ] Terrain distribution tables — % weights per region type (backend/data/tables/terrain_distribution.json)
+- [ ] Feature density tables — dungeon/lair/settlement/ruin counts per 20-hex region per terrain type
+- [ ] Location Crafter tables — Purpose d20, Focus d20, Action/Subject meaning words (extend oracle tables)
+
+#### DB
+- [ ] HexCell extended fields (migration): `poi_name`, `poi_type`, `poi_known_to_pc` (hidden info layer), `poi_data` (JSONB for Location Crafter output)
+
+#### Foundry
+- [ ] WorldBuilder "Map" tab — region type selector, density controls, Generate Terrain button
+  - Updates HexCell records, places Foundry Note pins on feature hexes
+  - Hidden/revealed toggle: referee sees all POIs; "reveal" marks `poi_known_to_pc`
+- [ ] HexCell detail panel — click hex → show POI name, type, known status, Location Crafter output, AI expand
+
+---
+
+### Dungeon generation & stocking
+
+#### Backend
+- [ ] `POST /dungeon/create` — create dungeon record with metadata (name, level range, type, hex cell link)
+- [ ] `POST /dungeon/{id}/generate-rooms` — generate room graph: N rooms, adjacency list, basic dimensions
+- [ ] `POST /dungeon/{id}/stock` — OSE stocking procedure per room: monster (wandering table by dungeon level), trap, special, treasure (by type), empty
+- [ ] `POST /dungeon/{id}/rooms/{room_id}/location-crafter` — Location Crafter for a specific room
+- [ ] `GET /dungeon/{id}` — full dungeon: rooms, connections, contents, exploration state
+- [ ] `PATCH /dungeon/{id}/rooms/{room_id}` — update room (explored, contents revealed, notes)
+
+#### DB (new migration)
+- [ ] `Dungeon` model — campaign_id, hex_cell_id (FK), name, dungeon_type (cave/ruin/tomb/tower/keep), level_range_min, level_range_max, faction_id (nullable), tags (JSONB), notes
+- [ ] `DungeonRoom` model — dungeon_id (FK), room_number, description, connections (JSONB adjacency list), width_ft, length_ft, light (none/dim/lit), terrain, explored, contents_revealed, notes
+- [ ] `RoomContents` model — room_id (FK), content_type (monster/trap/treasure/special/empty), content_data (JSONB: statblock stub, trap type, treasure roll result, etc.), revealed
+
+#### Foundry
+- [ ] Dungeon Manager panel — create dungeon, view room graph list, stock all rooms, per-room detail
+  - Room list: number, description, content_type badge, explored/unexplored toggle
+  - Stock button: runs OSE procedure across all empty rooms
+  - Per-room: reveal contents, add GM notes, mark explored
+  - Integration hook: DungeonTracker "current dungeon" selector links to Dungeon record
+- [ ] Hidden information layer — referee view shows all contents; "reveal to player" marks contents_revealed
+- [ ] Location Crafter button per room — rolls Purpose + Focus + AI description, saves to room notes
+
+---
+
+### Tracking & hidden information (cross-cutting)
+- [ ] Hex POI known/hidden state — `poi_known_to_pc` on HexCell; toggle in Foundry hex panel
+- [ ] Room contents revealed state — `revealed` on RoomContents; referee controls what PC "knows"
+- [ ] Dungeon ← → HexCell link — `hex_cell_id` on Dungeon; clicking a feature hex can open its dungeon
+
+---
+
 ## Backlog / Under Consideration
 
 - [?] Ambient audio hooks (link scene type to audio triggers in Foundry)
