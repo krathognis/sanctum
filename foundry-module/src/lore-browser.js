@@ -1,19 +1,19 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class LoreBrowser extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-lore",
-      title: "Sanctum — Lore Browser",
-      template: `modules/${MODULE_ID}/templates/lore-browser.hbs`,
-      width: 500,
-      height: 650,
-      resizable: true,
-      classes: ["sanctum-lore"],
-    });
-  }
+export class LoreBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-lore",
+    window: { title: "Sanctum — Lore Browser", resizable: true },
+    position: { width: 500, height: 650 },
+    classes: ["sanctum-lore"],
+  };
 
-  async getData() {
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/lore-browser.hbs` },
+  };
+
+  async _prepareContext(options) {
     try {
       const [npcs, locations, sessions] = await Promise.all([
         window.Sanctum.fetch("/lore/npcs"),
@@ -26,10 +26,10 @@ export class LoreBrowser extends Application {
     }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find(".lore-entry").click((e) => this._openNote(e.currentTarget.dataset.path));
-    html.find("#lore-search-btn").click(() => this._search(html));
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find(".lore-entry").on("click", (e) => this._openNote(e.currentTarget.dataset.path));
+    $el.find("#lore-search-btn").on("click", () => this._search());
   }
 
   async _openNote(path) {
@@ -41,11 +41,12 @@ export class LoreBrowser extends Application {
     }).render(true);
   }
 
-  async _search(html) {
-    const q = html.find("#lore-search").val().trim();
+  async _search() {
+    const $el = $(this.element);
+    const q = $el.find("#lore-search").val().trim();
     if (!q) return;
     const results = await window.Sanctum.fetch(`/lore/search?q=${encodeURIComponent(q)}`);
-    const list = html.find("#lore-results");
+    const list = $el.find("#lore-results");
     list.empty();
     results.forEach((r) => {
       list.append(
@@ -54,7 +55,7 @@ export class LoreBrowser extends Application {
         </li>`
       );
     });
-    list.find(".lore-entry").click((e) => this._openNote(e.currentTarget.dataset.path));
+    list.find(".lore-entry").on("click", (e) => this._openNote(e.currentTarget.dataset.path));
   }
 
   static register() {

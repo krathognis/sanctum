@@ -16,6 +16,7 @@ import { MythicOracle } from "./mythic-oracle.js";
 import { DungeonTracker } from "./dungeon-tracker.js";
 import { JourneyTracker } from "./journey-tracker.js";
 import { WorldBuilder } from "./world-builder.js";
+import { DungeonManager } from "./dungeon-manager.js";
 
 const MODULE_ID = "sanctum";
 const DEFAULT_API = "http://localhost:8000";
@@ -57,6 +58,15 @@ Hooks.once("init", () => {
     default: false,
   });
 
+  game.settings.register(MODULE_ID, "campaignId", {
+    name: "Active Campaign ID",
+    hint: "UUID of the active Sanctum campaign for hex map and wilderness scene tracking",
+    scope: "world",
+    config: true,
+    type: String,
+    default: "",
+  });
+
   console.log(`${MODULE_ID} | Settings registered`);
 });
 
@@ -79,10 +89,13 @@ Hooks.once("ready", () => {
   DungeonTracker.register();
   JourneyTracker.register();
   WorldBuilder.register();
+  DungeonManager.register();
 
-  // Journal renders before ready fires (it's the active tab on load).
-  // Re-render it now so renderJournalDirectory fires with hooks registered.
-  setTimeout(() => { if (ui.journal?.rendered) ui.journal.render(true); }, 0);
+  // Some sidebar tabs render before ready fires; re-render so hooks are registered.
+  setTimeout(() => {
+    if (ui.journal?.rendered) ui.journal.render(true);
+    if (ui.scenes?.rendered) ui.scenes.render(true);
+  }, 0);
 
   console.log(`${MODULE_ID} | Ready`);
 });

@@ -1,3 +1,4 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
 const HANDOUT_TYPES = [
@@ -9,20 +10,19 @@ const HANDOUT_TYPES = [
   { value: "faction",   label: "Faction",            vaultFolder: "Factions" },
 ];
 
-export class HandoutManager extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-handouts",
-      title: "Sanctum — AI Handout Generator",
-      template: `modules/${MODULE_ID}/templates/handout-manager.hbs`,
-      width: 480,
-      height: "auto",
-      resizable: true,
-      classes: ["sanctum-handouts"],
-    });
-  }
+export class HandoutManager extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-handouts",
+    window: { title: "Sanctum — AI Handout Generator", resizable: true },
+    position: { width: 480, height: "auto" },
+    classes: ["sanctum-handouts"],
+  };
 
-  getData() {
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/handout-manager.hbs` },
+  };
+
+  async _prepareContext(options) {
     return {
       system: game.settings.get(MODULE_ID, "activeSystem"),
       handoutTypes: HANDOUT_TYPES,
@@ -30,20 +30,21 @@ export class HandoutManager extends Application {
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#handout-generate").click(() => this._generate(html));
-    html.find("#handout-to-journal").click(() => this._pushToJournal(html));
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#handout-generate").on("click", () => this._generate());
+    $el.find("#handout-to-journal").on("click", () => this._pushToJournal());
   }
 
-  async _generate(html) {
-    const type = html.find("#handout-type").val();
-    const name = html.find("#handout-name").val().trim();
-    const context = html.find("#handout-context").val().trim();
+  async _generate() {
+    const $el = $(this.element);
+    const type = $el.find("#handout-type").val();
+    const name = $el.find("#handout-name").val().trim();
+    const context = $el.find("#handout-context").val().trim();
 
     if (!name) return ui.notifications.warn("Enter a name.");
 
-    const btn = html.find("#handout-generate").prop("disabled", true).text("Generating…");
+    const btn = $el.find("#handout-generate").prop("disabled", true).text("Generating…");
 
     try {
       let result;
@@ -58,8 +59,8 @@ export class HandoutManager extends Application {
         });
       }
 
-      html.find("#handout-preview").val(result.result).prop("disabled", false);
-      html.find("#handout-to-journal").prop("disabled", false);
+      $el.find("#handout-preview").val(result.result).prop("disabled", false);
+      $el.find("#handout-to-journal").prop("disabled", false);
       this._lastResult = { type, name, content: result.result };
     } catch (e) {
       ui.notifications.error(`Sanctum | ${e.message}`);
@@ -68,12 +69,11 @@ export class HandoutManager extends Application {
     }
   }
 
-  async _pushToJournal(html) {
+  async _pushToJournal() {
     if (!this._lastResult) return;
     const { type, name, content } = this._lastResult;
-    const writeVault = html.find("#handout-vault").is(":checked");
+    const writeVault = $(this.element).find("#handout-vault").is(":checked");
 
-    // Create Foundry JournalEntry
     const entry = await JournalEntry.create({
       name: `[Sanctum] ${name}`,
       pages: [{
@@ -86,20 +86,16 @@ export class HandoutManager extends Application {
       }],
     });
     ui.notifications.info(`Sanctum | Journal entry "${name}" created.`);
-
-    // Open the new journal entry
     entry.sheet.render(true);
 
-    // Optionally write to Obsidian vault
     if (writeVault) {
       const typeInfo = HANDOUT_TYPES.find((t) => t.value === type) ?? HANDOUT_TYPES[0];
       const path = `${typeInfo.vaultFolder}/${name}.md`;
       const autoCommit = game.settings.get(MODULE_ID, "autoCommitLore");
-
       await window.Sanctum.fetch(`/lore/generate`, {
         method: "POST",
         body: JSON.stringify({
-          prompt: content, // content is already generated — treat as the note body directly
+          prompt: content,
           path,
           system: window.Sanctum.system,
           metadata: { name, type, ai_generated: true },

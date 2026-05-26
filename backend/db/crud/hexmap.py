@@ -61,6 +61,17 @@ async def upsert_cell(db: AsyncSession, hex_map_id: uuid.UUID, col: int, row: in
     return cell
 
 
+async def toggle_explored(db: AsyncSession, hex_map_id: uuid.UUID, col: int, row: int) -> HexCell:
+    cell = await get_cell(db, hex_map_id, col, row)
+    if cell is None:
+        cell = HexCell(id=uuid.uuid4(), hex_map_id=hex_map_id, col=col, row=row, explored=True)
+        db.add(cell)
+    else:
+        cell.explored = not cell.explored
+    await db.flush()
+    return cell
+
+
 async def mark_explored(db: AsyncSession, hex_map_id: uuid.UUID, col: int, row: int) -> HexCell:
     cell = await get_cell(db, hex_map_id, col, row)
     if cell is None:

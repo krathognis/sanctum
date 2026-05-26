@@ -1,3 +1,4 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
 const ODDS_LABELS = {
@@ -26,33 +27,32 @@ const SCENE_CLASS = {
   interrupted: "oracle-no-ex",
 };
 
-export class MythicOracle extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-oracle",
-      title: "Sanctum — Mythic Oracle",
-      template: `modules/${MODULE_ID}/templates/mythic-oracle.hbs`,
-      width: 480,
-      height: 660,
-      resizable: true,
-      classes: ["sanctum-oracle"],
-    });
-  }
+export class MythicOracle extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-oracle",
+    window: { title: "Sanctum — Mythic Oracle", resizable: true },
+    position: { width: 480, height: 660 },
+    classes: ["sanctum-oracle"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/mythic-oracle.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
     this._campaignId = options.campaignId ?? null;
-    this._state = null;
+    this._oracleState = null;
     this._log = [];
   }
 
-  async getData() {
+  async _prepareContext(options) {
     if (!this._campaignId) {
       const campaigns = await window.Sanctum.fetch("/campaigns");
       return { campaigns, state: null, log: [], campaignId: null, oddsOptions: ODDS_LABELS };
     }
     try {
-      this._state = await window.Sanctum.fetch(`/oracle/${this._campaignId}`);
+      this._oracleState = await window.Sanctum.fetch(`/oracle/${this._campaignId}`);
       const logData = await window.Sanctum.fetch(`/oracle/${this._campaignId}/log`);
       this._log = logData.log.slice(0, 20);
     } catch (e) {
@@ -61,7 +61,7 @@ export class MythicOracle extends Application {
       }
     }
     return {
-      state: this._state,
+      state: this._oracleState,
       log: this._log,
       campaignId: this._campaignId,
       campaigns: [],
@@ -70,21 +70,21 @@ export class MythicOracle extends Application {
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#oracle-campaign-select").change((e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#oracle-campaign-select").on("change", (e) => {
       this._campaignId = e.target.value || null;
       this.render();
     });
-    html.find("#oracle-init-btn").click(() => this._initOracle());
-    html.find("#oracle-fate-btn").click(() => this._fateCheck(html));
-    html.find("#oracle-scene-btn").click(() => this._sceneCheck(html));
-    html.find("#oracle-event-btn").click(() => this._randomEvent(html));
-    html.find("#oracle-chaos-up").click(() => this._adjustChaos(1));
-    html.find("#oracle-chaos-down").click(() => this._adjustChaos(-1));
-    html.find("#oracle-clear-log").click(() => this._clearLog());
-    html.find("#oracle-degrees-btn").click(() => this._degreesCheck(html));
-    html.find("#oracle-detail-btn").click(() => this._detailCheck(html));
+    $el.find("#oracle-init-btn").on("click", () => this._initOracle());
+    $el.find("#oracle-fate-btn").on("click", () => this._fateCheck());
+    $el.find("#oracle-scene-btn").on("click", () => this._sceneCheck());
+    $el.find("#oracle-event-btn").on("click", () => this._randomEvent());
+    $el.find("#oracle-chaos-up").on("click", () => this._adjustChaos(1));
+    $el.find("#oracle-chaos-down").on("click", () => this._adjustChaos(-1));
+    $el.find("#oracle-clear-log").on("click", () => this._clearLog());
+    $el.find("#oracle-degrees-btn").on("click", () => this._degreesCheck());
+    $el.find("#oracle-detail-btn").on("click", () => this._detailCheck());
   }
 
   async _initOracle() {
@@ -95,9 +95,10 @@ export class MythicOracle extends Application {
     this.render();
   }
 
-  async _fateCheck(html) {
-    const odds = html.find("#oracle-odds-select").val();
-    const question = html.find("#oracle-question").val().trim();
+  async _fateCheck() {
+    const $el = $(this.element);
+    const odds = $el.find("#oracle-odds-select").val();
+    const question = $el.find("#oracle-question").val().trim();
 
     const result = await window.Sanctum.fetch(`/oracle/${this._campaignId}/fate-check`, {
       method: "POST",
@@ -105,7 +106,7 @@ export class MythicOracle extends Application {
     });
 
     const cls = ANSWER_CLASS[result.answer] || "oracle-yes";
-    this._appendResult(html, `
+    this._appendResult(`
       <div class="oracle-result ${cls}">
         ${question ? `<em>${question}</em><br>` : ""}
         <strong>${result.answer}</strong>
@@ -115,36 +116,37 @@ export class MythicOracle extends Application {
     `);
 
     if (result.random_event_triggered) {
-      await this._randomEvent(html);
+      await this._randomEvent();
     }
 
-    html.find("#oracle-question").val("");
-    this._state = await window.Sanctum.fetch(`/oracle/${this._campaignId}`);
-    html.find(".oracle-cf-value").text(this._state.chaos_factor);
+    $el.find("#oracle-question").val("");
+    this._oracleState = await window.Sanctum.fetch(`/oracle/${this._campaignId}`);
+    $(this.element).find(".oracle-cf-value").text(this._oracleState.chaos_factor);
   }
 
-  async _sceneCheck(html) {
+  async _sceneCheck() {
     const result = await window.Sanctum.fetch(`/oracle/${this._campaignId}/scene-check`, {
       method: "POST",
       body: JSON.stringify({}),
     });
 
     const cls = SCENE_CLASS[result.outcome] || "oracle-yes";
-    this._appendResult(html, `
+    this._appendResult(`
       <div class="oracle-result ${cls}">
         <strong>Scene ${result.scene_number}: ${result.outcome.replace("_", " ").toUpperCase()}</strong>
         <span class="oracle-meta">${result.description} (Roll ${result.roll} vs CF ${result.chaos_factor})</span>
       </div>
     `);
 
-    this._state = await window.Sanctum.fetch(`/oracle/${this._campaignId}`);
-    html.find(".oracle-cf-value").text(this._state.chaos_factor);
-    html.find(".oracle-scene-value").text(this._state.scene_number);
+    this._oracleState = await window.Sanctum.fetch(`/oracle/${this._campaignId}`);
+    const $el = $(this.element);
+    $el.find(".oracle-cf-value").text(this._oracleState.chaos_factor);
+    $el.find(".oracle-scene-value").text(this._oracleState.scene_number);
   }
 
-  async _randomEvent(html) {
+  async _randomEvent() {
     const result = await window.Sanctum.fetch(`/oracle/${this._campaignId}/random-event`, { method: "POST" });
-    this._appendResult(html, `
+    this._appendResult(`
       <div class="oracle-result oracle-event">
         <strong>Random Event: ${result.focus}</strong>
         <span class="oracle-meta">${result.focus_description}</span>
@@ -153,9 +155,10 @@ export class MythicOracle extends Application {
     `);
   }
 
-  async _degreesCheck(html) {
-    const odds = html.find("#oracle-odds-select").val();
-    const question = html.find("#oracle-question").val().trim();
+  async _degreesCheck() {
+    const $el = $(this.element);
+    const odds = $el.find("#oracle-odds-select").val();
+    const question = $el.find("#oracle-question").val().trim();
 
     const result = await window.Sanctum.fetch(`/oracle/${this._campaignId}/degrees-check`, {
       method: "POST",
@@ -170,7 +173,7 @@ export class MythicOracle extends Application {
       "Absolute No":  "oracle-no-ex",
     }[result.degree] || "oracle-yes";
 
-    this._appendResult(html, `
+    this._appendResult(`
       <div class="oracle-result ${degreeClass}">
         ${question ? `<em>${question}</em><br>` : ""}
         <strong>${result.degree}</strong>
@@ -180,7 +183,7 @@ export class MythicOracle extends Application {
     `);
 
     if (result.random_event && result.random_event.meaning) {
-      this._appendResult(html, `
+      this._appendResult(`
         <div class="oracle-result oracle-event">
           <strong>Random Event: ${result.random_event.focus}</strong>
           <span class="oracle-meaning">⚡ ${result.random_event.meaning}</span>
@@ -188,15 +191,15 @@ export class MythicOracle extends Application {
       `);
     }
 
-    html.find("#oracle-question").val("");
+    $el.find("#oracle-question").val("");
   }
 
-  async _detailCheck(html) {
+  async _detailCheck() {
     const result = await window.Sanctum.fetch(`/oracle/${this._campaignId}/detail-check`, {
       method: "POST",
     });
 
-    this._appendResult(html, `
+    this._appendResult(`
       <div class="oracle-result oracle-detail">
         <strong>Detail: ${result.focus}</strong>
         <span class="oracle-meaning">🔍 ${result.meaning}</span>
@@ -206,9 +209,9 @@ export class MythicOracle extends Application {
   }
 
   async _adjustChaos(delta) {
-    const current = this._state?.chaos_factor ?? 5;
+    const current = this._oracleState?.chaos_factor ?? 5;
     const newCF = Math.max(1, Math.min(9, current + delta));
-    this._state = await window.Sanctum.fetch(`/oracle/${this._campaignId}/chaos?chaos_factor=${newCF}`, { method: "PATCH" });
+    this._oracleState = await window.Sanctum.fetch(`/oracle/${this._campaignId}/chaos?chaos_factor=${newCF}`, { method: "PATCH" });
     this.render();
   }
 
@@ -217,10 +220,9 @@ export class MythicOracle extends Application {
     this.render();
   }
 
-  _appendResult(html, markup) {
-    const log = html.find("#oracle-log");
+  _appendResult(markup) {
+    const log = $(this.element).find("#oracle-log");
     log.prepend(markup);
-    // Trim to 30 entries
     log.children().slice(30).remove();
   }
 

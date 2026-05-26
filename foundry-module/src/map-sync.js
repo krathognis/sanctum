@@ -14,7 +14,7 @@ export class MapSync {
     let created = 0, skipped = 0;
 
     for (const note of notes) {
-      const name = note.text || note.label || `Note ${note.id}`;
+      const name = note.label || note.text || `Note ${note.id}`;
       const path = `Locations/${name}.md`;
 
       // Check if vault note already exists
@@ -55,7 +55,7 @@ export class MapSync {
     if (!canvas.scene) return ui.notifications.warn("No active scene.");
 
     const locations = await window.Sanctum.fetch("/lore/locations");
-    const existingNames = new Set(canvas.scene.notes.contents.map((n) => n.text));
+    const existingNames = new Set(canvas.scene.notes.contents.map((n) => n.label));
 
     let placed = 0;
     for (const locPath of locations) {
@@ -67,7 +67,7 @@ export class MapSync {
       const x = note.metadata?.x ?? Math.floor(Math.random() * (canvas.scene.width - 200) + 100);
       const y = note.metadata?.y ?? Math.floor(Math.random() * (canvas.scene.height - 200) + 100);
 
-      await Note.create({ x, y, text: name, fontSize: 18, textAnchor: 1 });
+      await Note.create({ x, y, label: name, fontSize: 18, textAnchor: 1 });
       placed++;
     }
 
@@ -76,26 +76,24 @@ export class MapSync {
 
   static register() {
     // Add sync controls to Scene controls toolbar
+    // v13: controls is an object keyed by name; tools is also an object keyed by name
     Hooks.on("getSceneControlButtons", (controls) => {
-      const notes = controls.find((c) => c.name === "notes");
+      const notes = Array.isArray(controls)
+        ? controls.find((c) => c.name === "notes")
+        : controls["notes"];
       if (!notes) return;
 
-      notes.tools.push(
-        {
-          name: "sanctum-push",
-          title: "Sanctum: Push map pins → Vault",
-          icon: "fas fa-upload",
-          button: true,
-          onClick: () => MapSync.pushNotesToVault(),
-        },
-        {
-          name: "sanctum-pull",
-          title: "Sanctum: Pull vault locations → Map",
-          icon: "fas fa-download",
-          button: true,
-          onClick: () => MapSync.pullVaultToMap(),
-        }
-      );
+      const toolEntry = (name, title, icon, onClick) => ({ name, title, icon, button: true, onClick });
+
+      if (Array.isArray(notes.tools)) {
+        notes.tools.push(
+          toolEntry("sanctum-push", "Sanctum: Push map pins → Vault", "fas fa-upload", () => MapSync.pushNotesToVault()),
+          toolEntry("sanctum-pull", "Sanctum: Pull vault locations → Map", "fas fa-download", () => MapSync.pullVaultToMap())
+        );
+      } else {
+        notes.tools["sanctum-push"] = toolEntry("sanctum-push", "Sanctum: Push map pins → Vault", "fas fa-upload", () => MapSync.pushNotesToVault());
+        notes.tools["sanctum-pull"] = toolEntry("sanctum-pull", "Sanctum: Pull vault locations → Map", "fas fa-download", () => MapSync.pullVaultToMap());
+      }
     });
   }
 }

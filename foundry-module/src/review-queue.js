@@ -1,19 +1,19 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class ReviewQueue extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-review",
-      title: "Sanctum — AI Lore Review Queue",
-      template: `modules/${MODULE_ID}/templates/review-queue.hbs`,
-      width: 520,
-      height: 600,
-      resizable: true,
-      classes: ["sanctum-review"],
-    });
-  }
+export class ReviewQueue extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-review",
+    window: { title: "Sanctum — AI Lore Review Queue", resizable: true },
+    position: { width: 520, height: 600 },
+    classes: ["sanctum-review"],
+  };
 
-  async getData() {
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/review-queue.hbs` },
+  };
+
+  async _prepareContext(options) {
     try {
       const pending = await window.Sanctum.fetch("/lore/pending");
       return { pending, count: pending.length, error: null };
@@ -22,26 +22,26 @@ export class ReviewQueue extends Application {
     }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find(".review-approve").click((e) => this._approve(e.currentTarget.dataset.path, html));
-    html.find(".review-reject").click((e) => this._reject(e.currentTarget.dataset.path, html));
-    html.find(".review-edit").click((e) => this._edit(e.currentTarget.dataset.path));
-    html.find(".review-entry").click((e) => this._preview(e.currentTarget.dataset.path));
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find(".review-approve").on("click", (e) => this._approve(e.currentTarget.dataset.path));
+    $el.find(".review-reject").on("click", (e) => this._reject(e.currentTarget.dataset.path));
+    $el.find(".review-edit").on("click", (e) => this._edit(e.currentTarget.dataset.path));
+    $el.find(".review-entry").on("click", (e) => this._preview(e.currentTarget.dataset.path));
   }
 
-  async _approve(path, html) {
+  async _approve(path) {
     await window.Sanctum.fetch(`/lore/notes/${path}/approve`, { method: "POST" });
-    html.find(`[data-path="${path}"]`).closest(".review-item").fadeOut(300, function () {
+    $(this.element).find(`[data-path="${path}"]`).closest(".review-item").fadeOut(300, function () {
       $(this).remove();
     });
     ui.notifications.info(`Sanctum | Approved: ${path}`);
   }
 
-  async _reject(path, html) {
+  async _reject(path) {
     if (!confirm(`Delete vault note "${path}"? This cannot be undone.`)) return;
     await window.Sanctum.fetch(`/lore/notes/${path}`, { method: "DELETE" });
-    html.find(`[data-path="${path}"]`).closest(".review-item").fadeOut(300, function () {
+    $(this.element).find(`[data-path="${path}"]`).closest(".review-item").fadeOut(300, function () {
       $(this).remove();
     });
     ui.notifications.warn(`Sanctum | Deleted: ${path}`);
@@ -89,9 +89,7 @@ export class ReviewQueue extends Application {
         const btn = $(`<button class="sanctum-review-btn" title="AI Lore Review Queue">⚑ Review${badge}</button>`);
         btn.click(() => new ReviewQueue().render(true));
         $h.find(".header-actions").prepend(btn);
-      } catch (_) {
-        // Backend not reachable — skip badge
-      }
+      } catch (_) {}
     };
     Hooks.on("renderJournalDirectory", (_app, html) => addBtn(html));
   }

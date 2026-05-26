@@ -1,24 +1,24 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class FactionTracker extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-factions",
-      title: "Sanctum — Faction Tracker",
-      template: `modules/${MODULE_ID}/templates/faction-tracker.hbs`,
-      width: 560,
-      height: 640,
-      resizable: true,
-      classes: ["sanctum-factions"],
-    });
-  }
+export class FactionTracker extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-factions",
+    window: { title: "Sanctum — Faction Tracker", resizable: true },
+    position: { width: 560, height: 640 },
+    classes: ["sanctum-factions"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/faction-tracker.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
     this._campaignId = options.campaignId ?? null;
   }
 
-  async getData() {
+  async _prepareContext(options) {
     if (!this._campaignId) {
       const campaigns = await window.Sanctum.fetch("/campaigns");
       return { campaigns, factions: [], campaignId: null };
@@ -31,24 +31,24 @@ export class FactionTracker extends Application {
     }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#faction-campaign-select").change((e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#faction-campaign-select").on("change", (e) => {
       this._campaignId = e.target.value || null;
       this.render();
     });
-    html.find(".faction-add-btn").click(() => this._addFaction(html));
-    html.find(".faction-delete").click((e) => this._deleteFaction(e.currentTarget.dataset.id));
-    html.find(".faction-hp-down").click((e) => this._adjustHP(e.currentTarget.dataset.id, -1));
-    html.find(".faction-hp-up").click((e) => this._adjustHP(e.currentTarget.dataset.id, 1));
-    html.find(".faction-log-turn").click((e) => this._logTurn(e.currentTarget.dataset.id, e.currentTarget.dataset.name));
-    html.find(".faction-expand").click((e) => {
+    $el.find(".faction-add-btn").on("click", () => this._addFaction());
+    $el.find(".faction-delete").on("click", (e) => this._deleteFaction(e.currentTarget.dataset.id));
+    $el.find(".faction-hp-down").on("click", (e) => this._adjustHP(e.currentTarget.dataset.id, -1));
+    $el.find(".faction-hp-up").on("click", (e) => this._adjustHP(e.currentTarget.dataset.id, 1));
+    $el.find(".faction-log-turn").on("click", (e) => this._logTurn(e.currentTarget.dataset.id, e.currentTarget.dataset.name));
+    $el.find(".faction-expand").on("click", (e) => {
       const id = e.currentTarget.dataset.id;
-      html.find(`#faction-detail-${id}`).toggleClass("hidden");
+      $(this.element).find(`#faction-detail-${id}`).toggleClass("hidden");
     });
   }
 
-  async _addFaction(html) {
+  async _addFaction() {
     const name = await this._prompt("New faction name:");
     if (!name) return;
     await window.Sanctum.fetch("/factions/", {

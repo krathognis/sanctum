@@ -1,26 +1,26 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class DialogPanel extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-dialog",
-      title: "Sanctum — NPC Dialog",
-      template: `modules/${MODULE_ID}/templates/dialog-panel.hbs`,
-      width: 460,
-      height: 620,
-      resizable: true,
-      classes: ["sanctum-dialog"],
-    });
-  }
+export class DialogPanel extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-dialog",
+    window: { title: "Sanctum — NPC Dialog", resizable: true },
+    position: { width: 460, height: 620 },
+    classes: ["sanctum-dialog"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/dialog-panel.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
-    this._history = [];       // { role: "player"|"npc", text: string }[]
+    this._history = [];
     this._npcName = options.npcName ?? "";
     this._vaultPath = options.vaultPath ?? null;
   }
 
-  getData() {
+  async _prepareContext(options) {
     return {
       npcName: this._npcName,
       history: this._history,
@@ -28,29 +28,33 @@ export class DialogPanel extends Application {
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#dialog-send").click(() => this._send(html));
-    html.find("#dialog-input").on("keydown", (e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#dialog-send").on("click", () => this._send());
+    $el.find("#dialog-input").on("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        this._send(html);
+        this._send();
       }
     });
-    html.find("#dialog-clear").click(() => this._clearHistory(html));
-    html.find("#dialog-save").click(() => this._saveToJournal());
+    $el.find("#dialog-clear").on("click", () => this._clearHistory());
+    $el.find("#dialog-save").on("click", () => this._saveToJournal());
+    // Scroll log to bottom on render
+    const log = this.element.querySelector("#dialog-log");
+    if (log) log.scrollTop = log.scrollHeight;
   }
 
-  async _send(html) {
-    const input = html.find("#dialog-input");
+  async _send() {
+    const $el = $(this.element);
+    const input = $el.find("#dialog-input");
     const text = input.val().trim();
     if (!text) return;
 
-    const npcName = html.find("#dialog-npc-name").val().trim() || this._npcName || "NPC";
+    const npcName = $el.find("#dialog-npc-name").val().trim() || this._npcName || "NPC";
     this._npcName = npcName;
     input.val("").prop("disabled", true);
 
-    this._appendMessage("You", text, html);
+    this._appendMessage("You", text, "player");
     this._history.push({ role: "player", text });
 
     try {
@@ -66,27 +70,27 @@ export class DialogPanel extends Application {
       });
 
       this._history.push({ role: "npc", text: data.response });
-      this._appendMessage(npcName, data.response, html, "npc");
+      this._appendMessage(npcName, data.response, "npc");
     } catch (e) {
-      this._appendMessage("Error", e.message, html, "error");
+      this._appendMessage("Error", e.message, "error");
     } finally {
       input.prop("disabled", false).focus();
     }
   }
 
-  _appendMessage(from, text, html, cls = "player") {
-    const log = html.find("#dialog-log");
+  _appendMessage(from, text, cls = "player") {
+    const log = $(this.element).find("#dialog-log");
     log.append(
       `<div class="dialog-msg dialog-msg--${cls}">
         <strong>${from}:</strong> <span>${text}</span>
       </div>`
     );
-    log.scrollTop(log[0].scrollHeight);
+    log[0].scrollTop = log[0].scrollHeight;
   }
 
-  _clearHistory(html) {
+  _clearHistory() {
     this._history = [];
-    html.find("#dialog-log").empty();
+    $(this.element).find("#dialog-log").empty();
   }
 
   async _saveToJournal() {
@@ -105,16 +109,12 @@ export class DialogPanel extends Application {
     ui.notifications.info(`Sanctum | Dialog saved to journal.`);
   }
 
-  /**
-   * Open dialog panel pre-loaded with an actor from the canvas.
-   */
   static openForActor(actor) {
     const vaultPath = actor.getFlag(MODULE_ID, "vaultPath") ?? null;
     new DialogPanel({ npcName: actor.name, vaultPath }).render(true);
   }
 
   static register() {
-    // Right-click actor in sidebar → Talk to NPC
     Hooks.on("getActorDirectoryEntryContext", (_html, options) => {
       options.push({
         name: "Sanctum: Talk to NPC",
@@ -127,7 +127,6 @@ export class DialogPanel extends Application {
       });
     });
 
-    // Right-click token on canvas → Talk to NPC
     Hooks.on("getTokenContextMenuOptions", (token, options) => {
       options.push({
         name: "Sanctum: Talk to NPC",

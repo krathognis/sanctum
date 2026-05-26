@@ -261,3 +261,55 @@ class HexCell(Base):
     notes: Mapped[str] = mapped_column(Text, default="")
 
     hex_map: Mapped["HexMap"] = relationship(back_populates="cells")
+    dungeons: Mapped[list["Dungeon"]] = relationship(back_populates="hex_cell")
+
+
+class Dungeon(Base):
+    __tablename__ = "dungeons"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    hex_cell_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("hex_cells.id"), nullable=True)
+    name: Mapped[str] = mapped_column(String(200))
+    dungeon_type: Mapped[str] = mapped_column(String(50), default="cave")  # cave/ruin/tomb/tower/keep
+    level_range_min: Mapped[int] = mapped_column(Integer, default=1)
+    level_range_max: Mapped[int] = mapped_column(Integer, default=3)
+    faction_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("factions.id"), nullable=True)
+    tags: Mapped[list] = mapped_column(JSONB, default=list)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    rooms: Mapped[list["DungeonRoom"]] = relationship(back_populates="dungeon", cascade="all, delete-orphan", order_by="DungeonRoom.room_number")
+    hex_cell: Mapped[Optional["HexCell"]] = relationship(back_populates="dungeons")
+
+
+class DungeonRoom(Base):
+    __tablename__ = "dungeon_rooms"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    dungeon_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("dungeons.id", ondelete="CASCADE"))
+    room_number: Mapped[int] = mapped_column(Integer)
+    description: Mapped[str] = mapped_column(Text, default="")
+    connections: Mapped[list] = mapped_column(JSONB, default=list)  # list of room_number ints
+    width_ft: Mapped[int] = mapped_column(Integer, default=20)
+    length_ft: Mapped[int] = mapped_column(Integer, default=20)
+    light: Mapped[str] = mapped_column(String(20), default="none")  # none/dim/lit
+    terrain: Mapped[str] = mapped_column(String(50), default="stone")
+    explored: Mapped[bool] = mapped_column(Boolean, default=False)
+    contents_revealed: Mapped[bool] = mapped_column(Boolean, default=False)
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+    dungeon: Mapped["Dungeon"] = relationship(back_populates="rooms")
+    contents: Mapped[list["RoomContents"]] = relationship(back_populates="room", cascade="all, delete-orphan")
+
+
+class RoomContents(Base):
+    __tablename__ = "room_contents"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    room_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("dungeon_rooms.id", ondelete="CASCADE"))
+    content_type: Mapped[str] = mapped_column(String(20))  # monster/trap/treasure/special/empty
+    content_data: Mapped[dict] = mapped_column(JSONB, default=dict)
+    revealed: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    room: Mapped["DungeonRoom"] = relationship(back_populates="contents")

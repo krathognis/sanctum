@@ -1,3 +1,4 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
 const LIGHT_SOURCES = {
@@ -8,23 +9,21 @@ const LIGHT_SOURCES = {
   none:    { turns: 0,  label: "No light" },
 };
 
-export class DungeonTracker extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-dungeon",
-      title: "Sanctum — Dungeon Tracker",
-      template: `modules/${MODULE_ID}/templates/dungeon-tracker.hbs`,
-      width: 360,
-      height: 480,
-      resizable: false,
-      classes: ["sanctum-dungeon"],
-    });
-  }
+export class DungeonTracker extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-dungeon",
+    window: { title: "Sanctum — Dungeon Tracker" },
+    position: { width: 360, height: 480 },
+    classes: ["sanctum-dungeon"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/dungeon-tracker.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
-    // Persistent state stored in world settings
-    this._state = this._loadState();
+    this._trackerState = this._loadState();
   }
 
   _loadState() {
@@ -48,11 +47,11 @@ export class DungeonTracker extends Application {
   }
 
   _saveState() {
-    game.settings.set(MODULE_ID, "dungeonTrackerState", JSON.stringify(this._state));
+    game.settings.set(MODULE_ID, "dungeonTrackerState", JSON.stringify(this._trackerState));
   }
 
-  getData() {
-    const s = this._state;
+  async _prepareContext(options) {
+    const s = this._trackerState;
     const src = LIGHT_SOURCES[s.lightSource] || LIGHT_SOURCES.none;
     const lightPct = src.turns ? Math.max(0, (s.lightRemaining / src.turns) * 100) : 100;
     const wanderDue = s.turnsSinceWander >= 2;
@@ -76,34 +75,32 @@ export class DungeonTracker extends Application {
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#dt-advance").click(() => this._advanceTurn(html));
-    html.find("#dt-wander").click(() => this._wanderCheck(html));
-    html.find("#dt-rest").click(() => this._takeRest(html));
-    html.find("#dt-light-source").change((e) => this._setLightSource(e.target.value));
-    html.find("#dt-light-refill").click(() => this._refillLight());
-    html.find("#dt-reset").click(() => this._reset());
-    html.find("#dt-clock-toggle").click(() => this._toggleClock());
-    html.find("#dt-clock-tick").click(() => this._tickClock());
-    html.find("#dt-clock-max").change((e) => this._setClockMax(parseInt(e.target.value)));
-    html.find("#dt-encounter-die").change((e) => { this._state.encounterDie = e.target.value; this._saveState(); });
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#dt-advance").on("click", () => this._advanceTurn());
+    $el.find("#dt-wander").on("click", () => this._wanderCheck());
+    $el.find("#dt-rest").on("click", () => this._takeRest());
+    $el.find("#dt-light-source").on("change", (e) => this._setLightSource(e.target.value));
+    $el.find("#dt-light-refill").on("click", () => this._refillLight());
+    $el.find("#dt-reset").on("click", () => this._reset());
+    $el.find("#dt-clock-toggle").on("click", () => this._toggleClock());
+    $el.find("#dt-clock-tick").on("click", () => this._tickClock());
+    $el.find("#dt-clock-max").on("change", (e) => this._setClockMax(parseInt(e.target.value)));
+    $el.find("#dt-encounter-die").on("change", (e) => { this._trackerState.encounterDie = e.target.value; this._saveState(); });
   }
 
-  _advanceTurn(html) {
-    const s = this._state;
+  _advanceTurn() {
+    const s = this._trackerState;
     s.turn++;
     s.turnsSinceWander++;
     s.turnsSinceRest++;
 
-    // Drain light
     const src = LIGHT_SOURCES[s.lightSource];
     if (src && src.turns !== null && s.lightRemaining > 0) {
       s.lightRemaining = Math.max(0, s.lightRemaining - 1);
     }
 
     let msg = `Turn ${s.turn}: 10 minutes pass.`;
-
     if (s.lightRemaining === 2) msg += " ⚠ Light nearly out!";
     if (s.lightRemaining === 0 && src?.turns !== null) msg += " 🕯 LIGHT OUT — the dungeon goes dark.";
     if (s.turnsSinceWander >= 2) msg += " — Wandering monster check due!";
@@ -114,8 +111,8 @@ export class DungeonTracker extends Application {
     this.render();
   }
 
-  _wanderCheck(html) {
-    const s = this._state;
+  _wanderCheck() {
+    const s = this._trackerState;
     const sides = s.encounterDie === "d8" ? 8 : 6;
     const roll = Math.ceil(Math.random() * sides);
     const encounter = roll === 1;
@@ -134,7 +131,7 @@ export class DungeonTracker extends Application {
   }
 
   _toggleClock() {
-    const s = this._state;
+    const s = this._trackerState;
     s.failureClockEnabled = !s.failureClockEnabled;
     if (s.failureClockEnabled) {
       s.failureClockCurrent = s.failureClockMax;
@@ -147,7 +144,7 @@ export class DungeonTracker extends Application {
   }
 
   _tickClock() {
-    const s = this._state;
+    const s = this._trackerState;
     if (!s.failureClockEnabled) return;
     s.failureClockCurrent = Math.max(0, s.failureClockCurrent - 1);
     if (s.failureClockCurrent === 0) {
@@ -162,39 +159,38 @@ export class DungeonTracker extends Application {
 
   _setClockMax(val) {
     if (!val || val < 1) return;
-    this._state.failureClockMax = val;
-    this._state.failureClockCurrent = val;
+    this._trackerState.failureClockMax = val;
+    this._trackerState.failureClockCurrent = val;
     this._saveState();
     this.render();
   }
 
-  _takeRest(html) {
-    const s = this._state;
+  _takeRest() {
+    const s = this._trackerState;
     s.turn++;
     s.turnsSinceRest = 0;
-    // Light still drains during rest
     const src = LIGHT_SOURCES[s.lightSource];
     if (src && src.turns !== null && s.lightRemaining > 0) {
       s.lightRemaining = Math.max(0, s.lightRemaining - 1);
     }
     this._log(`Turn ${s.turn}: Party rests (1 turn). Wandering check during rest.`);
-    this._wanderCheck(html);
+    this._wanderCheck();
   }
 
   _setLightSource(key) {
     const src = LIGHT_SOURCES[key];
     if (!src) return;
-    this._state.lightSource = key;
-    this._state.lightRemaining = src.turns ?? 999;
+    this._trackerState.lightSource = key;
+    this._trackerState.lightRemaining = src.turns ?? 999;
     this._log(`Light source changed to: ${src.label}`);
     this._saveState();
     this.render();
   }
 
   _refillLight() {
-    const src = LIGHT_SOURCES[this._state.lightSource];
+    const src = LIGHT_SOURCES[this._trackerState.lightSource];
     if (!src || src.turns === null) return;
-    this._state.lightRemaining = src.turns;
+    this._trackerState.lightRemaining = src.turns;
     this._log(`${src.label.split("(")[0].trim()} replaced/refilled.`);
     this._saveState();
     this.render();
@@ -202,7 +198,7 @@ export class DungeonTracker extends Application {
 
   _reset() {
     if (!confirm("Reset dungeon tracker to turn 1?")) return;
-    this._state = {
+    this._trackerState = {
       turn: 1, turnsSinceWander: 0, turnsSinceRest: 0,
       lightSource: "torch", lightRemaining: 6, noise: 0,
       failureClockEnabled: false, failureClockMax: 10, failureClockCurrent: 10,
@@ -213,8 +209,8 @@ export class DungeonTracker extends Application {
   }
 
   _log(msg) {
-    this._state.log.unshift(msg);
-    this._state.log = this._state.log.slice(0, 30);
+    this._trackerState.log.unshift(msg);
+    this._trackerState.log = this._trackerState.log.slice(0, 30);
   }
 
   static registerSettings() {
@@ -229,20 +225,13 @@ export class DungeonTracker extends Application {
 
   static register() {
     DungeonTracker.registerSettings();
-    // Add button to Scene Controls toolbar
     Hooks.on("getSceneControlButtons", (controls) => {
-      const tokenControl = controls.find(c => c.name === "token");
-      if (tokenControl) {
-        tokenControl.tools.push({
-          name: "sanctum-dungeon",
-          title: "Sanctum: Dungeon Tracker",
-          icon: "fas fa-dungeon",
-          onClick: () => new DungeonTracker().render(true),
-          button: true,
-        });
-      }
+      const group = Array.isArray(controls) ? controls.find(c => c.name === "tokens") : controls["tokens"];
+      if (!group) return;
+      const tool = { name: "sanctum-dungeon", title: "Sanctum: Dungeon Tracker", icon: "fas fa-dungeon", button: true, onClick: () => new DungeonTracker().render(true) };
+      if (Array.isArray(group.tools)) group.tools.push(tool);
+      else group.tools["sanctum-dungeon"] = tool;
     });
-    // Also hook into the scene directory header
     Hooks.on("renderSceneDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-dungeon-btn" title="Dungeon Tracker">⊞ Dungeon</button>`);
       btn.click(() => new DungeonTracker().render(true));

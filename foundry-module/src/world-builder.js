@@ -1,17 +1,17 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class WorldBuilder extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-world-builder",
-      title: "Sanctum — World Builder",
-      template: `modules/${MODULE_ID}/templates/world-builder.hbs`,
-      width: 520,
-      height: 640,
-      resizable: true,
-      classes: ["sanctum-world-builder"],
-    });
-  }
+export class WorldBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-world-builder",
+    window: { title: "Sanctum — World Builder", resizable: true },
+    position: { width: 520, height: 640 },
+    classes: ["sanctum-world-builder"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/world-builder.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
@@ -20,7 +20,7 @@ export class WorldBuilder extends Application {
     this._loading = false;
   }
 
-  getData() {
+  async _prepareContext(options) {
     return {
       result: this._result,
       loading: this._loading,
@@ -35,23 +35,30 @@ export class WorldBuilder extends Application {
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find(".wb-tab-btn").click((e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find(".wb-tab-btn").on("click", (e) => {
       this._activeTab = e.currentTarget.dataset.tab;
       this._result = null;
       this.render();
     });
-    html.find("#wb-generate-btn").click(() => this._generate(html));
-    html.find("#wb-save-journal-btn").click(() => this._saveToJournal());
+    $el.find("#wb-generate-btn").on("click", () => this._generate());
+    $el.find("#wb-save-journal-btn").on("click", () => this._saveToJournal());
   }
 
-  async _generate(html) {
-    const seed       = html.find("#wb-seed").val()?.trim() ?? "";
-    const nameVal    = html.find("#wb-name").val()?.trim() ?? "";
-    const ctxVal     = html.find("#wb-context").val()?.trim() ?? "";
-    const campaignId = html.find("#wb-campaign-id").val()?.trim() ?? "";
+  async _generate() {
+    const $el = $(this.element);
+    const seed       = $el.find("#wb-seed").val()?.trim() ?? "";
+    const nameVal    = $el.find("#wb-name").val()?.trim() ?? "";
+    const ctxVal     = $el.find("#wb-context").val()?.trim() ?? "";
+    const campaignId = $el.find("#wb-campaign-id").val()?.trim() ?? "";
     const system     = window.Sanctum.system;
+
+    if (this._activeTab === "tick" && !campaignId) {
+      this._result = { error: "Campaign ID is required for World Tick. Set it in Module Settings → Active Campaign ID." };
+      this.render();
+      return;
+    }
 
     this._loading = true;
     this._result  = null;

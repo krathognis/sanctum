@@ -34,14 +34,20 @@
     <input type="color" name="bgColor" value="#1a2d1a" />
   </div>
 
-  <div class="sanctum-terrain-legend">
-    <strong>Terrain palette</strong>
-    <div class="terrain-swatches">
+  <div class="form-group">
+    <label>Default Terrain</label>
+    <select name="defaultTerrain">
       {{#each terrainTypes}}
-        <span class="terrain-swatch" style="background:{{this.color}}" title="{{this.label}}"></span>
+        <option value="{{this.value}}">{{this.label}}</option>
       {{/each}}
-    </div>
-    <small>Alt+click any hex on the scene to look up or create a vault location note.</small>
+    </select>
+  </div>
+
+  <div class="form-group form-group-check">
+    <label>
+      <input type="checkbox" name="fillTiles" checked />
+      Fill hex grid with terrain tiles
+    </label>
   </div>
 
   <button type="submit" class="sanctum-submit">Create Scene</button>

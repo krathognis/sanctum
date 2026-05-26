@@ -1,3 +1,4 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
 const SCENE_PRESETS = {
@@ -47,25 +48,46 @@ const SCENE_PRESETS = {
   },
 };
 
-export class SceneTemplates extends FormApplication {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-scene-templates",
-      title: "Sanctum — Scene Templates",
-      template: `modules/${MODULE_ID}/templates/scene-templates.hbs`,
-      width: 440,
-      height: "auto",
-      classes: ["sanctum-scene-templates"],
-    });
-  }
+export class SceneTemplates extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-scene-templates",
+    window: { title: "Sanctum — Scene Templates" },
+    position: { width: 440, height: "auto" },
+    classes: ["sanctum-scene-templates"],
+  };
 
-  getData() {
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/scene-templates.hbs` },
+  };
+
+  async _prepareContext(options) {
     return {
       presets: Object.entries(SCENE_PRESETS).map(([key, p]) => ({ key, ...p })),
     };
   }
 
-  async _updateObject(_event, formData) {
+  _onRender(context, options) {
+    const form = this.element.querySelector("form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new foundry.applications.ux.FormDataExtended(e.target).object;
+        this._createScene(fd);
+      });
+    }
+
+    // Show description for selected preset
+    const select = this.element.querySelector("[name=preset]");
+    const updateDesc = () => {
+      this.element.querySelectorAll(".preset-desc").forEach(el => {
+        el.style.display = el.dataset.preset === select?.value ? "block" : "none";
+      });
+    };
+    select?.addEventListener("change", updateDesc);
+    updateDesc();
+  }
+
+  async _createScene(formData) {
     const preset = SCENE_PRESETS[formData.preset];
     if (!preset) return;
 
@@ -78,27 +100,32 @@ export class SceneTemplates extends FormApplication {
       grid: preset.grid,
       backgroundColor: preset.backgroundColor,
       tokenVision: preset.tokenVision,
-      globalLight: preset.globalLight,
-      darkness: preset.darkness,
       padding: 0.05,
+      environment: {
+        globalLight: { enabled: preset.globalLight },
+        darknessLevel: preset.darkness,
+      },
     });
 
     ui.notifications.info(`Sanctum | Scene "${name}" created from ${preset.label} template.`);
     await scene.view();
+    this.close();
 
-    // Register hex map in backend if it's a wilderness scene
     if (formData.preset === "wilderness" || formData.preset === "overworld") {
       const campaignId = game.settings.get(MODULE_ID, "campaignId");
       if (campaignId) {
-        await window.Sanctum.fetch("/maps/", {
-          method: "POST",
-          body: JSON.stringify({
-            campaign_id: campaignId,
-            scene_name: name,
-            hex_type: preset.grid.type,
-            hex_size: preset.grid.size,
-          }),
-        }).catch(() => {}); // non-fatal if backend not reachable
+        try {
+          const map = await window.Sanctum.fetch("/maps/", {
+            method: "POST",
+            body: JSON.stringify({
+              campaign_id: campaignId,
+              scene_name: name,
+              hex_type: preset.grid.type,
+              hex_size: preset.grid.size,
+            }),
+          });
+          await scene.setFlag(MODULE_ID, "hexMapId", map.id);
+        } catch (_) {}
       }
     }
   }

@@ -1,47 +1,50 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class SanctumPanel extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-panel",
-      title: "Sanctum — AI Assistant",
-      template: `modules/${MODULE_ID}/templates/ai-panel.hbs`,
-      width: 420,
-      height: 600,
-      resizable: true,
-      classes: ["sanctum-panel"],
-    });
-  }
+export class SanctumPanel extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-panel",
+    window: { title: "Sanctum — AI Assistant", resizable: true },
+    position: { width: 420, height: 600 },
+    classes: ["sanctum-panel"],
+  };
 
-  getData() {
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/ai-panel.hbs` },
+  };
+
+  async _prepareContext(options) {
     return {
       system: game.settings.get(MODULE_ID, "activeSystem"),
       history: this._history ?? [],
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#sanctum-submit").click(() => this._onSubmit(html));
-    html.find("#sanctum-input").on("keydown", (e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#sanctum-submit").on("click", () => this._onSubmit());
+    $el.find("#sanctum-input").on("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        this._onSubmit(html);
+        this._onSubmit();
       }
     });
-    html.find(".sanctum-quick-btn").click((e) => {
-      const type = e.currentTarget.dataset.type;
-      this._quickExpand(type, html);
+    $el.find(".sanctum-quick-btn").on("click", (e) => {
+      this._quickExpand(e.currentTarget.dataset.type);
     });
+    // Scroll log to bottom on render
+    const log = $el.find("#sanctum-log")[0];
+    if (log) log.scrollTop = log.scrollHeight;
   }
 
-  async _onSubmit(html) {
-    const input = html.find("#sanctum-input");
+  async _onSubmit() {
+    const $el = $(this.element);
+    const input = $el.find("#sanctum-input");
     const prompt = input.val().trim();
     if (!prompt) return;
 
     input.val("").prop("disabled", true);
-    this._appendMessage("You", prompt, html);
+    this._appendMessage("You", prompt);
 
     try {
       const data = await window.Sanctum.fetch("/ai/query", {
@@ -52,15 +55,15 @@ export class SanctumPanel extends Application {
           context: this._buildContext(),
         }),
       });
-      this._appendMessage("Sanctum", data.result, html);
+      this._appendMessage("Sanctum", data.result);
     } catch (err) {
-      this._appendMessage("Error", err.message, html);
+      this._appendMessage("Error", err.message);
     } finally {
       input.prop("disabled", false).focus();
     }
   }
 
-  async _quickExpand(type, html) {
+  async _quickExpand(type) {
     let result;
     const context = this._buildContext();
 
@@ -76,7 +79,7 @@ export class SanctumPanel extends Application {
       result = await window.Sanctum.expandLocation(scene, "dungeon", context);
     }
 
-    if (result) this._appendMessage("Sanctum", result.result, html);
+    if (result) this._appendMessage("Sanctum", result.result);
   }
 
   _buildContext() {
@@ -86,17 +89,23 @@ export class SanctumPanel extends Application {
     };
   }
 
-  _appendMessage(from, text, html) {
+  _appendMessage(from, text) {
     this._history = this._history ?? [];
     this._history.push({ from, text });
-    const log = html.find("#sanctum-log");
+    const $el = $(this.element);
+    const log = $el.find("#sanctum-log");
     log.append(`<div class="sanctum-msg"><strong>${from}:</strong> ${text}</div>`);
-    log.scrollTop(log[0].scrollHeight);
+    log[0].scrollTop = log[0].scrollHeight;
   }
 
   static register() {
-    const btn = $(`<button class="sanctum-open-btn" title="Sanctum AI">⚗</button>`);
-    btn.click(() => new SanctumPanel().render(true));
-    $("#controls").append(btn);
+    const addBtn = (html) => {
+      const $h = $(html);
+      if ($h.find(".sanctum-open-btn").length) return;
+      const btn = $(`<button class="sanctum-open-btn" title="Sanctum AI">⚗ AI</button>`);
+      btn.click(() => new SanctumPanel().render(true));
+      $h.find(".header-actions").prepend(btn);
+    };
+    Hooks.on("renderJournalDirectory", (_app, html) => addBtn(html));
   }
 }

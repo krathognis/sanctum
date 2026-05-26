@@ -1,32 +1,25 @@
-<form class="sanctum-scene-form">
-  <div class="form-group">
-    <label>Scene Name</label>
-    <input type="text" name="name" placeholder="Leave blank to use template name" />
-  </div>
+<div class="sanctum-scene-templates">
+  <form class="sanctum-scene-form">
+    <div class="form-group">
+      <label>Scene Name</label>
+      <input type="text" name="name" placeholder="Leave blank to use template name" />
+    </div>
 
-  <div class="form-group">
-    <label>Template</label>
-    <select name="preset">
+    <div class="form-group">
+      <label>Template</label>
+      <select name="preset">
+        {{#each presets}}
+          <option value="{{this.key}}">{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="sanctum-preset-descriptions">
       {{#each presets}}
-        <option value="{{this.key}}">{{this.label}}</option>
+        <p class="preset-desc" data-preset="{{this.key}}" style="{{#if @first}}{{else}}display:none{{/if}}"><em>{{this.description}}</em></p>
       {{/each}}
-    </select>
-  </div>
+    </div>
 
-  <div class="sanctum-preset-descriptions">
-    {{#each presets}}
-      <p class="preset-desc" data-preset="{{this.key}}"><em>{{this.description}}</em></p>
-    {{/each}}
-  </div>
-
-  <button type="submit" class="sanctum-submit">Create Scene</button>
-</form>
-
-<script>
-  document.querySelector('[name="preset"]')?.addEventListener("change", function () {
-    document.querySelectorAll(".preset-desc").forEach(el => {
-      el.style.display = el.dataset.preset === this.value ? "block" : "none";
-    });
-  });
-  document.querySelectorAll(".preset-desc:not(:first-child)").forEach(el => el.style.display = "none");
-</script>
+    <button type="submit" class="sanctum-submit">Create Scene</button>
+  </form>
+</div>

@@ -1,3 +1,4 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
 const WATCHES = ["Dawn", "Morning", "Afternoon", "Dusk"];
@@ -11,7 +12,6 @@ const SEASONS = {
   vague: "Vague (Unseason)",
 };
 
-// Getting lost base chance by terrain (x-in-6), before weather modifier
 const TERRAIN = {
   road:       { label: "Road",            lostChance: 0 },
   track:      { label: "Track / trail",   lostChance: 1 },
@@ -22,9 +22,8 @@ const TERRAIN = {
   swamp:      { label: "Swamp / bog",     lostChance: 3 },
 };
 
-// Journey check outcomes (d6)
 const JOURNEY_EVENTS = [
-  null, // index 0 unused
+  null,
   "Encounter — roll on wandering monster table for terrain.",
   "Setback — path blocked, wrong turn, or terrain obstacle delays the party.",
   "Uneventful travel.",
@@ -33,22 +32,21 @@ const JOURNEY_EVENTS = [
   "Windfall — cache, friendly traveller, or exceptionally clear trail ahead.",
 ];
 
-export class JourneyTracker extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-journey",
-      title: "Sanctum — Journey Tracker",
-      template: `modules/${MODULE_ID}/templates/journey-tracker.hbs`,
-      width: 380,
-      height: 520,
-      resizable: false,
-      classes: ["sanctum-journey"],
-    });
-  }
+export class JourneyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-journey",
+    window: { title: "Sanctum — Journey Tracker" },
+    position: { width: 380, height: 520 },
+    classes: ["sanctum-journey"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/journey-tracker.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
-    this._state = this._loadState();
+    this._trackerState = this._loadState();
   }
 
   _loadState() {
@@ -58,21 +56,21 @@ export class JourneyTracker extends Application {
     }
     return {
       day: 1,
-      watch: 1,        // 1–4
+      watch: 1,
       season: "summer",
       terrain: "forest",
       hexesToday: 0,
-      weather: null,   // last weather roll result
+      weather: null,
       log: [],
     };
   }
 
   _saveState() {
-    game.settings.set(MODULE_ID, "journeyTrackerState", JSON.stringify(this._state));
+    game.settings.set(MODULE_ID, "journeyTrackerState", JSON.stringify(this._trackerState));
   }
 
-  getData() {
-    const s = this._state;
+  async _prepareContext(options) {
+    const s = this._trackerState;
     const w = s.weather;
     return {
       ...s,
@@ -89,19 +87,19 @@ export class JourneyTracker extends Application {
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#jt-advance").click(() => this._advanceWatch());
-    html.find("#jt-weather").click(() => this._rollWeather());
-    html.find("#jt-journey-check").click(() => this._journeyCheck());
-    html.find("#jt-lost-check").click(() => this._lostCheck());
-    html.find("#jt-reset").click(() => this._reset());
-    html.find("#jt-season").change((e) => { this._state.season = e.target.value; this._saveState(); this.render(); });
-    html.find("#jt-terrain").change((e) => { this._state.terrain = e.target.value; this._saveState(); this.render(); });
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#jt-advance").on("click", () => this._advanceWatch());
+    $el.find("#jt-weather").on("click", () => this._rollWeather());
+    $el.find("#jt-journey-check").on("click", () => this._journeyCheck());
+    $el.find("#jt-lost-check").on("click", () => this._lostCheck());
+    $el.find("#jt-reset").on("click", () => this._reset());
+    $el.find("#jt-season").on("change", (e) => { this._trackerState.season = e.target.value; this._saveState(); this.render(); });
+    $el.find("#jt-terrain").on("change", (e) => { this._trackerState.terrain = e.target.value; this._saveState(); this.render(); });
   }
 
   async _advanceWatch() {
-    const s = this._state;
+    const s = this._trackerState;
     s.watch++;
     if (s.watch > 4) {
       s.watch = 1;
@@ -120,7 +118,7 @@ export class JourneyTracker extends Application {
   }
 
   async _rollWeather(silent = false) {
-    const s = this._state;
+    const s = this._trackerState;
     try {
       const result = await window.Sanctum.fetch("/rules/weather", {
         method: "POST",
@@ -141,13 +139,13 @@ export class JourneyTracker extends Application {
     const roll = Math.ceil(Math.random() * 6);
     const outcome = JOURNEY_EVENTS[roll];
     this._log(`Journey check: ${roll}/6 — ${outcome}`);
-    if (roll === 1) ui.notifications.warn(`Sanctum | Encounter! Day ${this._state.day}, Watch ${this._state.watch}`);
+    if (roll === 1) ui.notifications.warn(`Sanctum | Encounter! Day ${this._trackerState.day}, Watch ${this._trackerState.watch}`);
     this._saveState();
     this.render();
   }
 
   _lostCheck() {
-    const s = this._state;
+    const s = this._trackerState;
     const terrain = TERRAIN[s.terrain] || TERRAIN.forest;
     let chance = terrain.lostChance;
     if (s.weather?.poor_visibility) chance = Math.min(6, chance + 1);
@@ -165,14 +163,14 @@ export class JourneyTracker extends Application {
 
   _reset() {
     if (!confirm("Reset journey tracker to day 1?")) return;
-    this._state = { day: 1, watch: 1, season: "summer", terrain: "forest", hexesToday: 0, weather: null, log: [] };
+    this._trackerState = { day: 1, watch: 1, season: "summer", terrain: "forest", hexesToday: 0, weather: null, log: [] };
     this._saveState();
     this.render();
   }
 
   _log(msg) {
-    this._state.log.unshift(msg);
-    this._state.log = this._state.log.slice(0, 40);
+    this._trackerState.log.unshift(msg);
+    this._trackerState.log = this._trackerState.log.slice(0, 40);
   }
 
   static registerSettings() {
@@ -188,16 +186,11 @@ export class JourneyTracker extends Application {
   static register() {
     JourneyTracker.registerSettings();
     Hooks.on("getSceneControlButtons", (controls) => {
-      const tokenControl = controls.find(c => c.name === "token");
-      if (tokenControl) {
-        tokenControl.tools.push({
-          name: "sanctum-journey",
-          title: "Sanctum: Journey Tracker",
-          icon: "fas fa-route",
-          onClick: () => new JourneyTracker().render(true),
-          button: true,
-        });
-      }
+      const group = Array.isArray(controls) ? controls.find(c => c.name === "tokens") : controls["tokens"];
+      if (!group) return;
+      const tool = { name: "sanctum-journey", title: "Sanctum: Journey Tracker", icon: "fas fa-route", button: true, onClick: () => new JourneyTracker().render(true) };
+      if (Array.isArray(group.tools)) group.tools.push(tool);
+      else group.tools["sanctum-journey"] = tool;
     });
     Hooks.on("renderSceneDirectory", (_app, html) => {
       const btn = $(`<button class="sanctum-journey-btn" title="Journey Tracker">⊞ Journey</button>`);

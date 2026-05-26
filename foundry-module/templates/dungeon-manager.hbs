@@ -1,0 +1,94 @@
+<div class="sanctum-dungeon-manager">
+
+  {{#unless campaignId}}
+  <div class="dm-section">
+    <label class="dm-label">Campaign</label>
+    <select id="dm-campaign-select" class="dm-select">
+      <option value="">— select campaign —</option>
+      {{#each campaigns}}
+      <option value="{{id}}">{{name}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{/unless}}
+
+  {{#if campaignId}}
+  <div class="dm-toolbar">
+    <button id="dm-new-btn" class="dm-btn dm-btn-primary">+ New Dungeon</button>
+    <select id="dm-dungeon-select" class="dm-select dm-select-dungeon">
+      <option value="">— select dungeon —</option>
+      {{#each dungeons}}
+      <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} ({{dungeon_type}}, L{{level_range_min}}-{{level_range_max}})</option>
+      {{/each}}
+    </select>
+  </div>
+
+  {{#if dungeon}}
+  <div class="dm-dungeon-header">
+    <div class="dm-dungeon-title">{{dungeon.name}}</div>
+    <div class="dm-dungeon-meta">
+      <span class="dm-badge dm-badge-type">{{dungeon.dungeon_type}}</span>
+      <span class="dm-badge">Level {{dungeon.level_range_min}}–{{dungeon.level_range_max}}</span>
+      <span class="dm-badge">{{dungeon.rooms.length}} rooms</span>
+    </div>
+    <div class="dm-dungeon-actions">
+      <input id="dm-room-count" type="number" min="3" max="30" value="8" style="width:52px" title="Room count" />
+      <button id="dm-generate-btn" class="dm-btn">⚄ Generate Rooms</button>
+      <button id="dm-stock-btn" class="dm-btn">⚔ Stock All</button>
+      {{#if dungeon.rooms.length}}<button id="dm-scene-btn" class="dm-btn dm-btn-primary" title="Generate Foundry scene with tile map">⬛ Map Scene</button>{{/if}}
+      <button id="dm-delete-btn" class="dm-btn dm-btn-danger" title="Delete dungeon">✕</button>
+    </div>
+  </div>
+
+  {{#if dungeon.rooms.length}}
+  <div class="dm-room-list">
+    {{#each dungeon.rooms}}
+    <div class="dm-room {{#if explored}}dm-room-explored{{/if}}" data-room-id="{{id}}" data-room-number="{{room_number}}">
+      <div class="dm-room-header">
+        <span class="dm-room-num">{{room_number}}</span>
+        <span class="dm-room-dims">{{width_ft}}×{{length_ft}}ft</span>
+        {{#if light}}<span class="dm-badge dm-light-{{light}}">{{light}}</span>{{/if}}
+        {{#each contents}}
+        <span class="dm-badge dm-content-{{content_type}}">{{content_type}}{{#if content_data.has_treasure}} 💰{{/if}}</span>
+        {{/each}}
+        {{#unless contents.length}}<span class="dm-badge dm-content-empty">—</span>{{/unless}}
+        <div class="dm-room-btns">
+          <button class="dm-btn dm-btn-xs dm-explore-btn" title="Toggle explored">{{#if explored}}✓{{else}}○{{/if}}</button>
+          {{#if contents.length}}
+          <button class="dm-btn dm-btn-xs dm-reveal-btn" title="Toggle reveal">{{#if contents_revealed}}👁{{else}}🔒{{/if}}</button>
+          {{/if}}
+          <button class="dm-btn dm-btn-xs dm-room-expand-btn" title="Details">▾</button>
+        </div>
+      </div>
+      <div class="dm-room-detail hidden" id="dm-room-detail-{{id}}">
+        {{#if description}}<div class="dm-room-desc">{{description}}</div>{{/if}}
+        {{#each contents}}
+        <div class="dm-content-row">
+          <strong>{{content_type}}:</strong> {{content_data.description}}
+          {{#if content_data.treasure}}<span class="dm-treasure"> — {{content_data.treasure}}</span>{{/if}}
+        </div>
+        {{/each}}
+        {{#if connections.length}}
+        <div class="dm-connections">→ Rooms: {{#each connections}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+        {{/if}}
+        <textarea class="dm-room-notes" data-room-id="{{id}}" placeholder="GM notes…">{{notes}}</textarea>
+        <button class="dm-btn dm-btn-xs dm-save-notes-btn" data-room-id="{{id}}">Save Notes</button>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <div class="dm-empty-state">No rooms yet — click <strong>Generate Rooms</strong> to build the dungeon layout, then <strong>Stock All</strong> to populate it.</div>
+  {{/if}}
+
+  {{else}}
+  <div class="dm-empty-state">Select a dungeon above, or create a new one.</div>
+  {{/if}}
+
+  {{/if}}
+
+  {{#if error}}
+  <div class="dm-error">{{error}}</div>
+  {{/if}}
+
+</div>

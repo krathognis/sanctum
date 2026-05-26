@@ -1,24 +1,24 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class XPPanel extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-xp",
-      title: "Sanctum — XP & Leveling",
-      template: `modules/${MODULE_ID}/templates/xp-panel.hbs`,
-      width: 480,
-      height: 560,
-      resizable: true,
-      classes: ["sanctum-xp"],
-    });
-  }
+export class XPPanel extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-xp",
+    window: { title: "Sanctum — XP & Leveling", resizable: true },
+    position: { width: 480, height: 560 },
+    classes: ["sanctum-xp"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/xp-panel.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
     this._campaignId = options.campaignId ?? null;
   }
 
-  async getData() {
+  async _prepareContext(options) {
     if (!this._campaignId) {
       const campaigns = await window.Sanctum.fetch("/campaigns");
       return { campaigns, characters: [], campaignId: null };
@@ -40,21 +40,19 @@ export class XPPanel extends Application {
     }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#xp-campaign-select").change((e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#xp-campaign-select").on("change", (e) => {
       this._campaignId = e.target.value || null;
       this.render();
     });
-    html.find(".xp-award-all-btn").click(() => this._awardAll(html));
-    html.find(".xp-award-btn").click((e) => {
-      const id = e.currentTarget.dataset.id;
-      const name = e.currentTarget.dataset.name;
-      this._awardOne(id, name, html);
+    $el.find(".xp-award-all-btn").on("click", () => this._awardAll());
+    $el.find(".xp-award-btn").on("click", (e) => {
+      this._awardOne(e.currentTarget.dataset.id, e.currentTarget.dataset.name);
     });
   }
 
-  async _awardAll(html) {
+  async _awardAll() {
     const amountStr = await this._prompt("XP to award to entire party:");
     if (!amountStr) return;
     const amount = parseInt(amountStr);
@@ -77,7 +75,7 @@ export class XPPanel extends Application {
     this.render();
   }
 
-  async _awardOne(id, name, html) {
+  async _awardOne(id, name) {
     const amountStr = await this._prompt(`XP to award to ${name}:`);
     if (!amountStr) return;
     const amount = parseInt(amountStr);

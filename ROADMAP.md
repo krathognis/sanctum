@@ -44,13 +44,15 @@
 ## Phase 3 — Maps & VTT Integration
 
 - [x] Deploy Foundry module to tower.local (`/mnt/foundry/FountryVTT/Data/modules/sanctum/`)
-- [x] Hex overland map scene creator (pointy-top / flat-top, configurable size)
+- [x] Hex scene canvas creator — blank hex-grid canvas, correct grid type/size/colors, registers HexMap in DB
+- [ ] Hex overland map generation — procedural terrain tiles placed on canvas (Phase 9)
 - [x] Alt+click hex to look up or create vault location note with AI expand
 - [x] AI handout generator — Location, NPC, Item, Rumor, Document, Faction
 - [x] Handout → Foundry JournalEntry + optional Obsidian vault write
 - [x] Map sync: push Foundry Note pins → vault stubs; pull vault locations → map pins
 - [x] `/ai/handout` backend endpoint with per-type prompt templates
-- [x] Dungeon / settlement / battle / wilderness scene templates (SceneTemplates dialog)
+- [x] Scene template presets — blank canvases with preset grid/lighting (dungeon/settlement/battle/wilderness)
+- [ ] Dungeon map generation — visual room layout placed on canvas
 - [x] Hex exploration state tracking — HexMap + HexCell models, CRUD, /maps router, migration 0002
 - [ ] Import hex_crawl tile assets into Foundry scenes
 

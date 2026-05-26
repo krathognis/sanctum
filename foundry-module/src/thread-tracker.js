@@ -1,17 +1,17 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
-export class ThreadTracker extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-threads",
-      title: "Sanctum — Thread Tracker",
-      template: `modules/${MODULE_ID}/templates/thread-tracker.hbs`,
-      width: 540,
-      height: 660,
-      resizable: true,
-      classes: ["sanctum-threads"],
-    });
-  }
+export class ThreadTracker extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-threads",
+    window: { title: "Sanctum — Thread Tracker", resizable: true },
+    position: { width: 540, height: 660 },
+    classes: ["sanctum-threads"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/thread-tracker.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
@@ -19,7 +19,7 @@ export class ThreadTracker extends Application {
     this._filter = "open";
   }
 
-  async getData() {
+  async _prepareContext(options) {
     if (!this._campaignId) {
       const campaigns = await window.Sanctum.fetch("/campaigns");
       return { campaigns, threads: [], campaignId: null, filter: this._filter };
@@ -27,7 +27,6 @@ export class ThreadTracker extends Application {
     try {
       const url = `/sessions/threads/campaign/${this._campaignId}${this._filter !== "all" ? `?status=${this._filter}` : ""}`;
       const threads = await window.Sanctum.fetch(url);
-      // Fetch events for each thread
       const withEvents = await Promise.all(threads.map(async (t) => {
         try {
           const events = await window.Sanctum.fetch(`/sessions/threads/${t.id}/events`);
@@ -42,33 +41,28 @@ export class ThreadTracker extends Application {
     }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#thread-campaign-select").change((e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#thread-campaign-select").on("change", (e) => {
       this._campaignId = e.target.value || null;
       this.render();
     });
-    html.find(".thread-filter-btn").click((e) => {
+    $el.find(".thread-filter-btn").on("click", (e) => {
       this._filter = e.currentTarget.dataset.filter;
       this.render();
     });
-    html.find(".thread-add-btn").click(() => this._addThread(html));
-    html.find(".thread-close-btn").click((e) => this._closeThread(e.currentTarget.dataset.id));
-    html.find(".thread-reopen-btn").click((e) => this._reopenThread(e.currentTarget.dataset.id));
-    html.find(".thread-event-btn").click((e) => this._addEvent(e.currentTarget.dataset.id, e.currentTarget.dataset.title));
-    html.find(".thread-expand-btn").click((e) => {
-      html.find(`#thread-events-${e.currentTarget.dataset.id}`).toggleClass("hidden");
+    $el.find(".thread-add-btn").on("click", () => this._addThread());
+    $el.find(".thread-close-btn").on("click", (e) => this._closeThread(e.currentTarget.dataset.id));
+    $el.find(".thread-reopen-btn").on("click", (e) => this._reopenThread(e.currentTarget.dataset.id));
+    $el.find(".thread-event-btn").on("click", (e) => this._addEvent(e.currentTarget.dataset.id, e.currentTarget.dataset.title));
+    $el.find(".thread-expand-btn").on("click", (e) => {
+      $(this.element).find(`#thread-events-${e.currentTarget.dataset.id}`).toggleClass("hidden");
     });
   }
 
-  async _addThread(html) {
+  async _addThread() {
     const title = await this._prompt("Thread title:");
     if (!title) return;
-    await window.Sanctum.fetch("/sessions/threads", {
-      method: "POST",
-      body: JSON.stringify({ title }),
-    }, { params: { campaign_id: this._campaignId } });
-    // The API expects campaign_id as query param
     await window.Sanctum.fetch(`/sessions/threads?campaign_id=${this._campaignId}`, {
       method: "POST",
       body: JSON.stringify({ title }),

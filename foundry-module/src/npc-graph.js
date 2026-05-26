@@ -1,3 +1,4 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "sanctum";
 
 const TYPE_COLORS = {
@@ -11,25 +12,24 @@ const TYPE_COLORS = {
   unknown:  "#aaa",
 };
 
-export class NPCGraph extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "sanctum-npc-graph",
-      title: "Sanctum — NPC Relationships",
-      template: `modules/${MODULE_ID}/templates/npc-graph.hbs`,
-      width: 620,
-      height: 680,
-      resizable: true,
-      classes: ["sanctum-npc-graph"],
-    });
-  }
+export class NPCGraph extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "sanctum-npc-graph",
+    window: { title: "Sanctum — NPC Relationships", resizable: true },
+    position: { width: 620, height: 680 },
+    classes: ["sanctum-npc-graph"],
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/npc-graph.hbs` },
+  };
 
   constructor(options = {}) {
     super(options);
     this._campaignId = options.campaignId ?? null;
   }
 
-  async getData() {
+  async _prepareContext(options) {
     if (!this._campaignId) {
       const campaigns = await window.Sanctum.fetch("/campaigns");
       return { campaigns, relationships: [], nodes: [], campaignId: null };
@@ -37,7 +37,6 @@ export class NPCGraph extends Application {
     try {
       const rels = await window.Sanctum.fetch(`/relationships/campaign/${this._campaignId}`);
       const npcs = await window.Sanctum.fetch("/lore/npcs");
-      // Build unique node list from vault NPC paths
       const nodeSet = new Set();
       rels.forEach(r => { nodeSet.add(r.from_path); nodeSet.add(r.to_path); });
       const nodes = Array.from(nodeSet).map(p => ({
@@ -51,20 +50,19 @@ export class NPCGraph extends Application {
     }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find("#npc-graph-campaign-select").change((e) => {
+  _onRender(context, options) {
+    const $el = $(this.element);
+    $el.find("#npc-graph-campaign-select").on("change", (e) => {
       this._campaignId = e.target.value || null;
       this.render();
     });
-    html.find(".rel-add-btn").click(() => this._addRelationship(html));
-    html.find(".rel-delete-btn").click((e) => this._deleteRel(e.currentTarget.dataset.id));
-    // Draw graph after render
-    this._drawGraph(html);
+    $el.find(".rel-add-btn").on("click", () => this._addRelationship());
+    $el.find(".rel-delete-btn").on("click", (e) => this._deleteRel(e.currentTarget.dataset.id));
+    this._drawGraph();
   }
 
-  _drawGraph(html) {
-    const canvas = html.find("#npc-graph-canvas")[0];
+  _drawGraph() {
+    const canvas = this.element.querySelector("#npc-graph-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const rels = JSON.parse(canvas.dataset.rels || "[]");
@@ -75,7 +73,6 @@ export class NPCGraph extends Application {
     const H = canvas.height = 280;
     ctx.clearRect(0, 0, W, H);
 
-    // Simple circular layout
     const positions = {};
     nodes.forEach((n, i) => {
       const angle = (2 * Math.PI * i) / nodes.length - Math.PI / 2;
@@ -87,7 +84,6 @@ export class NPCGraph extends Application {
       };
     });
 
-    // Draw edges
     rels.forEach(r => {
       const a = positions[r.from_path], b = positions[r.to_path];
       if (!a || !b) return;
@@ -99,7 +95,6 @@ export class NPCGraph extends Application {
       ctx.globalAlpha = 0.7;
       ctx.stroke();
       ctx.globalAlpha = 1;
-      // Label edge at midpoint
       const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
       ctx.font = "10px sans-serif";
       ctx.fillStyle = TYPE_COLORS[r.relationship_type] || "#888";
@@ -107,7 +102,6 @@ export class NPCGraph extends Application {
       ctx.fillText(r.relationship_type, mx, my - 4);
     });
 
-    // Draw nodes
     Object.entries(positions).forEach(([, pos]) => {
       ctx.beginPath();
       ctx.arc(pos.x, pos.y, 18, 0, 2 * Math.PI);
@@ -125,7 +119,7 @@ export class NPCGraph extends Application {
     });
   }
 
-  async _addRelationship(html) {
+  async _addRelationship() {
     const npcs = await window.Sanctum.fetch("/lore/npcs");
     const options = npcs.map(p => `<option value="${p}">${p.split("/").pop().replace(/\.md$/, "")}</option>`).join("");
     const typeOptions = ["ally", "enemy", "neutral", "family", "employer", "rival", "contact", "unknown"]

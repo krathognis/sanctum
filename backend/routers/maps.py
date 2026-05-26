@@ -98,6 +98,15 @@ async def get_explored_cells(hex_map_id: uuid.UUID, db: AsyncSession = Depends(g
     return await crud.get_explored_cells(db, hex_map_id)
 
 
+@router.get("/{hex_map_id}/cells/{col}/{row}", response_model=HexCellOut)
+async def get_cell(hex_map_id: uuid.UUID, col: int, row: int,
+                   db: AsyncSession = Depends(get_db)):
+    cell = await crud.get_cell(db, hex_map_id, col, row)
+    if cell is None:
+        raise HTTPException(status_code=404, detail="Cell not found")
+    return cell
+
+
 @router.put("/{hex_map_id}/cells/{col}/{row}", response_model=HexCellOut)
 async def upsert_cell(hex_map_id: uuid.UUID, col: int, row: int,
                       body: HexCellUpsert, db: AsyncSession = Depends(get_db)):
@@ -108,6 +117,12 @@ async def upsert_cell(hex_map_id: uuid.UUID, col: int, row: int,
 async def mark_explored(hex_map_id: uuid.UUID, col: int, row: int,
                         db: AsyncSession = Depends(get_db)):
     return await crud.mark_explored(db, hex_map_id, col, row)
+
+
+@router.post("/{hex_map_id}/cells/{col}/{row}/toggle-explore", response_model=HexCellOut)
+async def toggle_explored(hex_map_id: uuid.UUID, col: int, row: int,
+                          db: AsyncSession = Depends(get_db)):
+    return await crud.toggle_explored(db, hex_map_id, col, row)
 
 
 @router.post("/{hex_map_id}/explore-bulk", response_model=list[HexCellOut])
